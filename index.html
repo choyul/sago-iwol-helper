@@ -41,7 +41,7 @@
   .brand{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:6px}
   .brand h1{font-size:18px;letter-spacing:-.3px}
   .brand .due{margin-left:auto;font-size:13px;color:var(--warn);font-weight:600}
-  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none}
+  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none}
   .steps button{width:100%;display:flex;align-items:center;gap:8px;padding:8px 2px 10px;border:0;border-bottom:3px solid var(--line);background:none;cursor:pointer;color:var(--dim);text-align:left}
   .steps button:disabled{cursor:not-allowed;opacity:.6}
   .steps .n{flex:0 0 24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;font-weight:600;line-height:21px;text-align:center}
@@ -112,7 +112,7 @@
   .item.pick{background:var(--soft)} .item.nopick .nm{color:var(--dim)} .item.flash{box-shadow:inset 0 0 0 2px var(--green)}
   .item .nm b{font-weight:600} .item .nm small,.item .am small{display:block;font-size:12.5px;color:var(--dim)}
   .item .un{font-weight:700;font-size:15px} .item .un small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
-  .form{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,3fr) 170px minmax(0,4fr);gap:10px;padding-top:6px}
+  .form{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,3fr) 160px minmax(0,4fr) auto;gap:10px;align-items:start;padding-top:6px}
   .form label span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:2px}
   .form .hint{font-size:12.5px;color:var(--dim);margin-top:3px} .form .hint.err{color:var(--stop)}
   .form input.err{border-color:var(--stop)}
@@ -161,6 +161,32 @@
   .toast{position:fixed;left:50%;top:104px;width:max-content;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 16px;border-radius:8px;background:var(--ink);color:#fff;max-width:calc(100vw - 24px)}
   .toast button{border:0;background:none;color:#A9E2CC;font-weight:600;cursor:pointer;text-decoration:underline}
 
+  .form [data-save]{margin-top:21px}
+  .sum{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px} .sum .tx{flex:1;min-width:0;color:var(--dim)} .warnt{color:var(--warn)}
+  .tag.amb{background:var(--warnbg);color:var(--warn)} .tag.okk{background:var(--soft);color:var(--green)}
+  .note.good{background:var(--soft);border-color:#C5DDD2;color:var(--green)}
+  .panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+  .panes button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;text-align:left}
+  .panes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  #paneA>*+*,#paneB>*+*{margin-top:12px}
+  .eq{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:16px} .eq i{font-style:normal;color:var(--dim)} .eq small{display:block;color:var(--dim);font-size:12.5px} .eq b{font-size:18px} .eq .key b{color:var(--stop)}
+  .au{padding:16px} .auh{display:flex;justify-content:space-between;gap:12px} .auh h3{font-size:16px} .au .left.todo{color:var(--warn);font-weight:600} .au .left.fin{color:var(--green)}
+  .arow{display:grid;grid-template-columns:minmax(0,1fr) 116px 116px 116px 122px 330px;gap:6px 14px;align-items:center;padding:10px 8px;border-top:1px solid var(--line);margin-top:8px}
+  .arow+.arow{margin-top:0} .arow.fin{background:var(--soft)} .arow small{display:block;font-size:12px;color:var(--dim)} .arow .r{font-size:13.5px} .arow .strong{font-weight:700;font-size:15px}
+  .arow .tag{margin:2px 6px 0 0} .arow .seg button{padding:0 9px;font-size:13px;flex:1}
+  .t5{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .jo{padding:14px 16px} .joh{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline} .joh .tag{margin-left:0} .jo .note{margin-top:8px} .red{color:var(--stop)!important}
+  .jt{width:100%;table-layout:fixed;border-collapse:collapse;margin:10px 0 8px;font-size:13.5px} .jt th{text-align:left;color:var(--dim);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line2)} .jt th:last-child{width:130px}
+  .jt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top} .jt small{display:block;color:var(--dim);font-size:12.5px} .jt small.warnt{color:var(--warn)} .jt td>b{display:block} .jt .hot td{background:var(--warnbg)} .jt .hot td:last-child{color:var(--stop);font-weight:700} .jt hr{border:0;border-top:1px solid var(--line)}
+  .empty p{margin:6px 0 14px}
+
+  .guide{padding:14px 16px;margin-bottom:16px} .guide summary{font-size:16px}
+  .gcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:12px}
+  .gd h3{font-size:16px} .scr{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:4px;background:var(--ink);color:#fff;font-weight:700}
+  .gd ol{margin:8px 0;padding-left:22px} .gd li{margin:5px 0} .gd small{display:block;color:var(--dim);font-size:13px} .gd p{margin-top:4px;font-size:14px}
+  .gd .chk{padding:8px 12px;border-radius:6px;background:var(--soft)} .gnote{margin-top:12px;font-size:13.5px}
+
+  @media (max-width:1280px){ .arow{grid-template-columns:repeat(4,minmax(0,1fr))} .arow .nm,.arow .seg{grid-column:1/-1} .arow .r{text-align:left} }
   @media (max-width:1100px){
     .item{grid-template-columns:18px minmax(0,1fr) 130px auto} .item>input{grid-column:1;grid-row:1/span 2}
     .item .nm{grid-column:2;grid-row:1} .item .am{grid-column:2;grid-row:2;text-align:left} .item .am small{display:inline;margin-right:14px}
@@ -170,12 +196,12 @@
   }
   @media (max-width:760px){
     .wrap{padding:0 14px} .brand small,.steps .lb{display:none} .steps [aria-current] .lb{display:inline}
-    .steps{grid-template-columns:repeat(4,auto)} .steps li:has([aria-current]){min-width:150px}
+    .steps{grid-template-columns:repeat(5,auto)} .steps li:has([aria-current]){min-width:130px}
     .tabs{grid-template-columns:repeat(3,minmax(0,1fr))} .tools input[type=search]{width:100%}
     .item{grid-template-columns:18px minmax(0,1fr)} .item>input{grid-row:1}
     .item .am,.item .un,.item .seg,.form{grid-column:2;text-align:left} .item .un{grid-row:3} .item .seg{grid-row:4} .form{grid-row:5}
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
-    .form,.opcard{grid-template-columns:minmax(0,1fr)} .ghead{flex-wrap:wrap}
+    .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap}
     .bulk input{width:100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
@@ -190,14 +216,43 @@
   <ol class="wrap steps" id="steps">
     <li><button type="button" data-go="1"><span class="n">1</span><span class="lb">자료 올리기</span></button></li>
     <li><button type="button" data-go="2"><span class="n">2</span><span class="lb">건별 판단</span></button></li>
-    <li><button type="button" data-go="3"><span class="n">3</span><span class="lb">확인·내려받기</span></button></li>
-    <li><button type="button" data-go="4"><span class="n">4</span><span class="lb">e호조 입력</span></button></li>
+    <li><button type="button" data-go="3"><span class="n">3</span><span class="lb">빠짐 점검</span></button></li>
+    <li><button type="button" data-go="4"><span class="n">4</span><span class="lb">확인·내려받기</span></button></li>
+    <li><button type="button" data-go="5"><span class="n">5</span><span class="lb">e호조 입력</span></button></li>
   </ol>
 </div>
 <main class="wrap">
   <section id="p1" class="p1">
     <div class="phead"><h2>e호조 엑셀을 올려주세요</h2>
       <p>올린 자료는 이 PC의 브라우저 안에서만 처리되며 어디에도 전송되지 않습니다.</p></div>
+    <details class="card guide" id="guide" open>
+      <summary><b>먼저 e호조+에서 엑셀 2개를 받으세요</b></summary>
+      <div class="gcols">
+        <div class="gd">
+          <h3><span class="scr">16053</span>사업별 예산집행현황<span class="tag req">필수</span></h3>
+          <p class="dim">통계목마다 예산현액·원인행위액·지출액이 얼마인지 보는 자료입니다. 모든 계산의 기준입니다.</p>
+          <ol>
+            <li>화면번호 <b>16053</b>을 엽니다.<small>예산관리 → 예산배정 → 예산현황조회 → 사업별예산집행현황</small></li>
+            <li>올해 회계연도와 <b>우리 부서</b>를 선택해 조회합니다.</li>
+            <li>목록을 <b>통계목까지 모두 펼칩니다.</b><small>세부사업까지만 펼치면 읽을 수 없습니다.</small></li>
+            <li>펼친 상태 그대로 <b>엑셀로 저장</b>합니다.</li>
+          </ol>
+          <p class="chk"><b>올리기 전 확인</b> 예산현액, 원인행위액, 지출액 열이 있고 「401-01 시설비」 같은 통계목 줄이 보이면 됩니다.</p>
+        </div>
+        <div class="gd">
+          <h3><span class="scr">21126</span>지출집행현황(품의 건별)<span class="tag">권장</span></h3>
+          <p class="dim">계약·품의 한 건마다 금액과 거래처를 보는 자료입니다. 올리면 건별로 판단할 수 있고, 없으면 통계목 합계로만 판단합니다.</p>
+          <ol>
+            <li>화면번호 <b>21126</b> 지출집행현황을 엽니다.<small>메뉴에서 찾기 어려우면 화면번호나 화면 이름으로 찾으십시오.</small></li>
+            <li>조회 기준을 <b>품의</b>로 선택합니다.</li>
+            <li>기간을 <b>올해 전체(1.1.~12.31.)</b>로 넣고 우리 부서로 조회합니다.<small>기간이 짧으면 그 전에 계약한 건이 빠집니다.</small></li>
+            <li>조회된 목록을 <b>엑셀로 저장</b>합니다.</li>
+          </ol>
+          <p class="chk"><b>올리기 전 확인</b> 세부사업, 통계목명, 원인번호, 원인금액, 원인상태 열이 있으면 됩니다.</p>
+        </div>
+      </div>
+      <p class="dim gnote">두 자료는 같은 날 받으십시오. 받은 날이 다르면 금액이 서로 맞지 않을 수 있습니다. 엑셀은 열이나 줄을 고치지 말고 그대로 올립니다.</p>
+    </details>
     <div class="drop" id="drop">
       <b>파일을 한꺼번에 끌어다 놓으세요</b>
       <span class="dim">어떤 자료인지는 자동으로 구분합니다. e호조에서 받은 엑셀(.xlsx, .xls) 그대로 올리면 됩니다.</span>
@@ -212,7 +267,7 @@
 
   <section id="p2" hidden>
     <div class="phead"><h2>건마다 이월할지 판단하세요</h2>
-      <p>「이월」을 고르면 부기명과 사유 칸이 열립니다. 다음 연도 1.20.까지 지출하는 건은 「연내지출」입니다.</p></div>
+      <p>「이월」은 사유를 적고 [저장]을 누르면 다음 건으로 넘어갑니다. 「불용」·「연내지출」은 누르면 바로 저장됩니다. 다음 연도 1.20.까지 지출하는 건은 「연내지출」입니다.</p></div>
     <div class="figs" id="figs"></div>
     <div id="msNote"></div>
     <div class="tabs" id="tabs"></div>
@@ -220,12 +275,19 @@
       <label><input type="checkbox" id="selAll"> 보이는 건 모두 선택</label>
       <input type="search" id="q" placeholder="사업·계약·지급처 찾기" aria-label="사업·계약·지급처 찾기">
       <span class="seg" id="view"><button type="button" data-view="sebu">세부사업별</button><button type="button" data-view="mok">통계목별</button></span>
+      <button type="button" class="btn" id="btnResume">저장 안 한 건으로 이동</button>
       <button type="button" class="link" id="foldAll">모두 접기</button>
     </div>
     <div id="list"></div>
   </section>
 
   <section id="p3" hidden>
+    <div class="phead"><h2>빠진 예산이 없는지 확인하세요</h2></div>
+    <div class="panes" id="panes"><button type="button" data-pane="A"><b>예산 전체 점검</b><span id="pnA"></span></button><button type="button" data-pane="B"><b>내 조서 대조</b><span id="pnB"></span></button></div>
+    <div id="paneA"></div><div id="paneB" hidden></div>
+  </section>
+
+  <section id="p4" hidden>
     <div class="phead"><h2>확인하고 요구서를 내려받으세요</h2></div>
     <div class="two">
       <div>
@@ -241,7 +303,7 @@
     </div>
   </section>
 
-  <section id="p4" class="p4" hidden>
+  <section id="p5" class="p4" hidden>
     <div class="phead"><h2>e호조에 이월요구를 입력하세요</h2><p>엑셀 요구서 제출과 별도로 e호조에도 입력해야 합니다.</p></div>
     <div class="note"><b>메뉴:</b> 예산관리 → 예산배정 → 이월관리 → 이월요구(화면번호 16048) / <b>권한:</b> 사업부서 예산배정요구자(BM004) / <b>단위:</b> 원<br>
       사고이월은 이월조서를 따로 등록하지 않고 이 화면에서 바로 요구합니다. 군 제출기한은 2026.12.24.(목)입니다.</div>
@@ -408,10 +470,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (cJichul < 0) missing.push('지출액 계');
     if (missing.length) throw new Error('필요한 열을 찾지 못했습니다: ' + missing.join(', ') + ' — e호조에서 기본 열 구성으로 다시 내려받아 주십시오.');
 
-    const rows = []; const depts = new Set();
+    const rows = []; const depts = new Set(); const up = {}; // up: 상위 수준 행의 예산현액 합계(점검용)
     for (let i = h + 1; i < A.length; i++) {
       const r = A[i] || [];
-      if (num(r[0]) !== 7) continue; // 통계목 수준
+      const lv = num(r[0]);
+      if (lv > 0 && lv < 7) { const d = norm(r[cDept]); (up[lv] = up[lv] || {})[d] = (up[lv][d] || 0) + num(r[cHyeon]); }
+      if (lv !== 7) continue; // 통계목 수준
       const mokFull = norm(r[cMok]); if (!mokFull) continue;
       const sp = mokFull.indexOf(' ');
       const row = {
@@ -429,7 +493,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       rows.push(row);
     }
     if (!rows.length) throw new Error('통계목 단위 자료가 없습니다. e호조 조회 시 통계목 수준까지 펼친 뒤 엑셀로 저장해 주십시오.');
-    return { rows, depts: Array.from(depts) };
+    return { rows, depts: Array.from(depts), up };
   };
 
   // ---------- 2) 지출집행현황(품의 건별) ----------
@@ -725,35 +789,59 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   const state = { exec: null, contracts: null, msWb: null, myeongsi: null, dept: '', cands: null,
     step: 1, view: 'sebu', filter: 'all', q: '', folded: {}, sel: new Set(), keys: {}, judg: {},
-    slot: { exec: {}, pum: {}, ms: {} } };
+    joseo: null, pane: 'A', jf: 'all', edit: new Set(),
+    slot: { exec: {}, pum: {}, ms: {}, jo: {} } };
 
   // ---------- 자동 저장 (이 브라우저에만) ----------
-  let store = {};
-  try { store = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { store = {}; }
-  if (!store.judg) store = { dept: '', judg: {} };
-  let saveOk = true;
-  function save() {
-    store.judg[state.dept] = state.judg; store.dept = state.dept;
-    try { localStorage.setItem(STORE, JSON.stringify(store)); saveOk = true; } catch (e) { saveOk = false; }
+  function load() {
+    let o = null; try { o = JSON.parse(localStorage.getItem(STORE)); } catch (e) { /* 저장소 없음 */ }
+    if (!o || !o.judg) o = { dept: '', judg: {} };
+    if (!o.audit) o.audit = {};
+    return o;
   }
-  const savedCount = () => Object.values(store.judg).reduce((s, d) => s + Object.values(d).filter(v => v.j).length, 0);
+  let store = load(), saveOk = true;
+  const dirty = new Set();
+  function write(o) {
+    try { const t = JSON.stringify(o); localStorage.setItem(STORE, t); saveOk = localStorage.getItem(STORE) === t; } catch (e) { saveOk = false; }
+    return saveOk;
+  }
+  // 바뀐 건만 합쳐 저장한다 (창을 두 개 열어도 서로 덮어쓰지 않게)
+  function save() {
+    const cur = saveOk ? load() : store, d = cur.judg[state.dept] || (cur.judg[state.dept] = {});
+    dirty.forEach(k => { if (state.judg[k]) d[k] = state.judg[k]; else delete d[k]; });
+    cur.dept = state.dept; store = cur; state.judg = d;
+    if (write(cur)) dirty.clear();
+    return saveOk;
+  }
+  function saveAudit(o) {
+    const cur = saveOk ? load() : store, d = cur.audit[state.dept] || (cur.audit[state.dept] = {});
+    Object.entries(o).forEach(([k, v]) => { if (v) d[k] = v; else delete d[k]; });
+    store = cur; state.judg = cur.judg[state.dept] || (cur.judg[state.dept] = {}); write(cur); renderChrome();
+  }
+  addEventListener('storage', e => {
+    if (e.key !== STORE || !state.cands || dirty.size || /INPUT|SELECT/.test((document.activeElement || {}).tagName)) return;
+    store = load(); state.judg = store.judg[state.dept] || (store.judg[state.dept] = {}); renderAll();
+  });
+  const savedCount = () => Object.values(store.judg).reduce((s, d) => s + Object.values(d).filter(v => v.j).length, 0) + Object.values(store.audit).reduce((s, d) => s + Object.keys(d).length, 0);
 
   // ---------- 1 자료 올리기 ----------
   const SLOTS = [
-    ['exec', '사업별 예산집행현황', '필수', '화면번호 16053', 'e호조+ [예산관리 → 예산배정 → 예산현황조회 → 사업별예산집행현황]에서 부서를 선택하고 <b>통계목 수준까지 펼친 뒤</b> 엑셀로 저장합니다. 예산현액·원인행위액·지출액이 모두 들어 있어야 합니다.'],
-    ['pum', '지출집행현황(품의 건별)', '권장', '화면번호 21126', 'e호조+ 지출집행현황에서 품의 기준, 올해 전체 기간으로 조회해 엑셀로 저장합니다. 올리면 계약 건별로 나뉘어 부기 단위 작성과 지급처 확인이 가능해집니다.'],
-    ['ms', '명시이월 확정조서', '선택', '예산부서 송부 자료', '예산부서가 송부한 올해 명시이월 확정조서(의결확정분) 엑셀입니다. 올리면 명시이월과의 재원 중복·이중요구를 자동 대사합니다.']
+    ['exec', '사업별 예산집행현황', '필수', '화면번호 16053', ''],
+    ['pum', '지출집행현황(품의 건별)', '권장', '화면번호 21126', ''],
+    ['ms', '명시이월 확정조서', '선택', '예산부서 송부 자료', '예산부서가 송부한 올해 명시이월 확정조서(의결확정분) 엑셀입니다. 올리면 명시이월과의 재원 중복·이중요구를 자동 대사합니다.'],
+    ['jo', '내가 작성한 사고이월 조서', '점검용', '이미 작성한 조서에 빠진 것이 없는지 볼 때', '제출 서식(사고이월 요구서) 엑셀입니다. 「빠짐 점검」 단계에서 e호조 자료와 줄마다 맞춰 봅니다. 이 도구로 만든 요구서도 됩니다.']
   ];
   function renderSlots() {
     $('slots').innerHTML = SLOTS.map(([k, name, tag, sub, how]) => {
       const s = state.slot[k], c = s.ok === true ? 'ok' : s.ok === false ? 'bad' : '';
       return '<div class="slot ' + c + '"><span class="ic" aria-hidden="true">' + (c === 'ok' ? '✓' : c === 'bad' ? '!' : '') + '</span><div><h3>' + name +
         '<span class="tag' + (k === 'exec' ? ' req' : '') + '">' + tag + '</span></h3><div class="fstat">' + esc(s.msg || sub) + '</div>' +
-        (c === 'ok' ? '' : '<details><summary>받는 방법</summary>' + how + '</details>') + '</div>' +
+        (c === 'ok' || !how ? '' : '<details><summary>받는 방법</summary>' + how + '</details>') + '</div>' +
         (c ? '<button type="button" class="btn sm" data-rm="' + k + '" aria-label="' + name + ' 제거">제거</button>' : '') + '</div>';
     }).join('');
+    if (state.exec && state.contracts) $('guide').open = false;
     const n = savedCount();
-    $('saved').innerHTML = n ? '<div class="note hrow"><span>이 브라우저에 판단 ' + n + '건이 저장되어 있습니다.' +
+    $('saved').innerHTML = n ? '<div class="note hrow"><span>이 브라우저에 판단·점검 ' + n + '건이 저장되어 있습니다.' +
       (state.exec ? '' : ' 같은 부서 자료를 다시 올리면 이어서 할 수 있습니다.') + '</span><button type="button" class="link" id="btnWipe">저장된 입력 지우기</button></div>' : '';
   }
   function readWb(file) {
@@ -767,6 +855,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // 시트 이름과 머리글로 자료 종류를 구분한다
   function kindOf(wb) {
     if (wb.SheetNames.some(n => n.indexOf('명시이월') >= 0 && n.indexOf('집') < 0)) return 'ms';
+    const peek = n => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null, range: 0 }).slice(0, 12);
+    if (wb.SheetNames.some(n => { const t = peek(n).map(r => (r || []).map(sq).join('|')).join('|'); return /사고이월(요구서|조서|요구조서)/.test(t) || (t.includes('세부사업명') && t.includes('이월사유')); })) return 'jo';
     const A = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null }).slice(0, 12);
     const has = (row, t) => (row || []).some(v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim() === t);
     if (has(A[0], '원인번호') || has(A[0], '원인금액')) return 'pum';
@@ -780,7 +870,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     for (const f of files) {
       try {
         const wb = await readWb(f), k = kindOf(wb);
-        if (!k) { errs.push(f.name + ' — 세 가지 자료 중 어느 것인지 알 수 없습니다. e호조에서 받은 파일 그대로인지 확인하십시오.'); continue; }
+        if (!k) { errs.push(f.name + ' — 네 가지 자료 중 어느 것인지 알 수 없습니다. e호조에서 받은 파일 그대로인지 확인하십시오.'); continue; }
         if (seen[k]) errs.push(f.name + ' — 「' + seen[k] + '」와 같은 종류라 나중 파일로 바꿨습니다.');
         seen[k] = f.name;
         try {
@@ -792,15 +882,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           } else if (k === 'pum') {
             state.contracts = CO.parsePumui(wb);
             state.slot.pum = { ok: true, msg: f.name + ' — 미지출 원인행위 ' + state.contracts.length + '건(계약 단위)' };
+          } else if (k === 'jo') {
+            state.joseo = parseJoseo(wb); state.pane = 'B';
+            state.slot.jo = { ok: true, msg: f.name + ' — 이월 ' + state.joseo.rows.length + '줄, ' + fmt(state.joseo.rows.reduce((s, r) => s + r.K, 0)) + '원' };
           } else { state.msWb = wb; state.slot.ms = { ok: true, msg: f.name }; }
         } catch (err) { drop(k); state.slot[k] = { ok: false, msg: f.name + ' — ' + err.message }; }
       } catch (err) { errs.push(f.name + ' — ' + err.message); }
     }
     $('upErr').innerHTML = errs.length ? '<div class="note bad">' + errs.map(esc).join('<br>') + '</div>' : '';
     run();
+    if (state.step === 3 && ($('upErr').textContent || files.some(() => state.slot.jo.ok === false))) go(1);
   }
   function drop(k) {
-    if (k === 'exec') { state.exec = null; state.dept = ''; } else if (k === 'pum') state.contracts = null; else state.msWb = null;
+    if (k === 'exec') { state.exec = null; state.dept = ''; } else if (k === 'pum') state.contracts = null; else if (k === 'jo') { state.joseo = null; state.pane = 'A'; } else state.msWb = null;
     state.slot[k] = {};
   }
   $('btnPick').addEventListener('click', () => $('fAll').click());
@@ -810,13 +904,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
   addEventListener('drop', e => {
     e.preventDefault(); $('drop').classList.remove('over');
-    const f = [...(e.dataTransfer ? e.dataTransfer.files : [])]; if (f.length) { go(1); addFiles(f); }
+    const f = [...(e.dataTransfer ? e.dataTransfer.files : [])]; if (f.length) { if (state.step !== 3) go(1); addFiles(f); }
   });
   $('p1').addEventListener('click', e => {
     const b = e.target.closest('[data-rm]');
     if (b) { drop(b.dataset.rm); run(); }
-    if (e.target.id === 'btnWipe' && confirm('이 브라우저에 저장된 판단·부기명·사유를 모두 지울까요? 되돌릴 수 없습니다.')) {
-      store = { dept: '', judg: {} }; try { localStorage.removeItem(STORE); } catch (err) { /* 저장소 없음 */ }
+    if (e.target.id === 'btnWipe' && confirm('이 브라우저에 저장된 판단·부기명·사유·점검 표시를 모두 지울까요? 되돌릴 수 없습니다.')) {
+      store = { dept: '', judg: {}, audit: {} }; dirty.clear(); state.edit.clear(); try { localStorage.removeItem(STORE); } catch (err) { /* 저장소 없음 */ }
       state.judg = {}; if (state.cands) { store.judg[state.dept] = state.judg; }
       renderAll();
     }
@@ -826,7 +920,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // ---------- 산출 ----------
   let lastMsNote = '';
   function run() {
-    state.cands = null; state.sel.clear(); state.keys = {}; lastMsNote = ''; state.folded = {};
+    state.cands = null; state.sel.clear(); state.keys = {}; lastMsNote = ''; state.folded = {}; state.edit.clear();
     const depts = state.exec ? state.exec.depts : [];
     $('deptWrap').hidden = depts.length < 2;
     $('deptSel').innerHTML = '<option value="">부서를 고르세요</option>' + depts.map(d => '<option' + (d === state.dept ? ' selected' : '') + '>' + esc(d) + '</option>').join('');
@@ -847,18 +941,25 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         state.keys[i + '_' + j] = k;
       }));
       state.judg = store.judg[dept] || (store.judg[dept] = {});
+      foldDefault();
     }
     renderAll();
   }
 
   const itemsOf = x => (x.items && x.items.length) ? x.items : (x.mi > 0 ? [{ virtual: true, jeokyo: '', georae: '', wonIl: '', wonKum: x.wonin, gyeol: x.jichul, unpaid: x.mi }] : []);
   const jd = id => state.judg[state.keys[id]] || {};
-  const jset = (id, o) => { const k = state.keys[id]; state.judg[k] = Object.assign(state.judg[k] || {}, o); };
+  const jset = (id, o) => { const k = state.keys[id]; state.judg[k] = Object.assign(state.judg[k] || {}, o); dirty.add(k); };
+  // 저장 여부: 이월은 [저장]을 눌러야, 불용·연내지출은 고르면 바로 저장. ok가 없는 예전 입력은 보완할 것이 없을 때만 저장된 것으로 본다
+  const isSaved = id => { const v = jd(id); return !!v.j && (v.j !== '이월' || (v.ok === undefined ? !fieldProblems(id).length : !!v.ok)); };
   const at = id => { const [i, j] = id.split('_').map(Number); return { x: state.cands[i], it: itemsOf(state.cands[i])[j], i, j }; };
   const allIds = () => Object.keys(state.keys);
   const valF = (v, it) => v.F != null ? v.F : (it.jeokyo || '').slice(0, 60);
 
   function itemProblems(id) {
+    const p = fieldProblems(id);
+    return jd(id).j === '이월' && !isSaved(id) ? [['X', '[저장]을 누르지 않은 건입니다.'], ...p] : p;
+  }
+  function fieldProblems(id) {
     const v = jd(id); if (v.j !== '이월') return [];
     const { it } = at(id), out = [];
     const G = Number(String(v.G != null ? v.G : it.wonKum).replace(/[^\d.-]/g, '')) || 0;
@@ -871,49 +972,49 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const isOver = i => mokSum(i) > state.cands[i].cap + 0.5;
 
   // ---------- 단계 이동 ----------
-  const canGo = n => n === 1 || n === 4 || !!state.cands;
+  const canGo = n => n === 1 || n === 5 || !!state.cands;
   function go(n, push) {
     if (!canGo(n)) return;
     state.step = n; $('toast').hidden = true;
-    for (let k = 1; k <= 4; k++) $('p' + k).hidden = k !== n;
+    for (let k = 1; k <= 5; k++) $('p' + k).hidden = k !== n;
     if (push !== false && location.hash !== '#step' + n) history.pushState(null, '', '#step' + n);
     state.sel.clear();
     renderAll(); scrollTo(0, 0);
   }
-  addEventListener('popstate', () => { const n = Number((location.hash.match(/^#step([1-4])$/) || [])[1] || 1); go(canGo(n) ? n : 1, false); });
+  addEventListener('popstate', () => { const n = Number((location.hash.match(/^#step([1-5])$/) || [])[1] || 1); go(canGo(n) ? n : 1, false); });
   $('steps').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(Number(b.dataset.go)); });
-  $('btnPrev').addEventListener('click', () => go(state.step === 4 && !state.cands ? 1 : state.step - 1));
+  $('btnPrev').addEventListener('click', () => go(state.step === 5 && !state.cands ? 1 : state.step - 1));
   $('btnNext').addEventListener('click', () => go(state.step + 1));
 
   function counts() {
-    const c = { all: 0, none: 0, '이월': 0, '불용': 0, '연내지출': 0, fix: 0, amt: 0 };
+    const c = { all: 0, none: 0, '이월': 0, '불용': 0, '연내지출': 0, fix: 0, amt: 0, saved: 0 };
     allIds().forEach(id => {
-      const j = jd(id).j; c.all++; c[j || 'none']++;
+      const j = jd(id).j; c.all++; c[j || 'none']++; if (isSaved(id)) c.saved++;
       if (j === '이월') { const { it } = at(id); c.amt += it.wonKum - it.gyeol; if (itemProblems(id).length) c.fix++; }
     });
     return c;
   }
   function renderChrome() {
     const c = state.cands ? counts() : null;
-    const done = { 1: !!state.cands, 2: !!c && c.all > 0 && !c.none, 3: !!state.made, 4: false };
+    const done = { 1: !!state.cands, 2: !!c && c.all > 0 && c.saved === c.all, 3: false, 4: !!state.made, 5: false };
     document.querySelectorAll('#steps button').forEach(b => {
       const n = Number(b.dataset.go), cur = n === state.step;
       b.disabled = !canGo(n); b.className = done[n] && !cur ? 'done' : '';
       if (cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.querySelector('.n').textContent = done[n] && !cur ? '✓' : n;
     });
-    $('btnPrev').hidden = state.step === 1; $('btnNext').hidden = state.step === 4;
+    $('btnPrev').hidden = state.step === 1; $('btnNext').hidden = state.step === 5;
     $('btnNext').disabled = !state.cands;
-    $('btnNext').textContent = ['', '건별 판단으로', '확인·내려받기로', 'e호조 입력으로'][state.step] || '';
+    $('btnNext').textContent = ['', '건별 판단으로', '빠짐 점검으로', '확인·내려받기로', 'e호조 입력으로'][state.step] || '';
     let st;
     if (!c) st = state.exec ? '검토할 부서를 고르면 다음으로 넘어갈 수 있습니다.' : '사업별 예산집행현황을 올리면 시작할 수 있습니다.';
-    else st = '<b>' + esc(state.dept) + '</b> 이월 ' + c['이월'] + '건 <b class="green num">' + fmt(c.amt) + '원</b>' + (c.none ? ' · 미정 ' + c.none + '건' : '') +
-      '<small>' + (saveOk ? '판단과 사유는 이 브라우저에 자동 저장됩니다.' : '이 브라우저에서는 자동 저장이 되지 않습니다. 창을 닫기 전에 내려받으십시오.') + '</small>';
+    else st = '<b>' + esc(state.dept) + '</b> 이월 ' + c['이월'] + '건 <b class="green num">' + fmt(c.amt) + '원</b>' + ' · 저장 ' + c.saved + '/' + c.all + '건' +
+      '<small>' + (saveOk ? '저장한 내용은 이 브라우저에 남습니다.' : '이 브라우저에서는 저장이 되지 않습니다. 창을 닫기 전에 내려받으십시오.') + '</small>';
     $('footSt').innerHTML = st;
   }
   function renderAll() {
     renderSlots(); renderChrome(); renderEhojo();
-    if (state.cands) { renderStep2(); renderStep3(); }
+    if (state.cands) { renderStep2(); renderCheck(); renderStep3(); }
     renderBulk();
   }
 
@@ -953,10 +1054,25 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return [...m.values()];
   }
   const idsOf = i => itemsOf(state.cands[i]).map((_, j) => i + '_' + j);
+  const undone = g => g.list.flatMap(idsOf).some(id => !isSaved(id));
+  function foldDefault() { // 끝나지 않은 첫 사업만 펴 둔다
+    let open = false; state.folded = {};
+    groups().forEach(g => { if (!open && undone(g)) open = true; else state.folded[g.k] = true; });
+  }
+  function nextUndone(from) {
+    const ids = groups().flatMap(g => g.list.flatMap(i => idsOf(i).map(id => [g.k, id]))), p = ids.findIndex(([, id]) => id === from);
+    const n = [...ids.slice(p + 1), ...ids.slice(0, Math.max(p, 0))].find(([, id]) => !isSaved(id));
+    if (!n) { toast('모든 건을 저장했습니다. 「빠짐 점검으로」를 누르십시오.'); return false; }
+    if (!plain()) { state.filter = 'all'; state.q = ''; $('q').value = ''; state.folded = Object.fromEntries(groups().map(g => [g.k, true])); }
+    state.folded[n[0]] = false; renderTabs(); renderList();
+    const el = elOf(n[1]); el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1500);
+    (el.querySelector('[data-k="S"]') || el.querySelector('.seg button')).focus({ preventScroll: true });
+    return true;
+  }
   function leftHtml(g) {
     const ids = g.list.flatMap(idsOf); if (!ids.length) return '';
-    const n = ids.filter(id => !jd(id).j).length;
-    return '<span class="left ' + (n ? 'todo' : 'fin') + '">' + (n ? '미정 ' + n + '건' : '판단 완료') + '</span>';
+    const n = ids.filter(id => !isSaved(id)).length;
+    return '<span class="left ' + (n ? 'todo' : 'fin') + '">' + '저장 ' + (ids.length - n) + '/' + ids.length + '</span>';
   }
   const plain = () => state.filter === 'all' && !state.q;
   function renderList() {
@@ -969,7 +1085,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         '<small>' + esc(g.sub || '') + '</small></span>' + leftHtml(g) + '</button>' + (open ? moks.map(([i, ids]) => mokHtml(i, ids)).join('') : '') + '</div>';
     }
     $('list').innerHTML = html || '<div class="card empty">' + (state.cands.length ? (state.filter === 'none' && !state.q ? '모든 건을 판단했습니다. 「확인·내려받기로」를 누르십시오.' : '조건에 맞는 건이 없습니다.') : '미지출 원인행위가 없어 사고이월 후보가 없습니다.') + '</div>';
-    const gs = groups(); $('foldAll').textContent = gs.length && gs.every(g => state.folded[g.k]) ? '모두 펴기' : '모두 접기';
+    const gs = groups(); $('btnResume').hidden = !allIds().some(id => !isSaved(id)); $('foldAll').textContent = gs.length && gs.every(g => state.folded[g.k]) ? '모두 펴기' : '모두 접기';
     syncSel();
   }
   const overHtml = i => isOver(i) ? '<li class="stop">이월 선택 합계(' + fmt(mokSum(i)) + '원)가 사고이월 가능액 상한(' + fmt(state.cands[i].cap) + '원)을 넘습니다. 명시이월 감액 협의 없이는 e호조에서 입력이 막힐 수 있습니다.</li>' : '';
@@ -987,14 +1103,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<div class="am r"><small>원인행위 ' + fmt(it.wonKum) + '</small><small>기지출 ' + fmt(it.gyeol) + '</small></div>' +
       '<div class="un r"><small>미지출(원)</small>' + fmt(it.unpaid) + '</div>' +
       '<div class="seg" role="group" aria-label="판단">' + ['이월', '불용', '연내지출'].map(o => '<button type="button" data-v="' + o + '" aria-pressed="' + (j === o) + '">' + o + '</button>').join('') + '</div>';
-    if (j === '이월') {
-      const pb = Object.fromEntries(itemProblems(id));
-      const fld = (k, lb, val, ph, cls) => {
+    const open = j === '이월' && (!isSaved(id) || state.edit.has(id));
+    if (open) {
+      const pb = Object.fromEntries(fieldProblems(id));
+      const fld = (k, lb, val, ph, c) => {
         const err = pb[k] && (v.t || k !== 'S' || v.S);
-        return '<label><span>' + lb + '</span><input type="text" data-k="' + k + '" class="' + (cls || '') + (err ? ' err' : '') + '" value="' + esc(val) + '" placeholder="' + ph + '"><div class="hint' + (err ? ' err' : '') + '">' + esc(err ? pb[k] : '') + '</div></label>';
+        return '<label><span>' + lb + '</span><input type="text" data-k="' + k + '" class="' + (c || '') + (err ? ' err' : '') + '" value="' + esc(val) + '" placeholder="' + ph + '"><div class="hint' + (err ? ' err' : '') + '">' + esc(err ? pb[k] : '') + '</div></label>';
       };
       h += '<div class="form">' + fld('F', '부기명(요구서 사업명)', valF(v, it), '공사명·부기명') + fld('G', '부기 예산액(원)', v.G != null ? v.G : fmt(it.wonKum), '', 'r') +
-        fld('S', '이월사유', v.S || '', '예: 보상협의 지연(협의 지연 사유), 용역기간 미도래(27.2월 준공 예정)') + '</div>';
+        fld('S', '이월사유', v.S || '', '예: 보상협의 지연(협의 지연 사유), 용역기간 미도래(27.2월 준공 예정)') + '<button type="button" class="btn primary" data-save>저장</button></div>';
+    } else if (j) {
+      const pb = fieldProblems(id);
+      h += '<div class="sum"><span class="green">✓ 저장됨' + (v.at ? ' ' + v.at : '') + '</span>' + (j === '이월' ? '<span class="tx">' + esc(valF(v, it)) + ' — ' + esc(v.S || '(사유 없음)') + '</span>' + (pb.length ? '<span class="warnt">' + esc(pb[0][1]) + '</span>' : '') + '<button type="button" class="link" data-edit>수정</button>' : '') + '</div>';
     }
     return h + '</div>';
   }
@@ -1010,39 +1130,53 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const el = [...document.querySelectorAll('.grp')].find(d => d.dataset.g === g.k), l = el && el.querySelector('.left'); if (l) l.outerHTML = leftHtml(g); });
     state.made = false; save(); renderTabs(); renderChrome(); syncSel();
   }
+  const now = () => { const t = new Date(); return (t.getMonth() + 1) + '.' + t.getDate() + '. ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
+  // 이미 적어 둔 내용이 온전하면 다시 「이월」을 눌러도 저장된 상태로 돌아간다
+  const fieldProblems0 = id => { const k = state.keys[id], o = state.judg[k]; state.judg[k] = Object.assign({}, o, { j: '이월' }); const p = fieldProblems(id); if (o) state.judg[k] = o; else delete state.judg[k]; return p; };
+  function commit(id) {
+    const el = elOf(id), o = { ok: 1, t: 1, at: now() };
+    el.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value; });
+    jset(id, o); state.edit.delete(id); refresh([id]);
+    if (!saveOk) { jset(id, { ok: 0 }); refresh([id]); toast('저장하지 못했습니다. 브라우저의 저장 공간이나 시크릿 창 여부를 확인하십시오.'); return; }
+    const c = counts(); if (nextUndone(id)) toast('저장했습니다. ' + c.saved + '/' + c.all + '건');
+  }
   function judge(ids, v) {
     const before = JSON.stringify(state.judg);
-    ids.forEach(id => jset(id, { j: v })); refresh(ids);
+    ids.forEach(id => { state.edit.delete(id); jset(id, { j: v, at: now(), ok: v === '이월' ? (fieldProblems0(id).length ? 0 : 1) : 1 }); }); refresh(ids);
     return before;
   }
   $('list').addEventListener('click', e => {
     const gh = e.target.closest('.ghead');
     if (gh) { const k = gh.parentElement.dataset.g; state.folded[k] = !state.folded[k]; renderList();
       const n = [...document.querySelectorAll('.grp')].find(d => d.dataset.g === k); if (n) n.querySelector('.ghead').focus({ preventScroll: true }); return; }
+    if (e.target.closest('[data-save]')) { commit(e.target.closest('.item').dataset.id); return; }
+    if (e.target.closest('[data-edit]')) { const id = e.target.closest('.item').dataset.id; state.edit.add(id); refresh([id]); elOf(id).querySelector('[data-k="S"]').focus({ preventScroll: true }); return; }
     const b = e.target.closest('.seg [data-v]'); if (!b) return;
     const id = b.closest('.item').dataset.id, v = b.dataset.v;
     judge([id], jd(id).j === v ? '' : v);
-    const n = elOf(id); if (n) n.querySelector('.seg [data-v="' + v + '"]').focus({ preventScroll: true });
+    const n = elOf(id); if (n) (n.querySelector('[data-k="S"]') || n.querySelector('.seg [data-v="' + v + '"]')).focus({ preventScroll: true });
   });
   $('list').addEventListener('input', e => {
     const k = e.target.dataset.k; if (!k) return;
     const id = e.target.closest('.item').dataset.id;
-    jset(id, { [k]: e.target.value }); state.made = false; save();
+    state.edit.add(id); jset(id, { [k]: e.target.value, ok: 0 }); state.made = false; save();
   });
+  $('list').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.k) { e.preventDefault(); commit(e.target.closest('.item').dataset.id); } });
+  $('btnResume').addEventListener('click', () => nextUndone(null));
   $('list').addEventListener('change', e => {
     const id = e.target.closest('.item') && e.target.closest('.item').dataset.id; if (!id) return;
     if ('sel' in e.target.dataset) { e.target.checked ? state.sel.add(id) : state.sel.delete(id); syncSel(); return; }
     if (!e.target.dataset.k) return;
     // 칸을 떠날 때 점검 결과를 그 자리에 보여준다 (다음 칸의 초점은 건드리지 않는다)
     if (e.target.dataset.k === 'S') jset(id, { t: 1 });
-    const pb = Object.fromEntries(itemProblems(id)), err = pb[e.target.dataset.k];
+    const pb = Object.fromEntries(fieldProblems(id)), err = pb[e.target.dataset.k];
     e.target.classList.toggle('err', !!err);
     const h = e.target.parentElement.querySelector('.hint'); h.className = 'hint' + (err ? ' err' : ''); h.textContent = err || '';
     light(new Set([Number(id.split('_')[0])]));
   });
-  $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; state.filter = b.dataset.f; state.sel.clear(); renderTabs(); renderList(); });
-  $('q').addEventListener('input', e => { state.q = e.target.value.trim(); state.sel.clear(); renderList(); });
-  $('view').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; state.folded = {}; renderStep2(); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; state.filter = b.dataset.f; state.sel.clear(); plain() ? foldDefault() : (state.folded = {}); renderTabs(); renderList(); });
+  $('q').addEventListener('input', e => { state.q = e.target.value.trim(); state.sel.clear(); plain() ? foldDefault() : (state.folded = {}); renderList(); });
+  $('view').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; plain() ? foldDefault() : (state.folded = {}); renderStep2(); });
   $('foldAll').addEventListener('click', () => { const gs = groups(), all = gs.every(g => state.folded[g.k]); gs.forEach(g => { state.folded[g.k] = !all; }); renderList(); });
 
   // ---------- 여러 건 한꺼번에 ----------
@@ -1070,10 +1204,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const s = $('bulkS').value.trim(); if (!s) { $('bulkS').focus(); return; }
       const t = ids.filter(id => jd(id).j === '이월');
       if (!t.length) { toast('이월사유는 「이월」로 판단한 건에만 넣습니다. 먼저 「이월」을 누르십시오.'); return; }
-      before = JSON.stringify(state.judg); t.forEach(id => jset(id, { S: s, t: 1 })); refresh(t);
+      before = JSON.stringify(state.judg); t.forEach(id => { jset(id, { S: s, t: 1 }); jset(id, { ok: 1, at: now() }); state.edit.delete(id); }); refresh(t);
       msg = '이월 ' + t.length + '건에 사유를 넣었습니다.' + (t.length < ids.length ? ' 이월이 아닌 ' + (ids.length - t.length) + '건은 뺐습니다.' : '');
     } else { before = judge(ids, v); msg = '판단을 바꿨습니다: ' + (v || '미정') + ' ' + ids.length + '건'; }
-    toast(msg, () => { state.judg = JSON.parse(before); save(); renderStep2(); renderChrome(); });
+    toast(msg, () => { const old = JSON.parse(before); [...Object.keys(old), ...Object.keys(state.judg)].forEach(k => dirty.add(k)); state.judg = old; save(); renderStep2(); renderChrome(); });
   });
   let tt;
   function toast(msg, undo) {
@@ -1106,7 +1240,198 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return { entries, problems };
   }
 
-  // ---------- 3 확인·내려받기 ----------
+
+  // ---------- 3 빠짐 점검 ----------
+  const sq = s => String(s == null ? '' : s).replace(/\s+/g, '');
+  const cls = h => h === '일반회계' ? '일반' : '특별';
+  // 이월이 생기기 쉬운 과목: 연구개발비, 시설비및부대비, 민간·자치단체 자본이전, 자산취득비
+  const CARRY = ['207', '401', '402', '403', '405'];
+  const SMALL = 1000000, SMALL_OP = 10000000;
+  const ACT = [['연내 원인행위', '12.31.까지 계약 등 원인행위를 합니다. 연내 지출이 어려우면 사고이월 대상이 됩니다.'],
+    ['이월 예외 검토', '입찰공고를 한 경비, 손실보상비 등 지방재정법 제50조제2항의 예외에 해당하는지 예산부서와 검토합니다.'],
+    ['집행잔액(불용)', '더 쓸 계획이 없는 잔액입니다.']];
+
+  function auditRows() {
+    const m = new Map();
+    state.exec.rows.filter(r => !r.dept || sq(r.dept) === sq(state.dept)).forEach(r => {
+      const k = [r.hoeg, r.sebu, r.mokName].join('|');
+      let a = m.get(k); if (!a) { a = { k, hoeg: r.hoeg, sebu: r.sebu, mokName: r.mokName, mokCode: r.mokCode, A: 0, B: 0, C: 0, pm: 0, ps: 0 }; m.set(k, a); }
+      a.A += r.hyeonaek; a.B += r.wonin; a.C += r.jichul; a.pm += r.iwolMs; a.ps += r.iwolSago;
+    });
+    const used = new Set(), msOk = !!(state.myeongsi && state.myeongsi.deptFound);
+    const mk = (h, s, n) => (h === '일반회계' ? '일반' : h.indexOf('기금') >= 0 ? '기금' : '특별') + '|' + sq(s) + '|' + sq(n);
+    const ms = new Map(); (state.myeongsi ? state.myeongsi.entries : []).forEach(e => { const k = mk(e.hoeg, e.sebu, e.mokName); ms.set(k, (ms.get(k) || 0) + e.iwolWon); });
+    const rows = [...m.values()].map(a => {
+      const k = mk(a.hoeg, a.sebu, a.mokName); a.M = ms.get(k) || 0; if (a.M) used.add(k);
+      a.left = a.A - a.B; a.miss = Math.max(0, a.left - a.M); a.over = Math.max(0, a.M - a.left);
+      a.carry = CARRY.includes((a.mokCode || '').slice(0, 3));
+      a.grp = a.miss <= 0 ? 'none' : a.miss < SMALL || (!a.carry && a.miss < SMALL_OP) ? 'small' : 'main';
+      return a;
+    });
+    rows.sort((x, y) => (y.B === 0) - (x.B === 0) || y.carry - x.carry || y.miss - x.miss);
+    // 특별회계 시트에는 다른 부서 사업도 있어 일반회계만 「집행현황에 없음」으로 본다
+    const lost = (state.myeongsi ? state.myeongsi.entries : []).filter(e => e.hoeg === '일반회계' && !used.has(mk(e.hoeg, e.sebu, e.mokName)));
+    return { rows, lost, msOk };
+  }
+  const aud = k => (store.audit[state.dept] || {})[k] || '';
+  // 파일 안의 상위 합계 행(정책·단위·세부사업 등)과 통계목 합계를 대조
+  function totalCheck(sum) {
+    const up = state.exec.up || {}, out = [];
+    Object.keys(up).sort().forEach(l => {
+      const v = up[l][state.dept] != null ? up[l][state.dept] : state.exec.depts.length < 2 ? up[l][''] : null;
+      if (v != null) out.push([l, v]);
+    });
+    if (!out.length) return { ok: null };
+    const bad = out.find(([, v]) => Math.abs(v - sum) >= 1);
+    return bad ? { ok: false, diff: bad[1] - sum, up: bad[1] } : { ok: true, up: out[0][1] };
+  }
+  const box = (c, t) => '<div class="note ' + c + '">' + t + '</div>';
+  function auditItem(a, msOk) {
+    const v = aud(a.k), n = (l, x, c) => '<div class="r"><small>' + l + '</small><span class="' + (c || '') + '">' + fmt(x) + '</span></div>';
+    return '<div class="arow' + (v ? ' fin' : '') + '" data-k="' + esc(a.k) + '"><div class="nm"><b>' + esc(a.sebu) + '</b><small>' + esc((a.mokCode ? a.mokCode + ' ' : '') + a.mokName + (a.hoeg !== '일반회계' ? ' · ' + a.hoeg : '')) + '</small>' +
+      (a.B === 0 && a.A > 0 ? '<span class="tag req">원인행위 0원</span>' : '') + (!msOk && a.miss > 0 ? '<span class="tag amb">조서 확인 필요</span>' : '') +
+      (a.over ? '<span class="tag req">명시이월과 ' + fmt(a.over) + '원 중복</span>' : '') + (a.pm ? '<span class="tag">전년도 명시이월 ' + fmt(a.pm) + '원 포함</span>' : '') + (a.ps ? '<span class="tag">전년도 사고이월 ' + fmt(a.ps) + '원 포함</span>' : '') + '</div>' +
+      n('예산현액', a.A) + n('원인행위액', a.B) + (msOk ? n('명시이월 확정', a.M) : '<div class="r"><small>명시이월 확정</small><span class="dim">조서 미입력</span></div>') + n(msOk ? '미반영 잔액' : '남은 잔액', a.miss, 'strong') +
+      (a.miss > 0 ? '<div class="seg" role="group" aria-label="처리 방향">' + ACT.map(([t, h]) => '<button type="button" data-a="' + t + '" title="' + h + '" aria-pressed="' + (v === t) + '">' + t + '</button>').join('') + '</div>' : '<span></span>') + '</div>';
+  }
+  function renderAudit() {
+    const { rows, lost, msOk } = auditRows(), S = k => rows.reduce((s, a) => s + a[k], 0);
+    const A = S('A'), B = S('B'), C = S('C'), M = S('M'), miss = S('miss'), over = S('over'), tc = totalCheck(A);
+    const by = g => rows.filter(a => a.grp === g), main = by('main'), small = by('small'), none = by('none');
+    const todo = main.filter(a => !aud(a.k)).length, todoS = small.filter(a => !aud(a.k)).length;
+    const f = (l, v, c) => '<div class="' + (c || '') + '"><small>' + l + '</small><b class="num">' + fmt(v) + '</b></div>';
+    const eqOk = Math.abs(A - (C + (B - C) + M + miss - over)) < 1;
+    const openS = $('auSmall') && $('auSmall').open, openN = $('auNone') && $('auNone').open;
+    $('paneA').innerHTML =
+      '<div class="card eq">' + f('예산현액(원)', A) + '<i>=</i>' + f('지출 완료', C) + '<i>+</i>' + f('사고이월 후보', B - C) + '<i>+</i>' + (msOk ? f('명시이월 확정', M) + '<i>+</i>' : '') + f(msOk ? '명시이월 미반영 잔액' : '원인행위 안 한 잔액', miss, 'key') + (over ? '<i>−</i>' + f('중복', over) : '') + '</div>' +
+      (tc.ok === true && eqOk ? box('good', '✓ 통계목 ' + rows.length + '개의 합계가 자료의 상위 합계 ' + fmt(tc.up) + '원과 1원까지 맞습니다.')
+        : tc.ok === false ? box('bad', '<b>통계목 합계가 자료의 상위 합계와 ' + fmt(Math.abs(tc.diff)) + '원 다릅니다.</b> 상위 합계 ' + fmt(tc.up) + '원, 통계목 합계 ' + fmt(A) + '원입니다. 통계목까지 모두 펼치지 않고 저장한 자료일 수 있습니다.')
+        : box('', '통계목 ' + rows.length + '개의 예산현액은 ' + fmt(A) + '원입니다. 올린 자료에 상위 합계 행이 없어 자동 대조는 하지 못했습니다. e호조 화면의 합계와 맞는지 확인하십시오.')) +
+      (!msOk ? box('warn', '<b>명시이월 조서를 확인해야 합니다.</b> ' + (state.msWb ? '올린 조서에서 이 부서를 찾지 못했습니다.' : '명시이월 확정조서를 올리지 않았습니다.') + ' 아래 잔액에는 이미 명시이월로 확정된 금액이 들어 있을 수 있습니다.') : '') +
+      (lost.length ? box('bad', '<b>명시이월 조서에는 있는데 집행현황에 없는 건 ' + lost.length + '건</b><br>' + lost.map(e => esc(e.sebu + ' · ' + e.mokName + ' · ' + e.saup) + ' ' + fmt(e.iwolWon) + '원').join('<br>')) : '') +
+      '<div class="card au"><div class="auh"><h3>먼저 확인할 잔액 ' + main.length + '건</h3><span class="left ' + (todo ? 'todo' : 'fin') + '">' + (todo ? '미확인 ' + todo + '건' : '확인 완료') + '</span></div>' +
+      '<p class="dim">원인행위가 0원인 사업, 시설비처럼 이월이 생기기 쉬운 과목 순서입니다.</p>' + (main.map(a => auditItem(a, msOk)).join('') || box('', '먼저 확인할 잔액이 없습니다.')) + '</div>' +
+      (small.length ? '<details class="card au" id="auSmall"' + (openS ? ' open' : '') + '><summary><b>소액·경상 잔액 ' + small.length + '건</b> <span class="num">' + fmt(small.reduce((s, a) => s + a.miss, 0)) + '원</span>' + (todoS ? ' <span class="dim">미확인 ' + todoS + '건</span>' : ' <span class="green">확인 완료</span>') + '</summary><div class="hrow"><p class="dim">100만원 미만이거나, 이월이 드문 과목의 1,000만원 미만 잔액입니다.</p>' +
+        (todoS ? '<button type="button" class="btn sm" id="auAll">미확인 ' + todoS + '건 모두 집행잔액으로</button>' : '') + '</div>' + small.map(a => auditItem(a, msOk)).join('') + '</details>' : '') +
+      (none.length ? '<details class="card au" id="auNone"' + (openN ? ' open' : '') + '><summary><b>남은 잔액이 없는 통계목 ' + none.length + '건</b></summary>' + none.map(a => auditItem(a, msOk)).join('') + '</details>' : '');
+    return todo;
+  }
+  $('paneA').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (b) { const k = b.closest('.arow').dataset.k, v = aud(k) === b.dataset.a ? '' : b.dataset.a; saveAudit({ [k]: v }); renderCheck();
+      const n = [...document.querySelectorAll('.arow')].find(r => r.dataset.k === k); if (n) n.querySelector('[data-a="' + b.dataset.a + '"]').focus({ preventScroll: true }); }
+    if (e.target.id === 'auAll') { const o = {}; auditRows().rows.filter(a => a.grp === 'small' && !aud(a.k)).forEach(a => { o[a.k] = '집행잔액(불용)'; }); saveAudit(o); renderCheck();
+      toast('집행잔액으로 표시했습니다: ' + Object.keys(o).length + '건', () => { saveAudit(Object.fromEntries(Object.keys(o).map(k => [k, '']))); renderCheck(); }); }
+  });
+
+  // 내가 작성한 사고이월 조서(요구서 서식) 읽기 — 머리글 글자로 열을 찾는다
+  function parseJoseo(wb) {
+    const out = [], depts = new Set(); let found = false;
+    for (const sn of wb.SheetNames) {
+      const A = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: null });
+      const h = A.findIndex((r, i) => i < 20 && (r || []).some(v => sq(v) === '세부사업명') && r.some(v => sq(v) === '통계목'));
+      if (h < 0) continue;
+      const top = [A[h], A[h - 1] || [], A[h + 1] || []];
+      const col = re => { for (const r of top) { const i = (r || []).findIndex(v => re.test(sq(v))); if (i >= 0) return i; } return -1; };
+      const c = { sebu: col(/^세부사업명$/), mok: col(/^통계목$/), F: col(/부기명/), H: col(/^원인행위액/), I: col(/^지출액/), K: col(/이월액(\(E|$)/), S: col(/^이월사유/) };
+      if (c.K < 0 && (c.H < 0 || c.I < 0)) continue;
+      found = true;
+      A.slice(0, h).forEach(r => (r || []).forEach(v => { const m = String(v == null ? '' : v).match(/^\s*\[(.+)\]\s*$/); if (m && !/ㅇㅇ/.test(m[1])) depts.add(m[1].trim()); }));
+      const n = v => typeof v === 'number' ? v : Number(String(v == null ? '' : v).replace(/[^\d.-]/g, '')) || 0;
+      const tx = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+      const hoeg = /특별|기금/.test(sn) ? '특별' : '일반'; let ls = '', lm = '';
+      for (let i = h + 1; i < A.length; i++) {
+        const r = A[i] || [], F = c.F >= 0 ? tx(r[c.F]) : '', H = n(r[c.H]), I = n(r[c.I]);
+        const s = tx(r[c.sebu]), m = tx(r[c.mok]).replace(/^\d{3}-?\d{0,2}\s*/, '');
+        if (/^(합|소|총)?계$/.test(sq(s)) || /^(합|소|총)?계$/.test(sq(r[0])) || /^(합|소|총)?계$/.test(sq(F))) continue;
+        const K = c.H >= 0 && c.I >= 0 && (H || I) ? H - I : n(r[c.K]), Kw = c.K >= 0 ? n(r[c.K]) : K;
+        if (s) { ls = s; if (!m) lm = ''; } if (m) lm = m;
+        if (!(K || Kw) || !(ls || F)) continue;
+        out.push({ hoeg, sheet: sn, line: i + 1, sebu: s || ls, mok: m || lm, F, H, I, K: Kw || K, calc: K, S: c.S >= 0 ? tx(r[c.S]) : '' });
+      }
+    }
+    if (!found) throw new Error('사고이월 요구서 서식이 아닙니다. 세부사업명·통계목·이월액 열이 필요합니다.');
+    if (!out.length) throw new Error('이월액이 적힌 줄이 없습니다. 내용을 채운 조서인지 확인하십시오.');
+    return { rows: out, depts: [...depts] };
+  }
+
+  function compareJoseo() {
+    const key = (h, s, m) => h + '|' + sq(s) + '|' + sq(m), G = new Map();
+    const get = (k, h, s, m) => { if (!G.has(k)) G.set(k, { k, hoeg: h, sebu: s, mok: m, mi: 0, cap: 0, cts: [], jo: [], idx: [] }); return G.get(k); };
+    state.cands.forEach((x, i) => { if (x.mi <= 0) return;
+      const g = get(key(cls(x.hoeg), x.sebu, x.mokName), x.hoeg, x.sebu, x.mokName);
+      g.mi += x.mi; g.cap += x.cap; g.idx.push(i); itemsOf(x).forEach((it, j) => g.cts.push({ it, id: i + '_' + j })); });
+    state.joseo.rows.forEach(r => { const k = key(r.hoeg, r.sebu, r.mok); get(k, r.hoeg + '회계', r.sebu, r.mok).jo.push(r); });
+    const all = auditRows().rows, list = [...G.values()];
+    list.forEach(g => {
+      g.sum = g.jo.reduce((s, r) => s + r.K, 0); g.diff = g.sum - g.mi;
+      // 계약과 조서 줄 짝짓기: 금액이 같은 것 → 이름이 같은 것 순서
+      const free = new Set(g.jo);
+      const pass = fn => g.cts.forEach(c => { if (c.r || c.it.virtual) return; const r = [...free].find(r => fn(c.it, r)); if (r) { c.r = r; free.delete(r); } });
+      const nm = (a, b) => { a = sq(a); b = sq(b); return a.length > 3 && b.length > 3 && (a.includes(b) || b.includes(a)); };
+      const eq = (a, b) => Math.abs(a - b) < 1;
+      pass((it, r) => eq(it.unpaid, r.K) && nm(it.jeokyo, r.F)); pass((it, r) => eq(it.unpaid, r.K) && eq(it.wonKum, r.H)); pass((it, r) => eq(it.unpaid, r.K)); pass((it, r) => nm(it.jeokyo, r.F));
+      g.free = [...free];
+      const js = g.cts.map(c => jd(c.id).j); g.skip = js.length > 0 && js.every(j => j === '불용' || j === '연내지출');
+      if (!g.jo.length) g.st = g.skip ? 'ok' : 'miss';
+      else if (!g.idx.length) {
+        g.st = 'gone';
+        const ex = all.find(a => cls(a.hoeg) === g.hoeg.slice(0, 2) && sq(a.sebu) === sq(g.sebu) && sq(a.mokName) === sq(g.mok));
+        const near = list.find(o => o.idx.length && !o.jo.length && (Math.abs(o.mi - g.sum) < 1 || (sq(o.mok) === sq(g.mok) && sq(g.sebu).length > 3 && (sq(o.sebu).includes(sq(g.sebu)) || sq(g.sebu).includes(sq(o.sebu))))));
+        g.why = ex ? '이 통계목은 미지출 원인행위가 없습니다. 이미 지출했거나 원인행위를 하지 않은 건인지 확인하십시오.' : near ? '이름이 다르게 적힌 것일 수 있습니다: 「' + near.sebu + ' · ' + near.mok + '」' : '집행현황에 같은 세부사업·통계목이 없습니다. 이름이 e호조와 같은지 확인하십시오.';
+      } else g.st = Math.abs(g.diff) >= 1 ? 'diff' : 'ok';
+    });
+    const ord = { miss: 0, diff: 1, gone: 2, ok: 3 };
+    return list.sort((a, b) => ord[a.st] - ord[b.st] || Math.max(b.mi, b.sum) - Math.max(a.mi, a.sum));
+  }
+  const JT = [['all', '전체'], ['miss', '조서에 없음'], ['diff', '금액 다름'], ['gone', 'e호조에 없음'], ['ok', '일치']];
+  const JL = { miss: ['조서에 없음', 'req'], diff: ['금액 다름', 'amb'], gone: ['e호조에 없음', 'amb'], ok: ['일치', 'okk'] };
+  function joCard(g) {
+    const r = (a, b, cls2, t) => '<tr class="' + cls2 + '"><td>' + a + '</td><td>' + b + '</td><td>' + t + '</td></tr>';
+    const L = it => esc(it.virtual ? '통계목 전체(건별 자료 없음)' : it.jeokyo || '(적요 없음)') + '<small>' + esc(it.georae || '') + '</small><b class="num">' + fmt(it.unpaid) + '원</b>';
+    const R = o => { const s = CO.checkSayu(o.S); return esc(o.F || '(부기명 없음)') + '<small>' + esc(o.sheet) + ' 시트 ' + o.line + '행</small><b class="num">' + fmt(o.K) + '원</b>' + (s ? '<small class="warnt">' + esc(s) + '</small>' : '') + (Math.abs(o.calc - o.K) >= 1 ? '<small class="warnt">원인행위액 − 지출액(' + fmt(o.calc) + '원)과 이월액이 다릅니다.</small>' : ''); };
+    const no = '<span class="dim">없음</span>', virt = g.cts.length && g.cts.every(c => c.it.virtual);
+    let rows = '';
+    if (virt) rows = r(g.cts.map(c => L(c.it)).join(''), g.jo.length ? g.jo.map(R).join('<hr>') : no, '', g.st === 'ok' && g.jo.length ? '합계 일치' : '합계로 비교');
+    else {
+      g.cts.forEach(c => { const d = c.r ? c.r.K - c.it.unpaid : 0, j = jd(c.id).j;
+        rows += r(L(c.it), c.r ? R(c.r) : no, c.r && Math.abs(d) < 1 ? '' : 'hot', c.r ? (Math.abs(d) < 1 ? '일치' : (d > 0 ? '+' : '−') + fmt(Math.abs(d)) + '원') : j === '불용' || j === '연내지출' ? '「' + j + '」 판단' : '빠짐'); });
+      g.free.forEach(o => { rows += r(no, R(o), 'hot', '맞는 계약 없음'); });
+    }
+    return '<div class="card jo"><div class="joh"><div><span class="tag ' + JL[g.st][1] + '">' + JL[g.st][0] + '</span> <b>' + esc(g.sebu || '(세부사업명 없음)') + '</b> <span class="dim">' + esc(g.mok) + '</span></div>' +
+      '<div class="mets"><span>e호조 미지출 <b>' + fmt(g.mi) + '</b></span><span>내 조서 <b>' + fmt(g.sum) + '</b></span><span>차이 <b class="' + (Math.abs(g.diff) >= 1 ? 'red' : '') + '">' + (g.diff > 0 ? '+' : g.diff < 0 ? '−' : '') + fmt(Math.abs(g.diff)) + '</b></span></div></div>' +
+      (g.why ? box('warn', esc(g.why)) : '') + (g.idx.length && g.sum > g.cap + 0.5 ? box('bad', '조서 금액이 사고이월 가능액 상한(' + fmt(g.cap) + '원)을 넘습니다.') : '') + (g.skip && !g.jo.length ? box('', '2단계에서 모두 불용·연내지출로 판단해 조서에 없어도 됩니다.') : '') +
+      '<table class="jt"><thead><tr><th>e호조 미지출 원인행위</th><th>내 조서</th><th>결과</th></tr></thead><tbody>' + rows + '</tbody></table>' + (g.idx.length ? '<button type="button" class="link" data-mok="' + g.idx[0] + '">건별 판단에서 보기</button>' : '') + '</div>';
+  }
+  function renderJoseo() {
+    if (!state.joseo) { $('paneB').innerHTML = '<div class="card empty"><b>작성한 사고이월 조서를 올리면 e호조 자료와 줄마다 맞춰 봅니다.</b><p>제출 서식(사고이월 요구서) 엑셀이면 됩니다. 조서에 없는 계약, 금액이 다른 건, e호조에 없는 건을 찾아냅니다.</p><button type="button" class="btn primary" data-pick>조서 파일 선택</button></div>'; return null; }
+    const list = compareJoseo(), n = k => k === 'all' ? list.length : list.filter(g => g.st === k).length, bad = list.length - n('ok');
+    const missCt = list.reduce((s, g) => s + g.cts.filter(c => !c.it.virtual && !c.r && !['불용', '연내지출'].includes(jd(c.id).j)).length, 0);
+    const tot = list.reduce((s, g) => [s[0] + g.mi, s[1] + g.sum], [0, 0]), dd = state.joseo.depts;
+    const show = list.filter(g => state.jf === 'all' || g.st === state.jf);
+    $('paneB').innerHTML = '<div class="card eq">' + [['e호조 미지출 원인행위(원)', tot[0]], ['내 조서 이월액', tot[1]], ['차이', tot[1] - tot[0], 'key']].map(([l, v, c]) => '<div class="' + (c || '') + '"><small>' + l + '</small><b class="num">' + (v < 0 ? '−' : '') + fmt(Math.abs(v)) + '</b></div>').join('') + '</div>' +
+      (bad ? box('warn', '<b>확인할 통계목이 ' + bad + '개 있습니다.</b>' + (state.contracts ? ' 조서에서 짝을 찾지 못한 계약은 ' + missCt + '건입니다.' : '')) : box('good', '✓ 조서 금액이 e호조 미지출 원인행위와 모두 맞습니다.')) +
+      (dd.length && !dd.some(d => sq(d) === sq(state.dept)) ? box('bad', '조서의 부서는 「' + esc(dd.join(', ')) + '」, 검토 중인 부서는 「' + esc(state.dept) + '」입니다. 같은 부서 자료인지 확인하십시오.') : '') +
+      (!state.contracts ? box('', '지출집행현황(품의)을 함께 올리면 계약 한 건씩 맞춰 봅니다. 지금은 통계목 합계로만 비교합니다.') : '') +
+      '<div class="tabs t5">' + JT.map(([k, l]) => '<button type="button" data-jf="' + k + '" aria-pressed="' + (state.jf === k) + '"><span>' + l + '</span><b class="num">' + n(k) + '</b></button>').join('') + '</div>' +
+      (show.map(joCard).join('') || '<div class="card empty">해당하는 통계목이 없습니다.</div>');
+    return bad;
+  }
+  function renderCheck() {
+    if (!state.cands) return;
+    const a = renderAudit(), b = renderJoseo();
+    $('paneA').hidden = state.pane !== 'A'; $('paneB').hidden = state.pane !== 'B';
+    document.querySelectorAll('#panes button').forEach(x => x.setAttribute('aria-pressed', x.dataset.pane === state.pane));
+    $('pnA').textContent = a ? '미확인 ' + a + '건' : '확인 완료'; $('pnB').textContent = b == null ? '조서 올리기' : b ? '확인 필요 ' + b + '개' : '모두 일치';
+  }
+  $('panes').addEventListener('click', e => { const b = e.target.closest('[data-pane]'); if (b) { state.pane = b.dataset.pane; renderCheck(); } });
+  $('paneB').addEventListener('click', e => {
+    const f = e.target.closest('[data-jf]'), m = e.target.closest('[data-mok]');
+    if (f) { state.jf = f.dataset.jf; renderCheck(); document.querySelector('[data-jf="' + state.jf + '"]').focus({ preventScroll: true }); }
+    else if (m) jump(Number(m.dataset.mok)); else if (e.target.closest('[data-pick]')) $('fAll').click();
+  });
+
+  // ---------- 4 확인·내려받기 ----------
   const LV = { stop: '중지 — 그대로는 요구 불가', warn: '확인 필요', info: '참고' };
   function renderStep3() {
     const { entries, problems } = collectEntries(), c = counts();
@@ -1126,12 +1451,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<div class="note">기계적 점검 기준으로 걸리는 쟁점이 없습니다.</div>';
   }
   function jump(i, id, k) {
-    state.filter = 'all'; state.q = ''; $('q').value = ''; state.folded = {}; go(2);
+    state.filter = 'all'; state.q = ''; $('q').value = ''; const g = groups().find(g => g.list.includes(i)); state.folded = Object.fromEntries(groups().map(o => [o.k, o.k !== g.k])); if (id) state.edit.add(id); go(2);
     const el = id ? elOf(id) : $('mok_' + i); if (!el) return;
     el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2000);
     const f = k && el.querySelector('[data-k="' + k + '"]'); if (f) f.focus({ preventScroll: true });
   }
-  $('p3').addEventListener('click', e => {
+  $('p4').addEventListener('click', e => {
     const f = e.target.closest('[data-fix]'), m = e.target.closest('[data-mok]');
     if (f) jump(Number(f.dataset.fix.split('_')[0]), f.dataset.k ? f.dataset.fix : null, f.dataset.k);
     else if (m) jump(Number(m.dataset.mok));
@@ -1174,10 +1499,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       r2.push([x.hoeg, state.dept, x.sebu, x.mokName, it.contract || '', it.jeokyo || '', it.georae || '', it.wonIl || '', it.wonKum, it.gyeol, it.unpaid, v.j || '', v.j === '이월' ? valF(v, it) : '', v.S || '']);
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(r2), '미지출 건별·판단');
+    const au = auditRows();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['회계', '세부사업', '통계목', '예산현액', '원인행위액', '지출액', '원인행위 안 한 잔액', '명시이월 확정', au.msOk ? '명시이월 미반영 잔액' : '남은 잔액(조서 확인 필요)', '처리 방향'],
+      ...au.rows.map(a => [a.hoeg, a.sebu, a.mokName, a.A, a.B, a.C, a.left, a.M, a.miss, a.miss > 0 ? aud(a.k) || '미확인' : ''])]), '예산 전체 점검');
     dl(new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], { type: 'application/octet-stream' }), '사고이월검토표_' + state.dept + '_' + ymd() + '.xlsx');
   });
 
-  // ---------- 4 e호조 입력표 ----------
+  // ---------- 5 e호조 입력표 ----------
   const MINUS = n => (n < 0 ? '-' : '') + fmt(Math.abs(n));
   function renderEhojo() {
     const box = $('ehTable'), { entries } = state.cands ? collectEntries() : { entries: [] };
@@ -1211,7 +1539,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $('zoomX').addEventListener('click', () => $('zoom').close());
   $('zoom').addEventListener('click', e => { if (e.target === $('zoom')) $('zoom').close(); });
 
-  go(location.hash === '#step4' ? 4 : 1, false);
+  go(location.hash === '#step5' ? 5 : 1, false);
 })();
 </script>
 </body>
