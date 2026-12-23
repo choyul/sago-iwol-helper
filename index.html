@@ -1542,6 +1542,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const inScope = id => { const s = scopeNow(); return s === 'all' || (s === 'sel' ? state.pick.has(id) : isSaved(id)); };
   const scoped = list => list.filter(e => inScope(e.key));
   const msScoped = list => { const s = scopeNow(); return list.filter(e => s === 'all' || (s === 'sel' ? e.ids.some(id => state.pick.has(id)) : e.touch)); };
+  // 통계목 불용액(원): 예산현액 − 지출액 − 명시이월 − 아직 지출하지 않은 계약(「불용」으로 고른 것은 빼지 않는다)
+  function mokBuly(i) {
+    const x = state.cands[i], keep = itemsOf(x).reduce((s, it, j) => { const v = jd(i + '_' + j).j; return s + (v === '불용' || v === '명시이월' ? 0 : it.wonKum - it.gyeol); }, 0);
+    return Math.max(0, x.hyeonaek - x.jichul - (x.msAdj || 0) - keep);
+  }
+  // 요구서 예산액(A): 통계목의 첫 줄에 통계목 불용액을 얹는다. 같은 통계목 줄을 더하면 불용액(D=A-C-E)이 통계목 불용액과 같아진다
+  function withBudget(entries) {
+    const seen = new Set();
+    return entries.map(e => { if (seen.has(e.ci)) return e; seen.add(e.ci); const b = mokBuly(e.ci); return Object.assign({}, e, { G: e.H + b, buly: b }); });
+  }
   function collectEntries() {
     const entries = [], problems = [];
     state.cands.forEach((x, i) => {
@@ -1549,7 +1559,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const id = i + '_' + j, v = jd(id);
         if (v.j !== '이월') return;
         const F = valF(v, it).trim(), S = (v.S || '').trim();
-        const G = it.wonKum; // 요구서 1면 예산액(A)은 원인행위액으로 채운다
+        const G = it.wonKum; // 예산액(A)의 바탕은 원인행위액. 통계목 첫 줄에는 내려받을 때 통계목 불용액을 얹는다(withBudget)
         itemProblems(id).forEach(([k, text]) => problems.push({ id, k, where: x.sebu + ' · ' + x.mokName + ' · ' + (F || '(부기명 없음)'), text }));
         entries.push({
           hoegSheet: x.hoeg === '일반회계' ? '일반회계' : '특별회계',
@@ -2192,12 +2202,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const ymd = () => { const t = new Date(); return t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0'); };
   $('scopeBox').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (!b) return; state.scope = b.dataset.scope; $('checkList').innerHTML = ''; renderStep3(); });
   $('btnReq').addEventListener('click', async () => {
-    const entries = scoped(collectEntries().entries); if (!entries.length) return;
+    const entries = withBudget(scoped(collectEntries().entries)); if (!entries.length) return;
     $('btnReq').disabled = true;
     try {
       dl(await CO.buildRequest(TEMPLATE_B64, state.dept, entries), '사고이월요구서_' + state.dept + '_' + ymd() + '.xlsx');
       state.made = true;
-      $('checkList').innerHTML = '<div class="note" style="margin-top:12px"><b>요구서를 내려받았습니다.</b> 파일에서 직접 채울 것이 남아 있습니다.<br>· 1면 예산액(A)은 원인행위액으로 채웠습니다. 부기별 예산액이 다르면 고치십시오.<br>' + (entries.some(x => Math.abs(FUND.reduce((s, [k]) => s + x.R[k], 0) - (x.H - x.I)) >= 1) ? '· 2면 재원별 이월액: 비어 있거나 합계가 이월액과 다른 건이 있습니다. 「보완할 내용」에서 고친 뒤 다시 내려받으십시오.<br>' : '') + '· 확인자·작성자 성명, 출력 후 날인<br>· 2027년 세부사업이 바뀌면 2면 과목</div>';
+      $('checkList').innerHTML = '<div class="note" style="margin-top:12px"><b>요구서를 내려받았습니다.</b> 파일에서 직접 채울 것이 남아 있습니다.<br>' + (() => { const b = entries.filter(x => x.buly > 0); return '· 1면 예산액(A): 통계목의 첫 줄에 그 통계목의 불용액을 더해 적었습니다. 같은 통계목의 줄을 더하면 불용액(D)이 통계목 불용액과 같습니다. 나머지 줄은 원인행위액입니다.<br>· 불용액 = 예산현액 − 지출액 − 명시이월 − 아직 지출하지 않은 계약. ' + (b.length ? '불용액이 나온 통계목 ' + b.length + '개, 합계 <b>' + fmt(b.reduce((s, x) => s + x.buly, 0)) + '원</b>. ' : '이번 요구서에는 불용액이 나온 통계목이 없습니다. ') + '「불용」으로 고른 계약의 미지출은 불용액에 넣었습니다.<br>'; })() + (entries.some(x => Math.abs(FUND.reduce((s, [k]) => s + x.R[k], 0) - (x.H - x.I)) >= 1) ? '· 2면 재원별 이월액: 비어 있거나 합계가 이월액과 다른 건이 있습니다. 「보완할 내용」에서 고친 뒤 다시 내려받으십시오.<br>' : '') + '· 확인자·작성자 성명, 출력 후 날인<br>· 2027년 세부사업이 바뀌면 2면 과목</div>';
     } catch (err) { $('checkList').innerHTML = '<div class="note bad" style="margin-top:12px">요구서 생성 실패: ' + esc(err.message) + '</div>'; }
     $('btnReq').disabled = false; renderChrome();
   });
@@ -2213,7 +2223,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const R = {};
         if (F && F.one) R[F.fs[0].col] = K;
         else if (F) { const ks = ratioKeys(F), tot = ks.reduce((t, k) => t + F.cap[k], 0); let rest = K; ks.forEach(k => { R[k] = Math.floor(K * F.cap[k] / tot); rest -= R[k]; }); if (ks.length) R[ks.includes('Y') ? 'Y' : ks[0]] += rest; }
-        out.push({ sheet: g.hoeg === '일반회계' ? '일반회계' : '특별회계', A: r.saup, pol: x ? x.pol || '' : '', unit: x ? x.unit || '' : '', sebu: r.sebu, pyeon: x ? CO.pyeonName((x.mokCode || '').split('-')[0]) || '' : '', mok: r.mok, G, H: G - K, I: 0, K, R, cut: K < r.m, m: r.m, S: RS, k: g.k.replace(/^기금/, '특별'), touch: !!(x && (RS || K < r.m)), ids: x ? itemsOf(x).map((it, j) => xi + '_' + j) : [] });
+        // 조서에 사업별 예산액이 없어 통계목 예산현액을 쓴 줄은 실제 지출액을 적고 나머지를 불용액으로 둔다(예산액 − 지출액 − 불용액 = 이월액)
+        const own = r.A0 == null && g.rows.length === 1 && g.ex, Hc = own ? Math.floor(g.ex.C / 1000) : 0, real = own && G - Hc - K >= 0;
+        out.push({ sheet: g.hoeg === '일반회계' ? '일반회계' : '특별회계', A: r.saup, pol: x ? x.pol || '' : '', unit: x ? x.unit || '' : '', sebu: r.sebu, pyeon: x ? CO.pyeonName((x.mokCode || '').split('-')[0]) || '' : '', mok: r.mok, G, H: real ? Hc : G - K, I: real ? G - Hc - K : 0, real, K, R, cut: K < r.m, m: r.m, S: RS, k: g.k.replace(/^기금/, '특별'), touch: !!(x && (RS || K < r.m)), ids: x ? itemsOf(x).map((it, j) => xi + '_' + j) : [] });
       });
     });
     return out;
@@ -2333,7 +2345,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         if (!nr) { log.left.push(e); return; }
         putT('A', nr, e.A); putT('B', nr, e.pol); putT('C', nr, e.unit); putT('D', nr, e.sebu); putT('E', nr, e.pyeon); putT('F', nr, e.mok);
         putT('L', nr, e.pol); putT('M', nr, e.unit); putT('N', nr, e.sebu); putT('O', nr, e.pyeon); putT('P', nr, e.mok); putT('Q', nr, e.S);
-        put('G', nr, e.G); add('G', e.G); put('H', nr, e.H); add('H', e.H); put('J', nr, e.K); add('J', e.K); if (P0.K2) { put(P0.K2, nr, e.K); add(P0.K2, e.K); }
+        put('G', nr, e.G); add('G', e.G); put('H', nr, e.H); add('H', e.H); if (e.I) { put('I', nr, e.I); add('I', e.I); } put('J', nr, e.K); add('J', e.K); if (P0.K2) { put(P0.K2, nr, e.K); add(P0.K2, e.K); }
         let rs = 0; Object.keys(P0.f).forEach(k => { const v = e.R[k] || 0; if (v) { put(P0.f[k], nr, v); add(P0.f[k], v); rs += v; } }); if (P0.R) { put(P0.R, nr, rs); add(P0.R, rs); }
         log.added.push(Object.assign({ row: nr }, e));
       });
