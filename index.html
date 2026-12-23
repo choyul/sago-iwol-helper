@@ -115,6 +115,7 @@
   .item .un{font-weight:700;font-size:15px} .item .un small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
   .form{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,3fr) 160px minmax(0,4fr) auto;gap:10px;align-items:start;padding-top:6px}
   .form label span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:2px}
+  .form .exp span{display:block;font-size:12.5px;color:var(--dim);margin-bottom:2px} .form .exp b{display:block;font-size:16px;line-height:38px} .form .exp small{display:block;font-size:12.5px;color:var(--dim);margin-top:3px} .form .exp{text-align:right}
   .form .hint{font-size:12.5px;color:var(--dim);margin-top:3px} .form .hint.err{color:var(--stop)}
   .form input.err{border-color:var(--stop)}
   .empty{padding:36px 16px;text-align:center;color:var(--dim);margin-top:12px}
@@ -202,7 +203,7 @@
     .item{grid-template-columns:18px minmax(0,1fr)} .item>input{grid-row:1}
     .item .am,.item .un,.item .seg,.form{grid-column:2;text-align:left} .item .un{grid-row:3} .item .seg{grid-row:4} .form{grid-row:5}
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
-    .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
+    .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .form .exp{text-align:left} .form .exp b{line-height:1.5} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
     .bulk input{flex:1 1 100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
@@ -963,10 +964,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function fieldProblems(id) {
     const v = jd(id); if (v.j !== '이월') return [];
     const { it } = at(id), out = [];
-    const G = Number(String(v.G != null ? v.G : it.wonKum).replace(/[^\d.-]/g, '')) || 0;
     if (!valF(v, it).trim()) out.push(['F', '부기명(요구서 사업명)이 비어 있습니다.']);
     const s = CO.checkSayu((v.S || '').trim()); if (s) out.push(['S', s]);
-    if (G < it.wonKum - it.gyeol) out.push(['G', '부기 예산액(' + fmt(G) + ')이 이월액(' + fmt(it.wonKum - it.gyeol) + ')보다 작습니다.']);
     return out;
   }
   const mokSum = i => itemsOf(state.cands[i]).reduce((s, it, j) => s + (jd(i + '_' + j).j === '이월' ? it.wonKum - it.gyeol : 0), 0);
@@ -1111,7 +1110,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const err = pb[k] && (v.t || k !== 'S' || v.S);
         return '<label><span>' + lb + '</span><input type="text" data-k="' + k + '" class="' + (c || '') + (err ? ' err' : '') + '" value="' + esc(val) + '" placeholder="' + ph + '"><div class="hint' + (err ? ' err' : '') + '">' + esc(err ? pb[k] : '') + '</div></label>';
       };
-      h += '<div class="form">' + fld('F', '부기명(요구서 사업명)', valF(v, it), '공사명·부기명') + fld('G', '부기 예산액(원)', v.G != null ? v.G : fmt(it.wonKum), '', 'r') +
+      h += '<div class="form">' + fld('F', '부기명(요구서 사업명)', valF(v, it), '공사명·부기명') + '<div class="exp"><span>사고이월 예상액(원)</span><b class="num">' + fmt(it.wonKum - it.gyeol) + '</b><small>원인행위 − 기지출</small></div>' +
         fld('S', '이월사유', v.S || '', '예: 보상협의 지연(협의 지연 사유), 용역기간 미도래(27.2월 준공 예정)') + '<button type="button" class="btn primary" data-save>저장</button></div>';
     } else if (j) {
       const pb = fieldProblems(id);
@@ -1229,7 +1228,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const id = i + '_' + j, v = jd(id);
         if (v.j !== '이월') return;
         const F = valF(v, it).trim(), S = (v.S || '').trim();
-        const G = Number(String(v.G != null ? v.G : it.wonKum).replace(/[^\d.-]/g, '')) || 0;
+        const G = it.wonKum; // 요구서 1면 예산액(A)은 원인행위액으로 채운다
         itemProblems(id).forEach(([k, text]) => problems.push({ id, k, where: x.sebu + ' · ' + x.mokName + ' · ' + (F || '(부기명 없음)'), text }));
         entries.push({
           hoegSheet: x.hoeg === '일반회계' ? '일반회계' : '특별회계',
@@ -1489,7 +1488,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     try {
       dl(await CO.buildRequest(TEMPLATE_B64, state.dept, entries), '사고이월요구서_' + state.dept + '_' + ymd() + '.xlsx');
       state.made = true;
-      $('checkList').innerHTML = '<div class="note" style="margin-top:12px"><b>요구서를 내려받았습니다.</b> 파일에서 직접 채울 것이 남아 있습니다.<br>· 2면 재원별 이월액(국비·도비·군비)<br>· 확인자·작성자 성명, 출력 후 날인<br>· 2027년 세부사업이 바뀌면 2면 과목</div>';
+      $('checkList').innerHTML = '<div class="note" style="margin-top:12px"><b>요구서를 내려받았습니다.</b> 파일에서 직접 채울 것이 남아 있습니다.<br>· 1면 예산액(A)은 원인행위액으로 채웠습니다. 부기별 예산액이 다르면 고치십시오.<br>· 2면 재원별 이월액(국비·지특·기금·도비·군비): e호조 이월요구(16048)에서 통계목을 더블클릭하면 나오는 「이월요구재원목록」의 재원별 잔액을 보고 적습니다. 건마다 합계가 이월액과 같아야 합니다.<br>· 확인자·작성자 성명, 출력 후 날인<br>· 2027년 세부사업이 바뀌면 2면 과목</div>';
     } catch (err) { $('checkList').innerHTML = '<div class="note bad" style="margin-top:12px">요구서 생성 실패: ' + esc(err.message) + '</div>'; }
     $('btnReq').disabled = false; renderChrome();
   });
