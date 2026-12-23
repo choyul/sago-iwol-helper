@@ -383,7 +383,7 @@
 
   <section id="p2" hidden>
     <div class="phead"><h2>건마다 이월할지 판단하세요</h2>
-      <p>사고이월할 건은 「이월」을 누르고 사유와 재원을 적어 저장합니다. 12.31.까지 지출할 건은 「연내지출」, 쓰지 않을 건은 「불용」을 누릅니다. 명시이월 확정조서에 있던 금액은 그대로 명시이월로 넘어가므로 사고이월하지 않습니다.</p></div>
+      <p>사고이월할 건은 「사고이월」을 누르고 사유와 재원을 적어 저장합니다. 12.31.까지 지출할 건은 「연내지출」, 쓰지 않을 건은 「불용」을 누릅니다. 명시이월 확정조서에 있던 금액은 그대로 명시이월로 넘어가므로 사고이월하지 않습니다.</p></div>
     <div class="figs" id="figs"></div>
     <div id="msNote"></div>
     <div class="chips" id="tabs"></div>
@@ -768,7 +768,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (ms > msAdj) ops.push({ level: 'warn', text: (msPaid > 0 ? '명시이월 확정 뒤 원인행위해 올해 지출한 금액이 ' + fmt(msPaid) + '원입니다. ' : '지출하고 남은 예산이 확정액보다 적습니다. ') + '명시이월은 ' + fmt(ms / 1000) + '천원에서 ' + fmt(msAdj / 1000) + '천원으로 감액해 명시이월 조서에 적으십시오.' });
       if (msAdj > 0 && capRaw < 1 && mi > 0) ops.push({ level: 'info', text: '미지출 ' + fmt(mi) + '원은 모두 명시이월 ' + fmt(msAdj / 1000) + '천원에 들어 있어 그대로 내년으로 넘어갑니다. 사고이월로 다시 요구하지 않습니다. 올해 안에 지출하면 그만큼 명시이월을 줄입니다.' });
       else if (msAdj > 0 && msPost - msPaid > 0) ops.push({ level: 'info', text: '명시이월 확정 뒤 원인행위한 금액 중 아직 지출하지 않은 ' + fmt(msPost - msPaid) + '원은 명시이월에 들어 있어 그대로 내년으로 넘어갑니다. 사고이월로 다시 요구하지 않습니다. 올해 안에 지출하면 그만큼 명시이월을 줄입니다.' });
-      if (msAdj > 0 && capRaw >= 1 && mi > jan - msAdj) ops.push({ level: 'warn', text: '미지출 ' + fmt(mi) + '원 중 명시이월 ' + fmt(msAdj / 1000) + '천원으로 넘어가는 금액을 빼면 사고이월로 요구할 수 있는 금액은 ' + fmt(capRaw) + '원입니다. 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다. 명시이월로 넘어가는 계약은 「명시이월 포함」을 누르십시오. 확정 뒤 원인행위한 계약은 처음부터 「명시이월 포함」으로 골라 두었습니다. 확정조서에 없던 계약만 「이월」을 누릅니다.' });
+      if (msAdj > 0 && capRaw >= 1 && mi > jan - msAdj) ops.push({ level: 'warn', text: '미지출 ' + fmt(mi) + '원 중 명시이월 ' + fmt(msAdj / 1000) + '천원으로 넘어가는 금액을 빼면 사고이월로 요구할 수 있는 금액은 ' + fmt(capRaw) + '원입니다. 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다. 명시이월로 넘어가는 계약은 「명시이월 포함」을 누르십시오. 확정 뒤 원인행위한 계약은 처음부터 「명시이월 포함」으로 골라 두었습니다. 확정조서에 없던 계약만 「사고이월」을 누릅니다.' });
       if (a.iwolSago > 0 && mi > 0) ops.push({ level: 'warn', text: '예산현액에 전년도 사고이월 ' + fmt(a.iwolSago) + '원이 들어 있습니다. 전년도에 사고이월한 돈을 다시 이월할 수 있는지 예산부서에 확인하십시오. 이 돈이 미지출에 남아 있는지는 올린 자료로 알 수 없습니다.' + (mi > sagoRest ? ' 전년도 사고이월을 뺀 예산은 ' + fmt(sagoRest) + '원이라, 미지출 중 적어도 ' + fmt(mi - sagoRest) + '원은 전년도 사고이월에서 나온 돈입니다.' : ''), ex: '다만 회계연도 말에 계약 이행이 완료되어 연내 지출이 곤란한 경우 등은 지방회계법 제7조제1항 단서에 따라 다음 연도 1월 20일까지 지출 처리할 수 있습니다. 정말 예외인 경우에만 가능하니 회계부서와 확인하십시오.' });
       if (a.iwolMs > 0 && mi > 0) ops.push({ level: 'info', text: '예산현액에 전년도 명시이월 ' + fmt(a.iwolMs) + '원이 들어 있습니다. 명시이월분은 기간연장(사고이월)이 1회 가능하며, 2027년 세부사업 존속 여부를 예산부서에 확인한 뒤 요구하십시오.' });
       if (a.iwolGyesok > 0 && mi > 0) ops.push({ level: 'info', text: '계속비이월 재원이 포함된 통계목입니다. 계속비이월은 별도 구분으로 요구해야 합니다.' });
@@ -1348,7 +1348,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   // ---------- 2 건별 판단 ----------
-  const FILTERS = [['all', '전체'], ['none', '미정'], ['이월', '이월'], ['명시이월', '명시이월 포함'], ['불용', '불용'], ['연내지출', '연내지출'], ['fix', '보완 필요']];
+  const FILTERS = [['all', '전체'], ['none', '미정'], ['이월', '사고이월'], ['명시이월', '명시이월 포함'], ['불용', '불용'], ['연내지출', '연내지출'], ['fix', '보완 필요']];
   function shown(id) {
     const j = jd(id).j || 'none', f = state.filter;
     if (f === 'fix' ? !itemProblems(id).length : f !== 'all' && f !== j) return false;
@@ -1426,8 +1426,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!r.length) r.push('지출하고 남은 예산보다 많이 골랐습니다. 금액을 확인하십시오.');
     return '이월 선택 합계(' + fmt(mokSum(i)) + '원)가 사고이월 가능액(' + fmt(x.cap) + '원)을 넘습니다. ' + r.join(' ');
   };
-  // ---------- 명시이월로 남기는 금액의 사유(통계목마다 하나). 사고이월 건과 같은 사유를 함께 쓸 수 있다 ----------
-  // 명시이월은 확정조서 금액 그대로 넘어간다. 「이월」(사고이월)로 골라도 명시이월을 줄이지 않는다
+  // ---------- 명시이월로 남기는 금액의 사유(통계목마다 하나). 사고이월 사유는 계약마다 따로 적는다 ----------
+  // 명시이월은 확정조서 금액 그대로 넘어간다. 「사고이월」로 골라도 명시이월을 줄이지 않는다
   function msSync(i) { const x = state.cands[i]; if (!x || !(x.ms > 0)) return; x.msAdj0 = x.msAdj; x.cap0 = x.cap; x.msCut = 0; }
   // 명시이월 확정 뒤 원인행위한 건: 미지출 합계가 명시이월 안에 들어가면 「명시이월에 포함」으로 잠근다
   const isPost = it => !it.virtual && !!CO.msDate && String(it.wonIl || '').replace(/[^0-9]/g, '') > CO.msDate;
@@ -1443,7 +1443,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const mokMets = i => { const x = state.cands[i], m = (n, v, c) => '<span>' + n + ' <b class="' + (c || '') + '">' + fmt(v) + '</b></span>'; return m('미지출', x.mi) + m('이월 가능액', x.cap, 'green'); };
   const msrKey = i => { const x = state.cands[i]; return msKey(x.hoeg, x.sebu, x.mokName); };
   const msrOf = i => (store.msr[state.dept] || {})[msrKey(i)] || {};
-  const msrSame = i => msrOf(i).same !== false;
   const msrIds = i => itemsOf(state.cands[i]).map((_, j) => i + '_' + j).filter(id => jd(id).j === '이월');
   function msrSave(i, o) {
     save(); const cur = saveOk ? load() : store, d = cur.msr[state.dept] || (cur.msr[state.dept] = {}), k = msrKey(i);
@@ -1451,22 +1450,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function msrHtml(i) {
     const x = state.cands[i]; if (!(x.ms > 0) || !(x.msAdj > 0)) return '';
-    const o = msrOf(i), n = msrIds(i).length;
+    const o = msrOf(i);
     return '<div class="msr" data-msr="' + i + '"><div class="mh"><b>명시이월로 남기는 금액</b><b class="num">' + fmt(x.msAdj / 1000) + '천원</b><small>' + (x.ms > x.msAdj ? '확정 ' + fmt(x.ms / 1000) + '천원 − ' + (x.msPaid > 0 ? '확정 뒤 원인행위해 지출한 금액 등 ' : '남은 예산이 모자란 ') + fmt((x.ms - x.msAdj) / 1000) + '천원' : '확정액 그대로' + (x.msPost > 0 ? ' · 확정 뒤 원인행위한 ' + fmt(x.msPost) + '원도 명시이월로 넘어갑니다' : '')) + '</small></div>' +
-      '<div class="mf"><label><span>명시이월 사유</span><input type="text" data-msrs value="' + esc(o.S || '') + '" placeholder="예: 성과평가를 준공 다음 해에 진행(27년 상반기 완료 예정)"></label><button type="button" class="btn primary" data-msrsave>저장</button></div>' +
-      '<div class="mo"><label class="ck"><input type="checkbox" data-msrsame' + (msrSame(i) ? ' checked' : '') + '> 이 통계목의 사고이월 건에도 같은 사유 쓰기' + (n ? ' <small>(지금 ' + n + '건)</small>' : '') + '</label>' + (o.S ? '<span class="green">✓ 저장됨' + (o.at ? ' ' + o.at : '') + '</span>' : '') + '</div></div>';
+      '<div class="mf"><label><span>명시이월 요구서에 적을 사유</span><input type="text" data-msrs value="' + esc(o.S || '') + '" placeholder="예: 성과평가를 준공 다음 해에 진행(27년 상반기 완료 예정)"></label><button type="button" class="btn primary" data-msrsave>저장</button></div>' +
+      '<div class="mo"><span class="dim">명시이월 요구서에만 들어갑니다. 사고이월 사유는 아래 계약마다 따로 적습니다.</span>' + (o.S ? '<span class="green">✓ 저장됨' + (o.at ? ' ' + o.at : '') + '</span>' : '') + '</div></div>';
   }
   const msrDraw = i => { const el = document.querySelector('#mok_' + i + ' .msr'); if (el) el.outerHTML = msrHtml(i); };
   function msrCommit(i) {
     const el = document.querySelector('#mok_' + i + ' .msr'); if (!el) return;
-    const S = el.querySelector('[data-msrs]').value.trim(), same = el.querySelector('[data-msrsame]').checked;
-    msrSave(i, { S, same, at: now() });
-    let n = 0;
-    if (same && S) { const ids = msrIds(i); ids.forEach(id => { jset(id, { S, t: 1 }); jset(id, { ok: fieldProblems(id).length ? 0 : 1 }); }); n = ids.length; if (n) { state.made = false; save(); refresh(ids); } }
+    const S = el.querySelector('[data-msrs]').value.trim();
+    msrSave(i, { S, same: false, at: now() });
     msrDraw(i); renderChrome();
-    toast(!S ? '명시이월 사유를 비웠습니다.' : n ? '명시이월 사유를 저장하고, 사고이월 ' + n + '건에도 같은 사유를 넣었습니다.' : '명시이월 사유를 저장했습니다.');
+    toast(!S ? '명시이월 사유를 비웠습니다.' : '명시이월 사유를 저장했습니다.');
   }
-  const overHtml = i => (isOver(i) ? '<li class="stop">' + esc(overWhy(i)) + '</li>' : '') + (msPick(i) > (state.cands[i].msAdj || 0) + 999 ? '<li class="stop">「명시이월 포함」으로 고른 합계(' + fmt(msPick(i)) + '원)가 ' + (state.cands[i].ms > 0 ? '이 통계목의 명시이월(' + fmt((state.cands[i].msAdj || 0) / 1000) + '천원)보다 많습니다. 명시이월 확정조서에 없던 계약이면 「이월」(사고이월), 12.31.까지 지출하면 「연내지출」로 바꾸십시오.' : '많은데, 이 통계목에는 확정된 명시이월이 없습니다. 명시이월 확정조서를 올렸는지, 사업명이 같은지 확인하십시오.') + '</li>' : '');
+  const overHtml = i => (isOver(i) ? '<li class="stop">' + esc(overWhy(i)) + '</li>' : '') + (msPick(i) > (state.cands[i].msAdj || 0) + 999 ? '<li class="stop">「명시이월 포함」으로 고른 합계(' + fmt(msPick(i)) + '원)가 ' + (state.cands[i].ms > 0 ? '이 통계목의 명시이월(' + fmt((state.cands[i].msAdj || 0) / 1000) + '천원)보다 많습니다. 명시이월 확정조서에 없던 계약이면 「사고이월」, 12.31.까지 지출하면 「연내지출」로 바꾸십시오.' : '많은데, 이 통계목에는 확정된 명시이월이 없습니다. 명시이월 확정조서를 올렸는지, 사업명이 같은지 확인하십시오.') + '</li>' : '');
   const opName = t => /에 들어 있어 그대로 내년으로/.test(t) ? '명시이월에 포함' : /명시이월은 .*감액/.test(t) ? '명시이월 감액' : /사고이월로 요구할 수 있는 금액은/.test(t) ? '명시이월과 겹침' : /결의를 올려 둔/.test(t) ? '결의 중 금액 반영' : /결의를 올려 두고/.test(t) ? '결의 중 금액' : /건별 자료/.test(t) ? '자료 금액 차이' : /전년도 사고이월/.test(t) ? '전년도 사고이월 포함' : /전년도 명시이월/.test(t) ? '전년도 명시이월 포함' : /계속비/.test(t) ? '계속비' : /반환금/.test(t) ? '반환금' : /일상경비/.test(t) ? '일상경비' : /재배정/.test(t) ? '재배정' : /기금/.test(t) ? '기금' : '확인할 점';
   function mokHtml(i, ids) {
     const x = state.cands[i], m = (n, v, c) => '<span>' + n + ' <b class="' + (c || '') + '">' + fmt(v) + '</b></span>', C = { stop: 'req', warn: 'amb', info: '' };
@@ -1488,7 +1485,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<div class="nm"><b>' + esc(nm) + '</b><small>' + esc([it.georae, it.wonIl].filter(Boolean).join(' · ')) + (state.lock && state.lock.has(id) ? ' · <b class="lockt">' + (isPost(it) ? '명시이월 확정 뒤 원인행위' : '명시이월에 들어 있는 금액') + ' → 명시이월로 넘어감</b>' : '') + '</small></div>' +
       '<div class="am r"><small>원인행위 ' + fmt(it.wonKum) + '</small><small>기지출 ' + fmt(it.gyeol) + '</small>' + (it.pendDone ? '<small>결의 중 ' + fmt(it.pendDone) + ' 포함</small>' : it.pend ? '<small>결의 중 ' + fmt(it.pend) + ' 별도</small>' : '') + '</div>' +
       '<div class="un r"><small>미지출(원)</small>' + fmt(it.unpaid) + '</div>' +
-      ('<div class="seg" role="group" aria-label="판단">' + (x.msAdj > 0 ? ['이월', '명시이월', '불용', '연내지출'] : ['이월', '불용', '연내지출']).map(o => '<button type="button" data-v="' + o + '" aria-pressed="' + (j === o) + '">' + (o === '명시이월' ? '명시이월 포함' : o) + '</button>').join('') + '</div>');
+      ('<div class="seg" role="group" aria-label="판단">' + (x.msAdj > 0 ? ['이월', '명시이월', '불용', '연내지출'] : ['이월', '불용', '연내지출']).map(o => '<button type="button" data-v="' + o + '" aria-pressed="' + (j === o) + '">' + (o === '명시이월' ? '명시이월 포함' : o === '이월' ? '사고이월' : o) + '</button>').join('') + '</div>');
     const open = j === '이월' && (!isSaved(id) || state.edit.has(id));
     if (open) {
       const pb = Object.fromEntries(fieldProblems(id)), F = fundCap(x);
@@ -1520,19 +1517,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     state.made = false; save(); renderTabs(); renderChrome(); syncSel();
   }
   const now = () => { const t = new Date(); return (t.getMonth() + 1) + '.' + t.getDate() + '. ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0'); };
-  // 이미 적어 둔 내용이 온전하면 다시 「이월」을 눌러도 저장된 상태로 돌아간다
+  // 이미 적어 둔 내용이 온전하면 다시 「사고이월」을 눌러도 저장된 상태로 돌아간다
   const fieldProblems0 = id => { const k = state.keys[id], o = state.judg[k]; state.judg[k] = Object.assign({}, o, { j: '이월' }); const p = fieldProblems(id); if (o) state.judg[k] = o; else delete state.judg[k]; return p; };
   function commit(id) {
     const el = elOf(id), o = { ok: 1, t: 1, at: now() };
     el.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value; });
     jset(id, o); state.edit.delete(id); refresh([id]);
-    { const mi = Number(id.split('_')[0]), x = state.cands[mi]; if (x.ms > 0 && x.msAdj > 0 && msrSame(mi) && !msrOf(mi).S && (o.S || '').trim() && jd(id).j === '이월') { msrSave(mi, { S: o.S.trim(), at: now() }); msrDraw(mi); toast('같은 사유를 이 통계목의 명시이월 사유에도 넣었습니다.'); } else msrDraw(mi); }
+    msrDraw(Number(id.split('_')[0]));
     if (!saveOk) { jset(id, { ok: 0 }); refresh([id]); toast('저장하지 못했습니다. 브라우저의 저장 공간이나 시크릿 창 여부를 확인하십시오.'); return; }
     nextUndone(id);
   }
   function judge(ids, v) {
     const before = JSON.stringify(state.judg);
-    ids.forEach(id => { state.edit.delete(id); const af = v === '이월' && autoFund(id); if (af) jset(id, af); { const mi = Number(id.split('_')[0]); if (v === '이월' && !(jd(id).S || '').trim() && msrSame(mi) && msrOf(mi).S && state.cands[mi].msAdj > 0) jset(id, { S: msrOf(mi).S }); } jset(id, { j: v, at: now(), ok: v === '이월' ? (fieldProblems0(id).length ? 0 : 1) : 1 }); }); refresh(ids);
+    ids.forEach(id => { state.edit.delete(id); const af = v === '이월' && autoFund(id); if (af) jset(id, af); jset(id, { j: v, at: now(), ok: v === '이월' ? (fieldProblems0(id).length ? 0 : 1) : 1 }); }); refresh(ids);
     return before;
   }
   $('list').addEventListener('click', e => {
@@ -1603,7 +1600,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function drawBulk() {
     const n = state.sel.size, b = $('bulk');
     b.hidden = !(n && state.step === 2); if (b.hidden) { b.innerHTML = ''; return; }
-    if (!b.innerHTML) b.innerHTML = '<b id="bulkN"></b>' + ['이월', '불용', '연내지출'].map(v => '<button type="button" class="btn sm" data-b="' + v + '">' + v + '</button>').join('') +
+    if (!b.innerHTML) b.innerHTML = '<b id="bulkN"></b>' + ['이월', '불용', '연내지출'].map(v => '<button type="button" class="btn sm" data-b="' + v + '">' + (v === '이월' ? '사고이월' : v) + '</button>').join('') +
       '<button type="button" class="btn sm" data-b="">미정으로</button><input type="text" id="bulkS" aria-label="선택한 건에 넣을 이월사유" placeholder="선택한 건에 같은 이월사유 넣기"><button type="button" class="btn sm" data-b="S">사유 넣기</button><button type="button" class="btn sm" data-b="Y">재원 전액 군비</button><button type="button" class="btn sm x" data-b="x">선택 해제</button>';
     $('bulkN').textContent = n + '건 선택';
   }
@@ -1615,12 +1612,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (v === 'S') {
       const s = $('bulkS').value.trim(); if (!s) { $('bulkS').focus(); return; }
       const t = ids.filter(id => jd(id).j === '이월');
-      if (!t.length) { toast('이월사유는 「이월」로 판단한 건에만 넣습니다. 먼저 「이월」을 누르십시오.'); return; }
+      if (!t.length) { toast('이월사유는 「사고이월」로 판단한 건에만 넣습니다. 먼저 「사고이월」을 누르십시오.'); return; }
       before = JSON.stringify(state.judg); t.forEach(id => { jset(id, { S: s, t: 1 }); jset(id, { ok: 1, at: now() }); state.edit.delete(id); }); refresh(t);
       msg = '이월 ' + t.length + '건에 사유를 넣었습니다.' + (t.length < ids.length ? ' 이월이 아닌 ' + (ids.length - t.length) + '건은 뺐습니다.' : '');
     } else if (v === 'Y') {
       const t = ids.filter(id => jd(id).j === '이월');
-      if (!t.length) { toast('재원은 「이월」로 판단한 건에만 넣습니다. 먼저 「이월」을 누르십시오.'); return; }
+      if (!t.length) { toast('재원은 「사고이월」로 판단한 건에만 넣습니다. 먼저 「사고이월」을 누르십시오.'); return; }
       before = JSON.stringify(state.judg); t.forEach(id => { jset(id, allGun(id)); if (!fieldProblems(id).length) { jset(id, { ok: 1, t: 1, at: now() }); state.edit.delete(id); } }); refresh(t);
       msg = '이월 ' + t.length + '건의 재원을 전액 군비로 넣었습니다.' + (t.length < ids.length ? ' 이월이 아닌 ' + (ids.length - t.length) + '건은 뺐습니다.' : '');
     } else { before = judge(ids, v); msg = '판단을 바꿨습니다: ' + (v || '미정') + ' ' + ids.length + '건'; }
@@ -1913,7 +1910,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function msCard(g) {
     const th = n => fmt(n) + '천원', m = (l, v) => '<span>' + l + ' <b>' + fmt(v) + '</b></span>', lim = g.ex ? th(Math.floor(g.lim / 1000)) : '';
     const why = g.st === 'need' ? (g.post > 0 ? '확정 뒤 원인행위해 올해 지출한 금액이 ' + fmt(g.post) + '원입니다. 그만큼 줄여 명시이월은 ' + lim + '으로 명시이월 조서에 적습니다.' : '지출하고 남은 예산이 ' + fmt(g.jan) + '원이라 명시이월은 최대 ' + lim + '입니다.')
-      : g.st === 'dup' ? '명시이월 ' + th(g.M / 1000) + '과 사고이월로 판단한 ' + fmt(g.sago) + '원을 합치면 남은 예산(' + fmt(g.jan) + '원)을 넘습니다. 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다. 2단계에서 「이월」로 고른 계약 가운데 명시이월로 넘어가는 것은 「명시이월 포함」으로 바꾸십시오.'
+      : g.st === 'dup' ? '명시이월 ' + th(g.M / 1000) + '과 사고이월로 판단한 ' + fmt(g.sago) + '원을 합치면 남은 예산(' + fmt(g.jan) + '원)을 넘습니다. 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다. 2단계에서 「사고이월」로 고른 계약 가운데 명시이월로 넘어가는 것은 「명시이월 포함」으로 바꾸십시오.'
       : g.st === 'spent' ? '조서를 만든 뒤 ' + fmt(g.dC) + '원이 더 지출됐습니다. 명시이월하려던 돈에서 나갔으면 금액을 줄이고, 다른 돈에서 나갔으면 「조서대로 둠」을 누르십시오.'
       : g.st === 'gone' ? '집행현황에서 같은 세부사업·통계목을 찾지 못했습니다. 이름이 바뀌었는지 확인하십시오.' : '';
     return '<div class="card jo" data-g="' + esc(g.k) + '"><div class="joh"><div><span class="tag ' + ML[g.st][1] + '">' + ML[g.st][0] + '</span> <b>' + esc(g.sebu) + '</b> <span class="dim">' + esc(g.mok) + '</span>' + (g.st !== 'ok' && g.done ? ' <span class="green">✓ ' + (g.st === 'need' && g.rows.every(r => !msGet(r)) ? '자동 반영' : '확인함') + '</span>' : '') + '</div>' +
@@ -2224,7 +2221,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           const it = c.it, d = r.K - it.unpaid, j = jd(c.id).j; o.sys = it.unpaid;
           if (Math.abs(d) >= 1) add(o, 'bad', 'e호조 미지출은 ' + W(it.unpaid) + '입니다(원인행위 ' + W(it.wonKum) + ' − 지출 ' + W(it.gyeol) + '). 조서 이월액이 ' + W(Math.abs(d)) + (d > 0 ? ' 많습니다' : ' 적습니다') + '. 그사이 지출이나 설계변경이 있었는지 보고 고치십시오. 맞춘 계약: 「' + (it.jeokyo || '') + '」');
           else add(o, 'ok', 'e호조 미지출 ' + W(it.unpaid) + '과 같습니다.');
-          if (j === '명시이월') add(o, over ? 'bad' : 'chk', '이 계약은 명시이월로 넘어가는 금액으로 보입니다(명시이월 확정 뒤 원인행위했거나 명시이월액 안에 드는 금액). 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않으므로 사고이월 조서에서 빼십시오. 확정조서에 없던 계약이면 2단계에서 「이월」로 바꾸십시오.');
+          if (j === '명시이월') add(o, over ? 'bad' : 'chk', '이 계약은 명시이월로 넘어가는 금액으로 보입니다(명시이월 확정 뒤 원인행위했거나 명시이월액 안에 드는 금액). 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않으므로 사고이월 조서에서 빼십시오. 확정조서에 없던 계약이면 2단계에서 「사고이월」로 바꾸십시오.');
           else if (j === '불용' || j === '연내지출') add(o, 'chk', '2단계에서 「' + j + '」로 판단한 계약인데 조서에 있습니다. 어느 쪽이 맞는지 확인하십시오.');
         } else {
           const cand = g ? g.cts.filter(x => !x.r && !x.it.virtual).sort((a, b) => Math.abs(a.it.unpaid - r.K) - Math.abs(b.it.unpaid - r.K)).slice(0, 2) : [];
@@ -2241,7 +2238,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       L.forEach(g => { const t = g.sebu + ' · ' + g.mok, virt = g.cts.length && g.cts.every(x => x.it.virtual), go = g.idx.length ? String(g.idx[0]) : null;
         if (virt) { if (!g.jo.length && !g.skip && g.mi > 0) ext.push({ lv: 'chk', out: true, t, F: '통계목 전체(건별 자료 없음)', amt: g.mi, note: '품의 자료가 없어 계약별로 나누지 못했습니다.', go }); return; }
         const lost = g.cts.filter(x => !x.r && !x.it.virtual && x.it.unpaid > 0);
-        lost.filter(x => jd(x.id).j === '이월').forEach(x => ext.push({ lv: 'bad', t, F: x.it.jeokyo || '', amt: x.it.unpaid, note: '2단계에서 「이월」로 골랐는데 조서에 없습니다. 조서에 넣으십시오.', go: x.id }));
+        lost.filter(x => jd(x.id).j === '이월').forEach(x => ext.push({ lv: 'bad', t, F: x.it.jeokyo || '', amt: x.it.unpaid, note: '2단계에서 「사고이월」로 골랐는데 조서에 없습니다. 조서에 넣으십시오.', go: x.id }));
         const rest = lost.filter(x => !jd(x.id).j); if (!rest.length) return;
         const ms = g.idx.reduce((s, i) => s + (state.cands[i].msAdj || 0), 0);
         ext.push({ lv: 'chk', out: !g.jo.length, t, F: (g.jo.length ? '조서에 적은 통계목의 다른 미지출 계약 ' : '미지출 계약 ') + rest.length + '건', amt: rest.reduce((s, x) => s + x.it.unpaid, 0), go,
@@ -2428,7 +2425,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function renderStep3() {
     const { entries: allE, problems } = collectEntries(), c = counts(), entries = scoped(allE), sc = scopeNow(), out = allE.length - entries.length;
     $('scopeBox').innerHTML = '<div class="dim">요구서에 넣을 범위</div><div class="scope" role="group" aria-label="요구서에 넣을 범위">' + [['mine', '내가 저장한 것만'], ...(state.pick.size ? [['sel', '체크한 ' + state.pick.size + '건만']] : []), ['all', '전체']].map(([k, t]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + (sc === k) + '">' + t + '</button>').join('') + '</div>' +
-      '<div class="dim sm">' + (sc === 'mine' ? '사고이월 요구서에 2단계에서 저장한 건만 넣습니다.' : sc === 'sel' ? '사고이월 요구서에 2단계에서 체크한 건만 넣습니다.' : '사고이월 요구서에 「이월」로 고른 건을 모두 넣습니다.') + ' 명시이월 요구서는 범위와 상관없이 부서의 명시이월 전체가 들어갑니다.' + '</div>';
+      '<div class="dim sm">' + (sc === 'mine' ? '사고이월 요구서에 2단계에서 저장한 건만 넣습니다.' : sc === 'sel' ? '사고이월 요구서에 2단계에서 체크한 건만 넣습니다.' : '사고이월 요구서에 「사고이월」로 고른 건을 모두 넣습니다.') + ' 명시이월 요구서는 범위와 상관없이 부서의 명시이월 전체가 들어갑니다.' + '</div>';
     $('probT').textContent = '보완할 내용' + (problems.length || c.none ? ' ' + (problems.length + (c.none ? 1 : 0)) + '건' : '');
     const li = (w, t, attr, b) => '<li><div><b>' + esc(w) + '</b><br>' + esc(t) + '</div><button type="button" class="btn sm" ' + attr + '>' + b + '</button></li>';
     const rows = (c.none ? li('아직 판단하지 않은 건 ' + c.none + '건', '미정인 건은 요구서에 들어가지 않습니다.', 'data-none', '판단하기') : '') +
@@ -2668,7 +2665,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     const r2 = [['회계', '부서', '세부사업', '통계목', '계약대장번호', '적요', '지급처', '원인행위일', '원인행위액', '기지출', '미지출', '판단', '부기명', '이월사유', ...FUND.map(f => f[1])]];
     state.cands.forEach((x, i) => itemsOf(x).forEach((it, j) => {
       const v = jd(i + '_' + j);
-      r2.push([x.hoeg, state.dept, x.sebu, x.mokName, it.contract || '', it.jeokyo || '', it.georae || '', it.wonIl || '', it.wonKum, it.gyeol, it.unpaid, v.j || '', v.j === '이월' ? valF(v, it) : '', v.S || '', ...FUND.map(([k]) => v.j === '이월' && !fundEmpty(v) ? won(v[k]) : '')]);
+      r2.push([x.hoeg, state.dept, x.sebu, x.mokName, it.contract || '', it.jeokyo || '', it.georae || '', it.wonIl || '', it.wonKum, it.gyeol, it.unpaid, v.j === '이월' ? '사고이월' : v.j === '명시이월' ? '명시이월 포함' : v.j || '', v.j === '이월' ? valF(v, it) : '', v.S || '', ...FUND.map(([k]) => v.j === '이월' && !fundEmpty(v) ? won(v[k]) : '')]);
     }));
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(r2), '미지출 건별·판단');
     const au = auditRows();
@@ -2681,7 +2678,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const MINUS = n => (n < 0 ? '-' : '') + fmt(Math.abs(n));
   function renderEhojo() {
     const box = $('ehTable'), { entries } = state.cands ? collectEntries() : { entries: [] };
-    if (!entries.length) { box.innerHTML = '<div class="note">「이월」로 판단한 건이 여기에 입력 순서대로 나옵니다. 아직 선택한 건이 없습니다.</div>'; return; }
+    if (!entries.length) { box.innerHTML = '<div class="note">「사고이월」로 판단한 건이 여기에 입력 순서대로 나옵니다. 아직 선택한 건이 없습니다.</div>'; return; }
     const list = entries.slice().sort((a, b) => a.hoegSheet.localeCompare(b.hoegSheet) || a.sebu.localeCompare(b.sebu) || a.ci - b.ci);
     const nDone = list.filter(e => jd(e.key).done).length;
     let html = '<table class="tb eh"><thead><tr><th>입력함</th><th>③ 세부사업</th><th>⑤ 통계목</th><th class="r">⑦ 이월요구액 합계(원)</th><th>⑥ 이월요구사유</th></tr></thead><tbody>';
