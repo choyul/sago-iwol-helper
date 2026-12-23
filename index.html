@@ -162,6 +162,14 @@
   .foot .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
   .foot .st{flex:1;min-width:0;font-size:14px} .foot .st small{display:block;color:var(--dim);font-size:12.5px}
   .foot .btn{min-height:42px;padding:0 18px}
+  .fs{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .fb{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);border-left-width:4px;min-width:0;line-height:1.35}
+  .fb i{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+  .fb em{font-style:normal;color:var(--dim);margin:0 6px} .fb .fd{margin-right:8px}
+  .fb.in{background:var(--soft);border-color:#C9E0D5;border-left-color:var(--green)} .fb.in i,.fb.in b.num{color:var(--green)}
+  .fb.loc{background:var(--warnbg);border-color:#EFD9B0;border-left-color:#C98A1B} .fb.loc i{color:var(--warn)}
+  .fb.bad{background:var(--stopbg);border-color:#EBC4C4;border-left-color:var(--stop)} .fb.bad i{color:var(--stop)}
+  .foot .st .fb small{display:inline;margin-left:8px}
   .toast{position:fixed;left:50%;top:104px;width:max-content;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 16px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,30,.12);max-width:calc(100vw - 24px)}
   .toast button{border:0;background:none;color:var(--green);font-weight:600;cursor:pointer;text-decoration:underline}
 
@@ -228,7 +236,7 @@
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
     .panes{grid-template-columns:minmax(0,1fr)} .jt.mt th:nth-child(2),.jt.mt th:nth-child(4){width:66px} .jt.mt th:nth-child(3){width:92px} #btnMs{margin-left:0;width:100%}
     .form,.opcard{grid-template-columns:minmax(0,1fr)} .fg{grid-template-columns:repeat(2,minmax(0,1fr))} .fg [data-save]{grid-column:1/-1;min-height:44px} .fg.cap [data-save]{margin-top:0} .form .exp{text-align:left} .form .exp b{line-height:1.5} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
-    .bulk input{flex:1 1 100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
+    .bulk input{flex:1 1 100%} .foot .st small,.foot .st .fb small{display:none} .fb{padding:4px 8px;font-size:12.5px} .fb .fd{display:none} .fs{gap:6px} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
     #ehTable td{border:0;min-width:0!important;padding:4px;grid-column:2;text-align:left} #ehTable td:first-child{grid-column:1;grid-row:1}
@@ -1239,9 +1247,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     $('btnNext').textContent = ['', hasJo() ? '검증 결과 보기' : '건별 판단으로', '조서 검증(선택)으로', '확인·내려받기로', 'e호조 입력으로'][state.step] || '';
     let st;
     if (!c) st = state.exec ? '검토할 부서를 고르면 다음으로 넘어갈 수 있습니다.' : '사업별 예산집행현황을 올리면 시작할 수 있습니다.';
-    else st = '<b>' + esc(state.dept) + '</b> 이월 ' + c['이월'] + '건 <b class="green num">' + fmt(c.amt) + '원</b>' + ' · 저장 ' + c.saved + '/' + c.all + '건' +
-      '<small>' + (saveOk ? '저장한 내용은 이 브라우저에 남습니다.' : '이 브라우저에서는 저장이 되지 않습니다. 창을 닫기 전에 내려받으십시오.') + '</small>';
+    else {
+      let se = [], me = [];
+      try { se = scoped(collectEntries().entries); } catch (e) {}
+      try { me = state.msWb ? msScoped(msEntries()) : []; } catch (e) {}
+      const sK = se.reduce((t, e) => t + (e.H - (e.I || 0)), 0), mK = me.reduce((t, e) => t + e.K, 0), left = c.all - c.saved;
+      st = '<div class="fs"><div class="fb in"><i>요구서에 들어감</i><span><b class="fd">' + esc(state.dept) + '</b>사고이월 <b class="num">' + se.length + '줄 ' + fmt(sK) + '원</b>' +
+        (state.msWb ? '<em>·</em>명시이월 <b class="num">' + me.length + '줄 ' + fmt(mK) + '천원</b>' : '') + '</span></div>' +
+        '<div class="fb ' + (saveOk ? 'loc' : 'bad') + '"><i>' + (saveOk ? '이 브라우저에만 저장' : '저장 안 됨') + '</i><span>판단 <b class="num">' + c.saved + '/' + c.all + '건</b>' + (left ? ' <em>·</em>남은 ' + left + '건' : '') +
+        '<small>' + (saveOk ? '다른 PC에서는 안 보임 · 올린 파일은 저장 안 됨' : '창을 닫기 전에 내려받으십시오.') + '</small></span></div></div>';
+    }
     $('footSt').innerHTML = st;
+    { const f = document.querySelector('.foot'); if (f) document.body.style.paddingBottom = (f.offsetHeight + 16) + 'px'; }
   }
   function renderAll() {
     msSyncAll();
@@ -1541,7 +1558,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const scopeNow = () => state.scope === 'sel' && !state.pick.size ? 'mine' : state.scope;
   const inScope = id => { const s = scopeNow(); return s === 'all' || (s === 'sel' ? state.pick.has(id) : isSaved(id)); };
   const scoped = list => list.filter(e => inScope(e.key));
-  const msScoped = list => { const s = scopeNow(); return list.filter(e => s === 'all' || (s === 'sel' ? e.ids.some(id => state.pick.has(id)) : e.touch)); };
+  // 명시이월 요구서는 범위와 상관없이 부서의 명시이월 전체를 넣는다(바뀐 줄만 내면 빠진 사업처럼 보인다)
+  const msScoped = list => list;
   // 통계목 불용액(원): 예산현액 − 지출액 − 명시이월 − 아직 지출하지 않은 계약(「불용」으로 고른 것은 빼지 않는다)
   function mokBuly(i) {
     const x = state.cands[i], keep = itemsOf(x).reduce((s, it, j) => { const v = jd(i + '_' + j).j; return s + (v === '불용' || v === '명시이월' ? 0 : it.wonKum - it.gyeol); }, 0);
@@ -2147,7 +2165,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function renderStep3() {
     const { entries: allE, problems } = collectEntries(), c = counts(), entries = scoped(allE), sc = scopeNow(), out = allE.length - entries.length;
     $('scopeBox').innerHTML = '<div class="dim">요구서에 넣을 범위</div><div class="scope" role="group" aria-label="요구서에 넣을 범위">' + [['mine', '내가 저장한 것만'], ...(state.pick.size ? [['sel', '체크한 ' + state.pick.size + '건만']] : []), ['all', '전체']].map(([k, t]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + (sc === k) + '">' + t + '</button>').join('') + '</div>' +
-      '<div class="dim sm">' + (sc === 'mine' ? '2단계에서 저장한 건, 그리고 사유를 적었거나 금액이 줄어든 명시이월만 넣습니다.' : sc === 'sel' ? '2단계에서 체크한 건과 그 통계목의 명시이월만 넣습니다.' : '「이월」로 고른 건과 이 부서의 명시이월을 모두 넣습니다.') + '</div>';
+      '<div class="dim sm">' + (sc === 'mine' ? '사고이월 요구서에 2단계에서 저장한 건만 넣습니다.' : sc === 'sel' ? '사고이월 요구서에 2단계에서 체크한 건만 넣습니다.' : '사고이월 요구서에 「이월」로 고른 건을 모두 넣습니다.') + ' 명시이월 요구서는 범위와 상관없이 부서의 명시이월 전체가 들어갑니다.' + '</div>';
     $('probT').textContent = '보완할 내용' + (problems.length || c.none ? ' ' + (problems.length + (c.none ? 1 : 0)) + '건' : '');
     const li = (w, t, attr, b) => '<li><div><b>' + esc(w) + '</b><br>' + esc(t) + '</div><button type="button" class="btn sm" ' + attr + '>' + b + '</button></li>';
     const rows = (c.none ? li('아직 판단하지 않은 건 ' + c.none + '건', '미정인 건은 요구서에 들어가지 않습니다.', 'data-none', '판단하기') : '') +
@@ -2159,7 +2177,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div><div class="big num">' + fmt(K) + '천원</div><div class="dim">올린 명시이월 요구서 ' + pl.length + '줄 · ' + (nc ? '금액을 바꾼 줄 ' + nc + '줄' : '금액 바뀐 줄 없음') + (pl.some(e => e.S1 != null) ? ' · 사유를 바꾼 줄 ' + pl.filter(e => e.S1 != null).length + '줄' : '') + (ex.length ? ' · <b>새로 넣는 줄 ' + ex.length + '줄</b>' : '') + '</div>' + (ex.length ? '<ul class="msx">' + ex.map(e => '<li>' + esc(e.A || e.sebu) + ' · ' + esc(e.mok) + ' <b>' + fmt(e.K) + '</b>천원' + (e.cut ? ' <span class="dim">(확정 ' + fmt(e.m) + '천원)</span>' : '') + '</li>').join('') + '</ul>' : '');
       $('btnMsReq').disabled = !(pl.length + ex.length); }
     else     { const me = msScoped(msEntries()), K = me.reduce((t, e) => t + e.K, 0), nc = me.filter(e => e.cut).length;
-      $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div>' + (me.length ? '<div class="big num">' + fmt(K) + '천원</div><div class="dim">' + me.length + '줄' + (nc ? ' · 확정액에서 감액 ' + nc + '줄' : ' · 확정액 그대로') + '</div>' : '<div class="dim">' + (state.msWb ? (msEntries().length ? '이 범위에 드는 명시이월이 없습니다. 2단계에서 사유를 적었거나 올해 지출해 금액이 줄어든 명시이월만 들어갑니다.' : '이 부서의 명시이월 사업이 없습니다.') : '1단계에서 명시이월 확정조서를 올리면 감액을 반영한 명시이월 요구서를 만듭니다.') + '</div>');
+      $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div>' + (me.length ? '<div class="big num">' + fmt(K) + '천원</div><div class="dim">' + me.length + '줄' + (nc ? ' · 확정액에서 감액 ' + nc + '줄' : ' · 확정액 그대로') + '</div>' : '<div class="dim">' + (state.msWb ? '이 부서의 명시이월 사업이 없습니다.' : '1단계에서 명시이월 확정조서를 올리면 감액을 반영한 명시이월 요구서를 만듭니다.') + '</div>');
       $('btnMsReq').disabled = !me.length; }
     $('total').innerHTML = '<div class="dim">' + esc(state.dept) + ' 사고이월 요구액</div><div class="big num">' + fmt(entries.reduce((s, x) => s + (x.H - x.I), 0)) + '원</div><div class="dim">이월 ' + entries.length + '건' + (out ? ' <b>(범위 밖 ' + out + '건은 빠짐)</b>' : '') + ' · 명시이월 포함 ' + c['명시이월'] + '건 · 불용 ' + c['불용'] + '건 · 연내지출 ' + c['연내지출'] + '건</div>' + (fundText(fs) ? '<div class="dim">재원: ' + fundText(fs) + '</div>' : '') +
       (problems.length ? '<div class="note warn" style="margin-top:10px">보완할 내용이 남아 있습니다. 내려받을 수는 있지만 제출 전에 고쳐야 합니다.</div>' : '');
