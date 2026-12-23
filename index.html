@@ -317,6 +317,7 @@
   .goals .goal:only-child{grid-column:1/-1}
   @media (max-width:1240px){ .tiles.t2{grid-template-columns:minmax(0,1fr);gap:8px} .t2 .tile{align-items:center;padding:10px 12px} .t2 .tile.ok,.t2 .tile.bad{padding-right:44px} .t2 .tile .tx{top:50%;transform:translateY(-50%)} }
   @media (max-width:760px){ .verdict .vbt{grid-column:1/-1;justify-content:flex-start} }
+  .fresh{margin:10px 0 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warnbg,#FFF6E6);font-size:13.5px;line-height:1.5} .fresh b{color:var(--warn)}
 </style>
 </head>
 <body>
@@ -341,6 +342,7 @@
           <input type="file" id="fAll" accept=".xlsx,.xls" multiple hidden>
         </div>
         <p class="safe"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>파일은 이 PC 안에서만 처리되고 어디에도 전송되지 않습니다.</p>
+        <p class="fresh"><b>항상 방금 받은 최신 엑셀로 올리세요.</b> 그사이 지출이 진행됐을 수 있습니다. 전에 받아 둔 파일을 쓰면 이미 지급한 돈이 이월액에 들어갑니다. 두 엑셀은 같은 때에 새로 받으세요.</p>
         <div id="upErr"></div>
         <div class="slots" id="slots"></div>
         <div class="card deptrow" id="deptWrap" hidden><label for="deptSel"><b>검토할 부서</b></label><select id="deptSel"></select><span class="dim">자료에 부서가 여러 개 있습니다.</span></div>
