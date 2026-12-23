@@ -164,7 +164,7 @@
   .toast button{border:0;background:none;color:var(--green);font-weight:600;cursor:pointer;text-decoration:underline}
 
   .fund{grid-column:1/-1} .fund .fh{font-size:12.5px;color:var(--dim);margin-bottom:4px} .fund .fh b{color:var(--ink)} .fund .fh>b:first-child{font-size:13.5px;margin-right:6px}
-  .fg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto;gap:8px;align-items:end} .fg input{width:100%} .fl{margin-top:4px;font-size:13px;white-space:nowrap}
+  .fg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto auto;gap:8px;align-items:end} .fg input{width:100%} .fg.cap{align-items:start} .fg.cap .btn{margin-top:21px} .fg small{display:block;text-align:right;font-size:12px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums} .fl{margin-top:4px;font-size:13px;white-space:nowrap}
   .sum{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px} .sum .tx{flex:1;min-width:0;color:var(--dim)} .warnt{color:var(--warn)}
   .tag.amb{background:var(--warnbg);color:var(--warn)} .tag.okk{background:var(--soft);color:var(--green)}
   .note.good{background:var(--soft);border-color:#C5DDD2;color:var(--green)}
@@ -207,7 +207,7 @@
     .item .am,.item .un,.item .seg,.form{grid-column:2;text-align:left} .item .un{grid-row:3} .item .seg{grid-row:4} .form{grid-row:5}
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
     .panes{grid-template-columns:minmax(0,1fr)} .jt.mt th:nth-child(2),.jt.mt th:nth-child(4){width:66px} .jt.mt th:nth-child(3){width:92px} #btnMs{margin-left:0;width:100%}
-    .form,.opcard{grid-template-columns:minmax(0,1fr)} .fg{grid-template-columns:repeat(2,minmax(0,1fr))} .fg [data-save]{grid-column:1/-1;min-height:44px} .form .exp{text-align:left} .form .exp b{line-height:1.5} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
+    .form,.opcard{grid-template-columns:minmax(0,1fr)} .fg{grid-template-columns:repeat(2,minmax(0,1fr))} .fg [data-save]{grid-column:1/-1;min-height:44px} .fg.cap [data-save]{margin-top:0} .form .exp{text-align:left} .form .exp b{line-height:1.5} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
     .bulk input{flex:1 1 100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
@@ -239,11 +239,12 @@
           <p class="dim">통계목마다 예산현액·원인행위액·지출액이 얼마인지 보는 자료입니다. 모든 계산의 기준입니다.</p>
           <ol>
             <li>화면번호 <b>16053</b>을 엽니다.<small>예산관리 → 예산배정 → 예산현황조회 → 사업별예산집행현황</small></li>
-            <li>올해 회계연도와 <b>우리 부서</b>를 선택해 조회합니다.</li>
-            <li>목록을 <b>통계목까지 모두 펼칩니다.</b><small>세부사업까지만 펼치면 읽을 수 없습니다.</small></li>
+            <li>올해 회계연도와 <b>우리 부서</b>를 선택합니다.<small>특별회계나 기금이 있으면 회계구분도 확인하십시오. 일반회계만 받으면 그 사업이 빠집니다.</small></li>
+            <li>조회구분을 <b>재원별</b>로, <b>관리사업표시</b>를 켜고 조회합니다.<small>이렇게 받으면 국비·도비·군비 잔액을 재원 칸에 보여 드립니다. 재원이 하나뿐인 건은 자동으로 채웁니다.</small></li>
+            <li>목록을 <b>재원까지 모두 펼칩니다.</b><small>세부사업까지만 펼치면 읽을 수 없습니다.</small></li>
             <li>펼친 상태 그대로 <b>엑셀로 저장</b>합니다.</li>
           </ol>
-          <p class="chk"><b>올리기 전 확인</b> 예산현액, 원인행위액, 지출액 열이 있고 「401-01 시설비」 같은 통계목 줄이 보이면 됩니다.</p>
+          <p class="chk"><b>올리기 전 확인</b> 예산현액, 원인행위액, 지출액 열이 있고 「401-01 시설비」 같은 통계목 줄이 보이면 됩니다. 「재원」 열에 자체재원, 지특보조금 같은 이름이 있으면 재원까지 읽습니다.</p>
         </div>
         <div class="gd">
           <h3><span class="scr">21126</span>지출집행현황(품의 건별)<span class="tag">권장</span></h3>
@@ -261,7 +262,7 @@
     </details>
     <div class="note renew"><b>그사이 지출이 있었으면 최신 파일을 다시 올리십시오.</b>
       하루이틀 사이에도 금액이 바뀝니다. 지출집행현황을 새로 받아 올리면 이전 파일 대신 들어가고, 미지출액과 이월액이 다시 계산됩니다. 저장한 판단과 사유는 그대로 이어집니다.
-      <br>사업별 예산집행현황도 <b>같은 날 다시 받아 함께</b> 올려야 합계가 맞습니다. 금액이 바뀐 건은 재원별 금액을 다시 확인하십시오.</div>
+      <br>사업별 예산집행현황도 <b>같은 날 다시 받아 함께</b> 올려야 합계가 맞습니다. 금액이 바뀐 건 가운데 재원을 직접 적은 건은 금액을 다시 확인하십시오.</div>
     <div class="drop" id="drop">
       <b>파일을 한꺼번에 끌어다 놓으세요</b>
       <span class="dim">어떤 자료인지는 자동으로 구분합니다. e호조에서 받은 엑셀(.xlsx, .xls) 그대로 올리면 됩니다.</span>
@@ -888,8 +889,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         seen[k] = f.name;
         try {
           if (k === 'exec') {
-            state.exec = CO.parseExec(wb);
-            state.slot.exec = { ok: true, msg: f.name + ' — 통계목 ' + state.exec.rows.length + '행, 부서 ' + state.exec.depts.length + '개' };
+            state.exec = CO.parseExec(wb); state.exec.funds = parseFunds(wb);
+            state.slot.exec = { ok: true, msg: f.name + ' — 통계목 ' + state.exec.rows.length + '행, 부서 ' + state.exec.depts.length + '개' + (state.exec.funds ? ', 재원별 금액 있음' : ' (재원별 금액 없음: 조회구분을 「재원별」로 받으면 재원 칸을 채워 드립니다)') };
             const d = state.exec.depts;
             state.dept = d.length <= 1 ? (d[0] || '') : d.includes(state.dept) ? state.dept : d.includes(store.dept) ? store.dept : '';
           } else if (k === 'pum') {
@@ -932,6 +933,35 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
   // ---------- 산출 ----------
   let lastMsNote = '';
+  // 16053을 조회구분 「재원별」로 받으면 통계목 아래에 재원 줄(레벨 9)이 있다. 없으면 null
+  const fkey = (d, h, s, m) => [d, h, s, m].map(t => String(t == null ? '' : t).replace(/\s+/g, '')).join('|');
+  function fundCol(n) {
+    return /^국고보조금/.test(n) ? 'U' : /^지특/.test(n) ? 'V' : /^기금/.test(n) ? 'W' : /^(광역|시도비|도비)/.test(n) ? 'X' : /^자체재원/.test(n) ? 'Y' : '';
+  }
+  function parseFunds(wb) {
+    const A = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null }), t = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    const h = A.findIndex((r, i) => i < 12 && (r || []).some(v => t(v) === '회계연도')); if (h < 2) return null;
+    const H = Array.from(A[h] || [], t), G2 = Array.from(A[h - 2] || [], t), G3 = Array.from(A[h - 1] || [], t), c = n => H.indexOf(n);
+    const gye = s => { if (s >= 0) for (let i = s; i < s + 5; i++) if (H[i] === '계') return i; return -1; };
+    const cF = c('재원'), cA = gye(G2.indexOf('예산현액')), cB = gye(G3.indexOf('원인행위액')), cC = gye(G3.findIndex(v => v.indexOf('지출액') === 0));
+    if (cF < 0 || cA < 0 || cB < 0 || cC < 0) return null;
+    const m = new Map(), n = v => typeof v === 'number' ? v : Number(String(v == null ? '' : v).replace(/[^\d.-]/g, '')) || 0;
+    A.slice(h + 1).forEach(r => {
+      const name = t((r || [])[cF]); if (!name || n(r[0]) <= 7) return;
+      const mok = t(r[c('통계목')]), sp = mok.indexOf(' '), k = fkey(t(r[c('부서명')]), t(r[c('회계구분')]) || '일반회계', t(r[c('세부사업명')]), sp > 0 ? mok.slice(sp + 1) : mok);
+      if (!m.has(k)) m.set(k, []);
+      let f = m.get(k).find(o => o.name === name); if (!f) m.get(k).push(f = { name, col: fundCol(name), A: 0, B: 0, C: 0 });
+      f.A += n(r[cA]); f.B += n(r[cB]); f.C += n(r[cC]);
+    });
+    return m.size ? m : null;
+  }
+  const fundsOf = x => ((state.exec && state.exec.funds && state.exec.funds.get(fkey(x.dept, x.hoeg, x.sebu, x.mokName))) || []).filter(f => f.A || f.B || f.C);
+  // 재원이 하나뿐인 통계목은 이월액 전부가 그 재원이다
+  function autoFund(id) {
+    const { x, it } = at(id), fs = fundsOf(x), v = jd(id);
+    if (fs.length !== 1 || !fs[0].col || !(fundEmpty(v) || v.fa)) return null;
+    const o = { U: '', V: '', W: '', X: '', Y: '', fa: 1 }; o[fs[0].col] = fmt(it.unpaid); return o;
+  }
   function run() {
     state.cands = null; state.sel.clear(); state.keys = {}; lastMsNote = ''; state.folded = {}; state.edit.clear();
     const depts = state.exec ? state.exec.depts : [];
@@ -954,6 +984,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         state.keys[i + '_' + j] = k;
       }));
       state.judg = store.judg[dept] || (store.judg[dept] = {});
+      allIds().forEach(id => { const o = jd(id).j === '이월' && autoFund(id); if (o && FUND.some(([k]) => (jd(id)[k] || '') !== o[k])) jset(id, o); });
+      if (dirty.size) save();
       foldDefault();
     }
     renderAll();
@@ -979,17 +1011,34 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const fundSum = v => FUND.reduce((s, [k]) => s + won(v[k]), 0);
   const fundEmpty = v => !FUND.some(([k]) => String(v[k] == null ? '' : v[k]).trim());
   const fundText = R => FUND.filter(([k]) => R[k]).map(([k, n]) => n + ' ' + fmt(R[k])).join(' · ');
-  function fundProblem(v, it) {
+  // 통계목의 재원별 잔액. free: 요구서에 맞는 칸이 없는 재원이 남아 있어 칸별 한도를 따질 수 없음
+  function fundCap(x) {
+    const fs = fundsOf(x); if (!fs.length) return null;
+    const cap = {}; fs.forEach(f => { if (f.col) cap[f.col] = (cap[f.col] || 0) + f.A - f.C; });
+    const odd = fs.filter(f => !f.col && (f.A !== f.C || f.B !== f.C));
+    return { fs, cap, odd, over: fs.filter(f => f.B > f.A), one: fs.length === 1 && !!fs[0].col };
+  }
+  function fundProblem(v, it, id) {
     if (fundEmpty(v)) return '재원별 금액이 비어 있습니다. 군비만 있는 사업이면 「전액 군비」를 누르십시오.';
     const d = fundSum(v) - it.unpaid;
-    return Math.abs(d) < 1 ? '' : '재원 합계(' + fmt(fundSum(v)) + '원)가 이월액(' + fmt(it.unpaid) + '원)보다 ' + fmt(Math.abs(d)) + '원 ' + (d > 0 ? '많습니다.' : '적습니다.');
+    if (Math.abs(d) < 1) {
+      const { x, i } = at(id), F = fundCap(x); if (!F || F.odd.length) return '';
+      for (const [k, n] of FUND) {
+        const s = itemsOf(x).reduce((t, _, j) => { const o = i + '_' + j === id ? v : jd(i + '_' + j); return t + (o.j === '이월' ? won(o[k]) : 0); }, 0);
+        if (!won(v[k])) continue;
+        if (F.cap[k] === undefined) return '이 통계목에는 ' + n + ' 재원이 없습니다. e호조 자료의 재원은 ' + F.fs.map(f => f.name).join(', ') + '입니다.';
+        if (s > Math.max(0, F.cap[k]) + 0.5) return '이 통계목에서 ' + n + ' 칸에 적은 합계(' + fmt(s) + '원)가 ' + n + ' 잔액(' + fmt(Math.max(0, F.cap[k])) + '원)을 넘습니다.';
+      }
+      return '';
+    }
+    return '재원 합계(' + fmt(fundSum(v)) + '원)가 이월액(' + fmt(it.unpaid) + '원)보다 ' + fmt(Math.abs(d)) + '원 ' + (d > 0 ? '많습니다.' : '적습니다.');
   }
   function fieldProblems(id) {
     const v = jd(id); if (v.j !== '이월') return [];
     const { it } = at(id), out = [];
     if (!valF(v, it).trim()) out.push(['F', '부기명(요구서 사업명)이 비어 있습니다.']);
     const s = CO.checkSayu((v.S || '').trim()); if (s) out.push(['S', s]);
-    const f = fundProblem(v, it); if (f) out.push(['U', f]);
+    const f = fundProblem(v, it, id); if (f) out.push(['U', f]);
     return out;
   }
   const mokSum = i => itemsOf(state.cands[i]).reduce((s, it, j) => s + (jd(i + '_' + j).j === '이월' ? it.wonKum - it.gyeol : 0), 0);
@@ -1120,6 +1169,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<ul class="ops ov">' + overHtml(i) + '</ul><ul class="ops">' + x.ops.map(o => '<li class="' + o.level + '">' + esc(o.text) + '</li>').join('') + '</ul>' +
       ids.map(itemHtml).join('') + '</div>';
   }
+  const won2 = n => (n < 0 ? '−' : '') + fmt(Math.abs(n));
+  function fundGuide(F) {
+    if (!F) return 'e호조 이월요구(16048)에서 통계목을 더블클릭하면 나오는 재원별 <b>「이월요구액」</b>을 보고 적습니다. 「잔액」은 이미 요구한 금액을 뺀 값이라 그대로 옮기면 안 됩니다. 아직 요구액을 넣기 전이면 재원별 잔액을 넘지 않게 나눕니다.<br>지특보조금은 지특, 광역보조금은 도비, 자체재원은 군비 칸입니다. 군비는 나머지 금액으로 자동 계산됩니다. 사업별 예산집행현황을 조회구분 「재원별」로 받아 올리면 재원별 잔액을 여기에 보여 드립니다.';
+    if (F.one) return '이 통계목의 재원은 ' + esc(F.fs[0].name) + ' 하나입니다. 이월액 전부를 그 칸에 자동으로 넣습니다.';
+    return '칸 아래 잔액은 이 <b>통계목 전체</b>의 예산현액에서 지출액을 뺀 금액입니다. 이 건의 재원을 확인해 잔액을 넘지 않게 나누십시오. 군비는 나머지 금액으로 자동 계산됩니다.' +
+      (F.over.length ? '<br><b>' + F.over.map(f => esc(f.name)).join(', ') + '</b>은 원인행위액이 예산현액보다 큽니다. 미지출액을 그대로 적으면 잔액을 넘을 수 있습니다.' : '') +
+      (F.odd.length ? '<br><b>' + F.odd.map(f => esc(f.name) + '(잔액 ' + won2(f.A - f.C) + '원)').join(', ') + '</b>은 요구서에 맞는 칸이 없습니다. 어느 칸에 적을지 예산부서에 확인하십시오. 이 통계목은 칸별 잔액 초과를 점검하지 않습니다.' : '');
+  }
   function itemHtml(id) {
     const { x, it } = at(id), v = jd(id), j = v.j || '', nm = it.virtual ? x.mokName + ' 전체(건별 자료 없음)' : it.jeokyo || '(적요 없음)';
     let h = '<div class="item ' + (j === '이월' ? 'pick' : j ? 'nopick' : '') + '" data-id="' + id + '"><input type="checkbox" data-sel aria-label="' + esc(nm) + ' 선택"' + (state.sel.has(id) ? ' checked' : '') + '>' +
@@ -1129,15 +1186,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       '<div class="seg" role="group" aria-label="판단">' + ['이월', '불용', '연내지출'].map(o => '<button type="button" data-v="' + o + '" aria-pressed="' + (j === o) + '">' + o + '</button>').join('') + '</div>';
     const open = j === '이월' && (!isSaved(id) || state.edit.has(id));
     if (open) {
-      const pb = Object.fromEntries(fieldProblems(id));
+      const pb = Object.fromEntries(fieldProblems(id)), F = fundCap(x);
       const fld = (k, lb, val, ph, c) => {
         const err = pb[k] && (v.t || k !== 'S' || v.S);
         return '<label><span>' + lb + '</span><input type="text" data-k="' + k + '" class="' + (c || '') + (err ? ' err' : '') + '" value="' + esc(val) + '" placeholder="' + ph + '"><div class="hint' + (err ? ' err' : '') + '">' + esc(err ? pb[k] : '') + '</div></label>';
       };
       h += '<div class="form">' + fld('F', '부기명(요구서 사업명)', valF(v, it), '공사명·부기명') + '<div class="exp"><span>사고이월 예상액(원)</span><b class="num">' + fmt(it.wonKum - it.gyeol) + '</b><small>원인행위 − 기지출</small></div>' +
         fld('S', '이월사유', v.S || '', '예: 보상협의 지연(협의 지연 사유), 용역기간 미도래(27.2월 준공 예정)') +
-        '<div class="fund"><div class="fh"><b>재원별 이월액(원)</b> e호조 이월요구(16048)에서 통계목을 더블클릭하면 나오는 재원별 <b>「이월요구액」</b>을 보고 적습니다. 「잔액」은 이미 요구한 금액을 뺀 값이라 그대로 옮기면 안 됩니다. 아직 요구액을 넣기 전이면 재원별 잔액을 넘지 않게 나눕니다.<br>지특보조금은 지특, 광역보조금은 도비, 자체재원은 군비 칸입니다. 군비는 나머지 금액으로 자동 계산됩니다.</div><div class="fg">' +
-        FUND.map(([k, n]) => '<label><span>' + n + '</span><input type="text" inputmode="numeric" class="r" data-k="' + k + '" value="' + esc(v[k] || '') + '"></label>').join('') +
+        '<div class="fund"><div class="fh"><b>재원별 이월액(원)</b> ' + fundGuide(F) + '</div><div class="fg' + (F ? ' cap' : '') + '">' +
+        FUND.map(([k, n]) => '<label><span>' + n + '</span><input type="text" inputmode="numeric" class="r" data-k="' + k + '" value="' + esc(v[k] || '') + '">' + (F ? '<small>' + (F.cap[k] === undefined ? '재원 없음' : '잔액 ' + won2(F.cap[k])) + '</small>' : '') + '</label>').join('') +
         '<button type="button" class="btn" data-all>전액 군비</button><button type="button" class="btn primary" data-save>저장</button></div><div class="hint fhint' + (pb.U && (v.t || !fundEmpty(v)) ? ' err' : '') + '">' + esc(pb.U && (v.t || !fundEmpty(v)) ? pb.U : '') + '</div></div></div>';
     } else if (j) {
       const pb = fieldProblems(id);
@@ -1169,7 +1226,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
   function judge(ids, v) {
     const before = JSON.stringify(state.judg);
-    ids.forEach(id => { state.edit.delete(id); jset(id, { j: v, at: now(), ok: v === '이월' ? (fieldProblems0(id).length ? 0 : 1) : 1 }); }); refresh(ids);
+    ids.forEach(id => { state.edit.delete(id); const af = v === '이월' && autoFund(id); if (af) jset(id, af); jset(id, { j: v, at: now(), ok: v === '이월' ? (fieldProblems0(id).length ? 0 : 1) : 1 }); }); refresh(ids);
     return before;
   }
   $('list').addEventListener('click', e => {
@@ -1184,9 +1241,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     judge([id], jd(id).j === v ? '' : v);
     const n = elOf(id); if (n) (n.querySelector('[data-k="S"]') || n.querySelector('.seg [data-v="' + v + '"]')).focus({ preventScroll: true });
   });
-  const allGun = id => ({ U: '', V: '', W: '', X: '', Y: fmt(at(id).it.unpaid) });
+  const allGun = id => ({ U: '', V: '', W: '', X: '', Y: fmt(at(id).it.unpaid), fa: 0 });
   function showFund(id) {
-    const el = elOf(id), v = jd(id), p = fundProblem(v, at(id).it), h = el.querySelector('.fhint');
+    const el = elOf(id), v = jd(id), p = fundProblem(v, at(id).it, id), h = el.querySelector('.fhint');
     FUND.forEach(([k]) => { const i = el.querySelector('[data-k="' + k + '"]'); i.value = v[k] || ''; i.classList.toggle('err', !!p && !fundEmpty(v)); });
     h.className = 'hint fhint' + (p ? ' err' : ''); h.textContent = p;
     light(new Set([Number(id.split('_')[0])]));
@@ -1194,7 +1251,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   $('list').addEventListener('input', e => {
     const k = e.target.dataset.k; if (!k) return;
     const id = e.target.closest('.item').dataset.id;
-    state.edit.add(id); jset(id, { [k]: e.target.value, ok: 0 });
+    state.edit.add(id); jset(id, { [k]: e.target.value, ok: 0 }); if ('UVWXY'.includes(k)) jset(id, { fa: 0 });
     if ('UVWX'.includes(k)) { // 군비 = 이월액 − 나머지 재원
       const v = jd(id), rest = at(id).it.unpaid - ['U', 'V', 'W', 'X'].reduce((s, c) => s + won(v[c]), 0), y = rest > 0 ? fmt(rest) : '';
       jset(id, { Y: y }); elOf(id).querySelector('[data-k="Y"]').value = y;
