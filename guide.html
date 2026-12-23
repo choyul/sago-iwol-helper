@@ -136,6 +136,13 @@
     .wf li{grid-template-columns:22px minmax(0,1fr)} .wf li::before{grid-column:1;grid-row:1/span 2} .wf li::after{left:10px} .wf time{grid-column:2;grid-row:1;text-align:left} .wf li>div{grid-column:2;grid-row:2;margin-top:2px} }
   @media (max-width:420px){ .t2,.t2.in{grid-template-columns:1fr} }
   @media print{ .gbody{display:block} }
+  /* 한 흐름 */
+  .flh{margin:16px 0 8px;font-size:16px} .fl{display:grid;gap:8px}
+  .fr{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.5fr);gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)} .fr>span{color:var(--line2);font-size:18px;text-align:center}
+  .fq em{display:block;font-style:normal;font-size:13px;color:var(--dim)} .fq b{display:block;font-size:15.5px;line-height:1.35} .fq small{display:block;margin-top:2px;color:var(--dim);font-size:12.5px}
+  .fa{display:grid;gap:6px} .fa>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px} .fa u{flex:1 0 100%;text-decoration:none;font-size:13px;font-weight:700} .fa .te{font-style:normal;padding:4px 12px;font-size:14px} .fa small{color:var(--dim);font-size:13px} .fa>div+div{padding-top:6px;border-top:1px dashed var(--line2)}
+  .tips{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--warnbg);border-left:4px solid var(--warn)} .tips>b{color:var(--warn);font-size:15px} .tips ul{margin-top:6px;padding-left:18px;list-style:disc;font-size:14.5px;line-height:1.6} .tips li{margin:4px 0}
+  @media (max-width:700px){ .fr{grid-template-columns:1fr} .fr>span{transform:rotate(90deg);line-height:1} }
 </style>
 </head>
 <body>
@@ -157,28 +164,8 @@
     <a class="go" href="./">도우미 열기 <svg class="i " aria-hidden="true"><use href="#i-right"/></svg></a></div>
   <div class="guide"><nav class="gnav" aria-label="안내 차례"><a href="#basic"><span class="sn q">기</span><span>기초 개념</span></a><a href="#how"><span class="sn q">원</span><span>도우미가 하는 일</span></a><a href="#s1"><span class="sn">1</span><span>자료 올리기</span></a><a href="#s2"><span class="sn">2</span><span>건별 판단</span></a><a href="#s4"><span class="sn">3</span><span>확인·내려받기</span></a><a href="#s5"><span class="sn">4</span><span>e호조 입력</span></a><a href="#s3"><span class="sn q">검</span><span>조서 검증</span></a><a href="#faq"><span class="sn q">?</span><span>자주 묻는 질문</span></a><a href="#words"><span class="sn q">가</span><span>처음 보는 말</span></a></nav><div class="gbody">
 <section class="pane" id="basic"><div class="ph"><small>먼저 알아두기</small><h2>예산·이월 기초 개념</h2><p>예산을 처음 다루는 분을 위한 그림 설명입니다. 위에서부터 차례로 보면 됩니다.</p></div><div class="ig">
-<div class="igc"><h3><i>1</i>예산 통에서 한 해 동안 일어나는 일</h3><p>예산은 한 해 동안만 쓸 수 있는 돈 통입니다. 사업을 하면서 돈이 나가고, 연말이 다가오면 통에 남은 돈을 어떻게 할지 정해야 합니다.</p><div class="jf"><div class="jw"><div class="jar k" style="--h:94%"><i></i><b>받은 예산</b></div><strong>① 예산</strong><small>연초에 사업마다 통이 하나씩 생깁니다</small></div><div class="ja k"><span><b>사업 진행</b>계약하고(원인행위) 지급합니다(지출)</span><i></i></div><div class="jw"><div class="jar k" style="--h:48%"><em>나간 돈</em><i></i><b>남은 돈</b></div><strong>② 사업 진행</strong><small>쓴 만큼 줄어듭니다</small></div><div class="ja k"><span><b>11월 말 ~ 12월 초</b>남은 돈을 어떻게 할지 정합니다</span><i></i></div><div class="jw"><div class="jar q" style="--h:48%"><em>나간 돈</em><i></i><b>남은 돈 ?</b></div><strong>③ 이월 결정</strong><small>올해 쓰나, 넘기나, 남기나</small></div></div><p class="igeq">12.31.이 지나면 올해 통은 닫힙니다. 그래서 남은 돈은 <b>올해 안에 지급</b>하거나, <b>내년 통으로 넘기거나(이월)</b>, <b>쓰지 않고 남깁니다(불용)</b>.</p></div>
-<div class="igc"><h3><i>2</i>남은 돈은 이렇게 갈립니다</h3><p>통에 남은 돈을 세 덩어리로 나눠 보면 길이 보입니다. 계약(원인행위)을 했는지가 첫 갈림길입니다.</p>
-<div class="tr3">
-<div class="tb a"><em>계약했고</em><b>올해 안에 지급합니다</b><div class="tv">↓</div><div class="te">지출 → 끝</div><small>넘길 돈이 없습니다. 도우미에서는 「연내지출」.</small></div>
-<div class="tb s"><em>계약했는데</em><b>올해 안에 지급하지 못합니다</b><div class="tv">↓</div><div class="te s">사고이월</div><small>12.31.까지 계약한 금액만 됩니다. 사유를 적습니다.</small></div>
-<div class="tb c"><em>아직</em><b>계약하지 못했습니다</b><div class="tv">↓</div><div class="tq">이 돈이 어느 해 예산인지 봅니다</div>
-<div class="t2">
-<div><span class="tl">올해 예산</span><div class="te m">명시이월 가능</div><small>12월 초에 확정하며 <b>의회 승인</b>이 필요합니다. 올해 확정일은 12.8.</small></div>
-<div><span class="tl">작년에서 넘어온 예산</span><div class="tq">무엇으로 넘어왔습니까?</div>
-<div class="t2 in"><div><span class="tl">명시이월로</span><div class="te s">한 번 더 사고이월 가능</div><small>단, 12.31.까지 계약해야 합니다.</small></div><div><span class="tl">사고이월로</span><div class="te x">더는 못 넘김</div><small>불용됩니다.</small></div></div>
-<small class="tw">어디서 확인하나: 2026년 초에 통보된 이월 확정 공문(확정조서). 도우미도 e호조 자료에서 전년도 명시이월·사고이월 금액을 읽어 알려 줍니다.</small></div>
-</div></div>
-</div>
-<p class="tip">명시이월로 정하지 않았고 계약도 하지 못한 돈은 <b>불용</b>입니다. 명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다.</p></div>
-<div class="igc"><h3><i>3</i>통이 해를 넘어가는 모습</h3><p>둘 다 내년으로 넘기는 것이지만, 정하는 때와 조건이 다릅니다.</p>
-<div class="jr m"><div class="jh"><b>명시이월</b><span>올해 못 끝낼 것이 예상되어 <u>미리</u> 넘겨 두는 돈</span></div><div class="jf"><div class="jw"><div class="jar m" style="--h:46%"><i></i><b>못 끝낼 돈</b></div><strong>올해 예산 통</strong><small>계약 전인 돈도 됩니다</small></div><div class="ja m"><span><b>12.8. 미리 넘김</b>연중에 의회 의결로 정합니다</span><i></i></div><div class="jw"><div class="jar m" style="--h:46%"><i></i><b>명시이월</b></div><strong>내년 통</strong><small>내년에 이어서 씁니다</small></div><div class="ja s dash"><span><b>한 번 더 넘길 수 있음</b>내년에도 못 쓰면 사고이월로</span><i></i></div><div class="jw"><div class="jar s" style="--h:34%"><i></i><b>사고이월</b></div><strong>그다음 해 통</strong><small>여기까지만 됩니다</small></div></div></div><div class="jr s"><div class="jh"><b>사고이월</b><span>계약은 했는데 <u>어쩔 수 없이</u> 연말까지 지급하지 못한 돈</span></div><div class="jf"><div class="jw"><div class="jar s" style="--h:48%"><i></i><b>계약하고<br>못 준 돈</b></div><strong>올해 예산 통</strong><small>12.31.까지 계약한 돈만 됩니다</small></div><div class="ja s"><span><b>12.31. 연말에 넘김</b>지금 작성하는 것이 이것입니다</span><i></i></div><div class="jw"><div class="jar s" style="--h:48%"><i></i><b>사고이월</b></div><strong>내년 통</strong><small>내년에 이어서 지급합니다</small></div><div class="ja x dash"><span><b>더는 못 넘김</b>내년에도 못 쓰면</span><i></i></div><div class="jw"><div class="jar x" style="--h:0%"><i></i><b>불용</b></div><strong>그다음 해 통</strong><small>넘어가지 않고 사라집니다</small></div></div></div>
-<p class="tip">명시이월 확정조서에 있던 금액은 사고이월로 다시 요구하지 않습니다. 확정 뒤에 계약이 잡혀도 명시이월 그대로 넘어갑니다. 확정 뒤 계약해 올해 지급한 금액만 명시이월에서 줄입니다.</p></div>
-<div class="igc"><h3><i>4</i>요구서에 나오는 금액 말</h3><p>예산 1억원인 사업을 예로 들면, 연말에 이렇게 세 조각이 됩니다.</p>
-<div class="igbar"><div class="a" style="flex:5">지급함<br>5,000만원</div><div class="b" style="flex:3">계약했지만 아직 안 줌<br>3,000만원</div><div class="c" style="flex:2">계약 안 함<br>2,000만원</div></div>
-<div class="igleg"><div><b>지출액</b><span>이미 끝난 돈입니다. 할 일이 없습니다.</span></div><div><b>미지출 원인행위</b><span>12.31.까지 못 주면 <b>사고이월</b> 대상입니다.</span></div><div><b>잔액</b><span>명시이월로 정해 둔 것이 아니면 <b>불용</b>입니다.</span></div></div>
-<p class="igeq"><b>이월액</b> = 원인행위액 − 지출액 &nbsp;·&nbsp; <b>불용액</b> = 예산현액 − 지출액 − 이월액 &nbsp;·&nbsp; <b>예산현액</b> = 올해 예산 + 작년에서 넘어온 이월액</p></div>
-<div class="igc"><h3><i>5</i>봉화군 이월 업무 흐름</h3><p>한 해 동안 누가 언제 무엇을 하는지 한 줄로 보면 이렇습니다. 색이 칠해진 칸이 이 도우미로 하는 일입니다.</p>
+<div class="igc"><h3><i>1</i>예산이 이월되기까지</h3><p>예산은 한 해만 쓸 수 있는 돈 통입니다. 12.31.이 지나면 통이 닫히므로, 남은 돈은 그 전에 갈 곳을 정합니다.</p><div class="jf"><div class="jw"><div class="jar k" style="--h:94%"><i></i><b>받은 예산</b></div><strong>① 예산</strong><small>연초에 사업마다 통이 하나씩 생깁니다</small></div><div class="ja k"><span><b>사업 진행</b>계약(원인행위)하고 지급(지출)합니다</span><i></i></div><div class="jw"><div class="jar k" style="--h:48%"><em>나간 돈</em><i></i><b>남은 돈</b></div><strong>② 사업 진행</strong><small>쓴 만큼 줄어듭니다</small></div><div class="ja k"><span><b>11월 말 ~ 12월 초</b>남은 돈을 어떻게 할지 정합니다</span><i></i></div><div class="jw"><div class="jar q" style="--h:48%"><em>나간 돈</em><i></i><b>남은 돈 ?</b></div><strong>③ 이월 결정</strong><small>올해 쓰나, 넘기나, 남기나</small></div></div><h4 class="flh">남은 돈은 세 갈래로 갈립니다</h4><div class="fl"><div class="fr"><div class="fq"><em>계약(원인행위)했고</em><b>올해 안에 지급합니다</b></div><span>→</span><div class="fa"><div><i class="te">지출 · 끝</i><small>넘길 돈이 없습니다</small></div></div></div><div class="fr"><div class="fq"><em>계약(원인행위)했는데</em><b>올해 안에 지급하지 못합니다</b></div><span>→</span><div class="fa"><div><i class="te s">사고이월</i><small>12.31.까지 계약(원인행위)한 금액만 · 사유 적기</small></div></div></div><div class="fr"><div class="fq"><em>아직</em><b>계약(원인행위)하지 못했습니다</b><small>이 돈이 어느 해 예산인지에 따라 다릅니다</small></div><span>→</span><div class="fa"><div><u>올해 예산</u><i class="te m">명시이월</i><small>12.8. 확정조서에 있는 금액만 · 의회 승인</small></div><div><u>작년에서 명시이월로 넘어온 예산</u><i class="te s">사고이월 한 번 더</i><small>12.31.까지 계약(원인행위)해야 합니다</small></div><div><u>작년에서 사고이월로 넘어온 예산</u><i class="te x">불용</i><small>더는 넘길 수 없습니다</small></div></div></div></div><div class="tips"><b>업무 팁 · 꼭 참고할 것</b><ul><li>명시이월 확정조서에 있던 금액은 <b>사고이월로 다시 요구하지 않습니다.</b> 확정 뒤에 계약(원인행위)이 잡혀도 명시이월 그대로 넘어갑니다.</li><li>확정 뒤 계약(원인행위)해 <b>올해 지급한 금액만</b> 명시이월에서 줄입니다.</li><li>명시이월로 정하지 않았고 계약(원인행위)도 하지 못한 돈은 <b>불용</b>입니다.</li><li><b>어디서 확인하나:</b> 올해 예산의 출처는 2026년 초에 통보된 2025년 이월 확정 공문(확정조서)입니다. 이 도우미에는 12월 8일 예산팀에서 받은 <b>2026년 명시이월 확정조서</b>를 넣습니다.</li></ul></div></div>
+<div class="igc"><h3><i>2</i>봉화군 이월 업무 흐름</h3><p>한 해 동안 누가 언제 무엇을 하는지 한 줄로 보면 이렇습니다. 색이 칠해진 칸이 이 도우미로 하는 일입니다.</p>
 <ol class="wf">
 <li><time>연초</time><div><b>이월 확정 통보 확인</b><span>작년에서 넘어온 명시이월·사고이월이 얼마인지 공문으로 확인합니다.</span></div></li>
 <li><time>연중</time><div><b>사업 진행</b><span>계약(원인행위)하고, 일이 끝나면 지급(지출)합니다.</span></div></li>
@@ -186,9 +173,9 @@
 <li><time>12.8.</time><div><b>명시이월 확정</b><span>예산부서가 명시이월 확정조서를 보냅니다.</span></div></li>
 <li class="on"><time>~ 12.24.(목)</time><div><b>사고이월·명시이월 요구서 작성, 군 제출</b><span>e호조 엑셀을 올려 계약마다 판단하고 요구서를 내려받습니다. 확정 뒤 지출한 만큼 명시이월을 줄입니다.</span></div></li>
 <li class="on"><time>제출과 함께</time><div><b>e호조 이월요구 입력</b><span>화면번호 16048에 금액과 사유를 입력합니다.</span></div></li>
-<li><time>12.31.</time><div><b>회계연도 끝</b><span>계약과 지급이 마감됩니다. 넘긴 돈은 내년 통에서 이어서 씁니다.</span></div></li>
+<li><time>12.31.</time><div><b>회계연도 끝</b><span>계약(원인행위)과 지급이 마감됩니다. 넘긴 돈은 내년 통에서 이어서 씁니다.</span></div></li>
 </ol></div>
-<div class="igc"><h3><i>6</i>계약 한 건마다 이렇게 고릅니다</h3><p>도우미의 「건별 판단」에 있는 단추 네 개가 아래 질문의 답입니다. 위에서부터 차례로 따져 봅니다.</p>
+<div class="igc"><h3><i>3</i>계약 한 건마다 이렇게 고릅니다</h3><p>도우미의 「건별 판단」에 있는 단추 네 개가 아래 질문의 답입니다. 위에서부터 차례로 따져 봅니다.</p>
 <div class="igq"><div><p><b>12.31.까지 업체에 지급합니까?</b><span>그렇다면 넘길 돈이 없습니다.</span></p><u>연내지출</u></div>
 <div><p><b>명시이월 확정조서에 있던 금액입니까?</b><span>그렇다면 그대로 명시이월로 넘어갑니다.</span></p><u>명시이월 포함</u></div>
 <div><p><b>12.31.까지 계약(원인행위)을 했습니까?</b><span>그렇고, 불가피하게 지급하지 못한다면 내년으로 넘깁니다. 사유를 적습니다.</span></p><u>사고이월</u></div>
@@ -202,7 +189,7 @@
 <div class="hb g"><em>4 나오는 것</em><b>요구서와 입력값</b><ul><li>사고이월 요구서(군 서식)</li><li>명시이월 요구서(감액 반영)</li><li>e호조 16048에 붙여 넣을 금액·사유</li></ul></div>
 </div>
 <div class="hr"><h3>계산 규칙</h3><dl>
-<div><dt>사고이월액</dt><dd>12.31.까지 원인행위한 금액 − 지출액. 계약이 없는 돈은 사고이월에 넣지 않습니다.</dd></div>
+<div><dt>사고이월액</dt><dd>12.31.까지 원인행위한 금액 − 지출액. 계약(원인행위)이 없는 돈은 사고이월에 넣지 않습니다.</dd></div>
 <div><dt>명시이월</dt><dd>확정조서 금액 그대로 넘어갑니다. 확정(12.8.) 뒤 원인행위해 올해 지급한 금액만 줄입니다.</dd></div>
 <div><dt>한도 확인</dt><dd>통계목마다 이월액 합계가 남은 예산을 넘으면 경고합니다.</dd></div>
 <div><dt>예산액·불용액</dt><dd>예산현액(올해 예산 + 작년에서 넘어온 이월액) 기준이며, 불용액 = 예산현액 − 지출액 − 이월액.</dd></div>
