@@ -365,6 +365,7 @@
         <div id="total"></div>
         <button type="button" id="btnReq" class="btn primary">사고이월 요구서 내려받기</button>
         <div id="msTotal" class="mst"></div>
+        <div id="msdBox"></div>
         <button type="button" id="btnMsReq" class="btn primary">명시이월 요구서 내려받기</button>
         <button type="button" id="btnSheet" class="btn">검토표 내려받기</button>
         <div id="checkList"></div>
@@ -990,7 +991,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             state.joseo = parseJoseo(wb); state.pane = 'R';
             state.slot.jo = { ok: true, msg: f.name + ' — 이월 ' + state.joseo.rows.length + '줄, ' + fmt(state.joseo.rows.reduce((s, r) => s + r.K, 0)) + '원' };
           } else if (k === 'mj') {
-            state.mj = parseMj(wb); state.pane = 'R';
+            state.mj = parseMj(wb); state.pane = 'R'; state.mjBuf = await f.arrayBuffer();
             state.slot.mj = { ok: true, msg: f.name + ' — 이월 ' + state.mj.rows.length + '줄, ' + fmt(state.mj.rows.reduce((s, r) => s + r.K, 0)) + '천원' };
           } else { state.msWb = wb; state.slot.ms = { ok: true, msg: f.name }; if (state.step === 3) state.pane = 'R'; }
         } catch (err) { drop(k); state.slot[k] = { ok: false, msg: f.name + ' — ' + err.message }; }
@@ -1798,10 +1799,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const top = [A[h], A[h - 1] || []], col = re => { for (const r of top) { const i = (r || []).findIndex(v => re.test(sq(v))); if (i >= 0) return i; } return -1; };
       const c = { s: col(/^세부사업명$/), m: col(/^통계목$/), n: Math.max(0, col(/^사업명$/)), G: col(/^예산(현)?액/), H: col(/^지출액/), I: col(/^불용액/), K: col(/이월액$/), S: col(/^이월사유/) }, x = extraCols(A, h);
       if (c.K < 0) return; found = true;
+      const st0 = XLSX.utils.decode_range(wb.Sheets[sn]['!ref'] || 'A1').s, LT = i => i == null || i < 0 ? null : XLSX.utils.encode_col(st0.c + i), fmin = Math.min(...Object.values(x.fc).concat([999]));
+      const cR = (() => { for (const r of [A[h], A[h - 1] || [], A[h + 1] || []]) { const i = (r || []).findIndex((v, i) => i > c.K && i < fmin && sq(v) === '계'); if (i >= 0) return i; } return -1; })();
+      const pos = { G: LT(c.G), H: LT(c.H), I: LT(c.I), J: LT(c.K), K2: /이월액$/.test(sq((top[0] || [])[c.K + 1])) || /이월액$/.test(sq((top[1] || [])[c.K + 1])) ? LT(c.K + 1) : null, R: LT(cR), f: Object.fromEntries(Object.entries(x.fc).map(([k, i]) => [k, LT(i)])) };
       const hoeg = /특별|기금/.test(sn) ? '특별' : '일반', tx = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim(), at = (r, i) => i < 0 ? 0 : numv(r[i]);
       for (let i = h + 1; i < A.length; i++) {
         const r = A[i] || [], sebu = tx(r[c.s]), F = tx(r[c.n]); if (!sebu || /^(합|소|총)?계$/.test(sq(F))) continue;
-        const o = Object.assign({ hoeg, sheet: sn, line: i + 1, sebu, mok: tx(r[c.m]).replace(/^\d{3}-?\d{0,2}\s*/, ''), F, G: at(r, c.G), H: at(r, c.H), I: at(r, c.I), K: at(r, c.K), S: c.S >= 0 ? tx(r[c.S]) : '' }, extraOf(r, x));
+        const o = Object.assign({ hoeg, sheet: sn, line: i + 1, sebu, mok: tx(r[c.m]).replace(/^\d{3}-?\d{0,2}\s*/, ''), F, G: at(r, c.G), H: at(r, c.H), I: at(r, c.I), K: at(r, c.K), S: c.S >= 0 ? tx(r[c.S]) : '' }, extraOf(r, x), { xr: st0.r + i + 1, pos });
         if (sq(F) === '수식배수로설치공사' && o.G === 80000) sample.push(o); else if (o.G || o.K) rows.push(o);
       }
     });
@@ -2007,7 +2011,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       problems.map(p => li(p.where, p.text, 'data-fix="' + p.id + '" data-k="' + (p.k || '') + '"', '고치기')).join('');
     $('probs').innerHTML = rows ? '<ul class="plist">' + rows + '</ul>' : '<div class="note">' + (entries.length ? '형식 점검에서 걸리는 사항이 없습니다.' : '이월로 판단한 건이 없습니다.') + '</div>';
     const fs = Object.fromEntries(FUND.map(([k]) => [k, entries.reduce((s, x) => s + x.R[k], 0)]));
-    { const me = msEntries(), K = me.reduce((t, e) => t + e.K, 0), nc = me.filter(e => e.cut).length;
+    $('msdBox').innerHTML = msdNote();
+    if (mjOwn()) { const pl = mjPlan(), K = pl.reduce((t, e) => t + e.K1, 0), nc = pl.filter(e => e.K1 !== e.r.K).length;
+      $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div><div class="big num">' + fmt(K) + '천원</div><div class="dim">올린 명시이월 요구서 ' + pl.length + '줄 · ' + (nc ? '금액을 바꾼 줄 ' + nc + '줄' : '바뀐 줄 없음') + '</div>';
+      $('btnMsReq').disabled = !pl.length; }
+    else     { const me = msEntries(), K = me.reduce((t, e) => t + e.K, 0), nc = me.filter(e => e.cut).length;
       $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div>' + (me.length ? '<div class="big num">' + fmt(K) + '천원</div><div class="dim">' + me.length + '줄' + (nc ? ' · 확정액에서 감액 ' + nc + '줄' : ' · 확정액 그대로') + '</div>' : '<div class="dim">' + (state.msWb ? '이 부서의 명시이월 사업이 없습니다.' : '1단계에서 명시이월 확정조서를 올리면 감액을 반영한 명시이월 요구서를 만듭니다.') + '</div>');
       $('btnMsReq').disabled = !me.length; }
     $('total').innerHTML = '<div class="dim">' + esc(state.dept) + ' 사고이월 요구액</div><div class="big num">' + fmt(c.amt) + '원</div><div class="dim">이월 ' + entries.length + '건 · 명시이월 ' + c['명시이월'] + '건 · 불용 ' + c['불용'] + '건 · 연내지출 ' + c['연내지출'] + '건</div>' + (fundText(fs) ? '<div class="dim">재원: ' + fundText(fs) + '</div>' : '') +
@@ -2105,7 +2113,69 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     zip.file('xl/workbook.xml', wbx);
     return zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
   }
+  // ---------- 올린 명시이월 요구서에 바뀐 금액만 반영한다 ----------
+  const mjOwn = () => !!(state.mj && state.mjBuf && state.cands && new Uint8Array(state.mjBuf.slice(0, 2)).join() === '80,75');
+  function mjPlan() {
+    const all = auditRows().rows, G = new Map();
+    if (state.msWb && state.myeongsi && state.myeongsi.deptFound) msGroups().forEach(g => G.set(g.k.replace(/^기금/, '특별'), g));
+    const rows = state.mj.rows.map(r => ({ r, k: xk(r.hoeg, fixName(all, r.hoeg, r.sebu).sebu, r.mok), K1: r.K })), by = new Map();
+    rows.forEach(e => { if (!by.has(e.k)) by.set(e.k, []); by.get(e.k).push(e); });
+    by.forEach((list, k) => {
+      const g = G.get(k); if (!g || !g.ex) return;
+      const used = new Set(), pair = list.map(e => { const m = g.rows.find(x => !used.has(x.id) && sq(x.saup) === sq(e.r.F)); if (m) used.add(m.id); return m; });
+      if (list.length === g.rows.length && pair.every(Boolean)) { list.forEach((e, i) => { const m = pair[i], o = msGet(m), v = msNew(m); e.K1 = o && o.v !== '' && o.v != null ? v : Math.min(e.r.K, v); }); return; }
+      const cur = list.reduce((t, e) => t + e.r.K, 0), N = Math.floor(g.N / 1000); if (cur <= N) return;
+      let rest = N; list.forEach(e => { e.K1 = Math.floor(e.r.K * N / cur); rest -= e.K1; }); list.reduce((a, e) => e.r.K > a.r.K ? e : a, list[0]).K1 += rest;
+    });
+    return rows;
+  }
+  async function buildMjPatched(plan) {
+    const zip = await JSZip.loadAsync(state.mjBuf), unx = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+    let wbx = await zip.file('xl/workbook.xml').async('string'); const rel = await zip.file('xl/_rels/workbook.xml.rels').async('string');
+    const paths = {}; wbx.replace(/<sheet\b[^>]*>/g, t => { const n = /name="([^"]*)"/.exec(t), id = /r:id="([^"]*)"/.exec(t); if (!n || !id) return t; const m = new RegExp('<Relationship\\b[^>]*Id="' + id[1] + '"[^>]*>').exec(rel), tg = m && /Target="([^"]*)"/.exec(m[0]); if (tg) paths[unx(n[1])] = tg[1].charAt(0) === '/' ? tg[1].slice(1) : 'xl/' + tg[1]; return t; });
+    const colN = L => XLSX.utils.decode_col(L), log = { n: 0, miss: 0 };
+    for (const sn of [...new Set(plan.map(e => e.r.sheet))]) {
+      const path = paths[sn], file = path && zip.file(path); if (!file) { log.miss += plan.filter(e => e.r.sheet === sn && e.K1 !== e.r.K).length; continue; }
+      let xml = await file.async('string'); const delta = {}, add = (L, d) => { if (L && d) delta[L] = (delta[L] || 0) + d; };
+      const cellRe = ref => new RegExp('<c r="' + ref + '"([^>]*?)(/>|>([\\s\\S]*?)</c>)');
+      const hasF = ref => { const m = cellRe(ref).exec(xml); return !!(m && m[3] && m[3].indexOf('<f') >= 0); };
+      // 수식이 있으면 수식은 두고 계산값만, 없으면 값을 쓴다. 칸이 없으면 그 줄에 끼워 넣는다
+      const put = (L, row, v) => {
+        if (!L) return; const ref = L + row, re = cellRe(ref), m = re.exec(xml);
+        if (m) { const at = m[1].replace(/\s+t="[^"]*"/, ''), f = m[3] && /<f\b[^>]*\/>|<f\b[^>]*>[\s\S]*?<\/f>/.exec(m[3]); xml = xml.replace(re, () => '<c r="' + ref + '"' + at + '>' + (f ? f[0] : '') + '<v>' + v + '</v></c>'); return; }
+        const rr = new RegExp('(<row\\b[^>]*\\br="' + row + '"[^>]*>)([\\s\\S]*?)(</row>)'), rm = rr.exec(xml); if (!rm) { log.miss++; return; }
+        const cell = '<c r="' + ref + '"><v>' + v + '</v></c>', cs = /<c r="([A-Z]+)\d+"/g; let q, ins = -1; while ((q = cs.exec(rm[2]))) if (colN(q[1]) > colN(L)) { ins = q.index; break; }
+        xml = xml.replace(rr, () => rm[1] + (ins < 0 ? rm[2] + cell : rm[2].slice(0, ins) + cell + rm[2].slice(ins)) + rm[3]);
+      };
+      const mine = plan.filter(e => e.r.sheet === sn), first = Math.min(...state.mj.rows.concat(state.mj.sample || []).filter(r => r.sheet === sn).map(r => r.xr));
+      mine.forEach(e => {
+        const r = e.r, P = r.pos, d = e.K1 - r.K; if (!d) return; log.n++;
+        if (P.H && r.G > 0 && !hasF(P.H + r.xr)) { const H1 = Math.max(0, r.G - r.I - e.K1); put(P.H, r.xr, H1); add(P.H, H1 - r.H); }
+        put(P.J, r.xr, e.K1); add(P.J, d); if (P.K2) { put(P.K2, r.xr, e.K1); add(P.K2, d); }
+        const ks = Object.keys(P.f).filter(k => r.R[k] > 0), s = ks.reduce((t, k) => t + r.R[k], 0);
+        if (s > 0) { let rest = e.K1; const nv = {}; ks.forEach(k => { nv[k] = Math.floor(r.R[k] * e.K1 / s); rest -= nv[k]; }); nv[ks.includes('Y') ? 'Y' : ks.reduce((a, k) => r.R[k] > r.R[a] ? k : a, ks[0])] += rest;
+          ks.forEach(k => { put(P.f[k], r.xr, nv[k]); add(P.f[k], nv[k] - r.R[k]); }); if (P.R) { put(P.R, r.xr, e.K1); add(P.R, e.K1 - s); } }
+      });
+      // 자료 줄 위에 있는 합계 수식의 계산값도 맞춘다(엑셀은 열 때 다시 계산한다)
+      xml = xml.replace(/<c r="([A-Z]+)(\d+)"([^>]*)>(<f\b[^>]*\/>|<f\b[^>]*>[^<]*<\/f>)<v>([^<]*)<\/v><\/c>/g, (t, L, row, at, f, v) => Number(row) < first && delta[L] && isFinite(Number(v)) ? '<c r="' + L + row + '"' + at + '>' + f + '<v>' + (Number(v) + delta[L]) + '</v></c>' : t);
+      zip.file(path, xml);
+    }
+    wbx = /fullCalcOnLoad/.test(wbx) ? wbx : /<calcPr\b/.test(wbx) ? wbx.replace(/<calcPr\b/, '<calcPr fullCalcOnLoad="1"') : wbx.replace('</workbook>', '<calcPr fullCalcOnLoad="1"/></workbook>');
+    zip.file('xl/workbook.xml', wbx);
+    return { blob: await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), log };
+  }
   $('btnMsReq').addEventListener('click', async () => {
+    if (mjOwn()) {
+      const pl = mjPlan(); $('btnMsReq').disabled = true;
+      try {
+        const { blob, log } = await buildMjPatched(pl), ch = pl.filter(e => e.K1 !== e.r.K);
+        dl(blob, '명시이월요구서_' + state.dept + '_' + ymd() + '.xlsx');
+        $('checkList').innerHTML = '<div class="note" style="margin-top:12px"><b>올린 명시이월 요구서에 바뀐 금액을 넣어 내려받았습니다.</b> 사업명·이월사유·서식은 올린 파일 그대로입니다.<br>' +
+          (ch.length ? '· 이월액을 바꾼 줄 ' + ch.length + '줄: ' + ch.map(e => esc(e.r.F || e.r.sebu) + ' ' + fmt(e.r.K) + ' → <b>' + fmt(e.K1) + '</b>천원').join(', ') + '<br>· 바꾼 줄은 지출액 칸을 「예산액 − 불용액 − 이월액」으로 맞추고, 재원별 금액은 적혀 있던 비율대로 나눴습니다. 맞는지 확인하십시오.' : '· 바뀐 줄이 없어 올린 파일과 금액이 같습니다.' + (state.msWb ? '' : ' 명시이월 확정조서를 함께 올려야 확정 뒤 원인행위한 금액만큼 줄여 드립니다.')) +
+          (log.miss ? '<br>· 파일에서 자리를 찾지 못해 넣지 못한 곳이 ' + log.miss + '곳 있습니다. 위 금액을 직접 적으십시오.' : '') + (state.msWb && !store.msd ? '<br>· 명시이월 확정일을 넣지 않아 확정 뒤 원인행위한 금액은 빼지 않았습니다.' : '') + '</div>';
+      } catch (err) { $('checkList').innerHTML = '<div class="note bad" style="margin-top:12px">명시이월 요구서 생성 실패: ' + esc(err.message) + '</div>'; }
+      $('btnMsReq').disabled = false; return;
+    }
     const me = msEntries(); if (!me.length) return;
     $('btnMsReq').disabled = true;
     try {
