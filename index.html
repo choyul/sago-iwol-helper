@@ -117,8 +117,8 @@
   .form .hint{font-size:12.5px;color:var(--dim);margin-top:3px} .form .hint.err{color:var(--stop)}
   .form input.err{border-color:var(--stop)}
   .empty{padding:36px 16px;text-align:center;color:var(--dim);margin-top:12px}
-  .bulk{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 24px);padding:10px 12px;border-radius:8px;background:var(--ink);color:#fff;box-shadow:0 6px 20px rgba(20,30,30,.3)}
-  .bulk input{width:260px} .bulk .btn{border-color:transparent;color:var(--ink)} .bulk .x{background:none;color:#fff;border-color:#69757D}
+  .bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:#fff} #p2{overflow-anchor:none}
+  .bulk[hidden]{display:none} .bulk input{flex:0 1 320px}
 
   /* 3 확인 */
   .two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
@@ -158,8 +158,8 @@
   .foot .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
   .foot .st{flex:1;min-width:0;font-size:14px} .foot .st small{display:block;color:var(--dim);font-size:12.5px}
   .foot .btn{min-height:42px;padding:0 18px}
-  .toast{position:fixed;left:50%;top:104px;width:max-content;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 16px;border-radius:8px;background:var(--ink);color:#fff;max-width:calc(100vw - 24px)}
-  .toast button{border:0;background:none;color:#A9E2CC;font-weight:600;cursor:pointer;text-decoration:underline}
+  .toast{position:fixed;left:50%;top:104px;width:max-content;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 16px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,30,30,.12);max-width:calc(100vw - 24px)}
+  .toast button{border:0;background:none;color:var(--green);font-weight:600;cursor:pointer;text-decoration:underline}
 
   .form [data-save]{margin-top:21px}
   .sum{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px} .sum .tx{flex:1;min-width:0;color:var(--dim)} .warnt{color:var(--warn)}
@@ -202,7 +202,7 @@
     .item .am,.item .un,.item .seg,.form{grid-column:2;text-align:left} .item .un{grid-row:3} .item .seg{grid-row:4} .form{grid-row:5}
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
     .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap}
-    .bulk input{width:100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
+    .bulk input{flex:1 1 100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
     #ehTable td{border:0;min-width:0!important;padding:4px;grid-column:2;text-align:left} #ehTable td:first-child{grid-column:1;grid-row:1}
@@ -278,6 +278,7 @@
       <button type="button" class="btn" id="btnResume">저장 안 한 건으로 이동</button>
       <button type="button" class="link" id="foldAll">모두 접기</button>
     </div>
+    <div class="bulk" id="bulk" hidden></div>
     <div id="list"></div>
   </section>
 
@@ -361,7 +362,6 @@
       <li>이 도구는 사전검토용입니다. 이월 확정은 e호조 이월요구등록·예산부서 승인으로 완결되며, 조회 시점 이후의 지출은 반영되지 않으므로 제출 직전 최신 자료로 다시 산출하십시오.</li>
     </ul></details>
 </main>
-<div class="bulk" id="bulk" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="foot"><div class="wrap"><div class="st" id="footSt"></div><button type="button" class="btn" id="btnPrev">이전</button><button type="button" class="btn primary" id="btnNext">다음</button></div></div>
 <dialog id="zoom"><div class="bar"><b id="zoomT"></b><button type="button" class="btn sm" id="zoomX">닫기</button></div><div class="pic"><img id="zoomI" alt=""></div></dialog>
@@ -1138,7 +1138,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     el.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value; });
     jset(id, o); state.edit.delete(id); refresh([id]);
     if (!saveOk) { jset(id, { ok: 0 }); refresh([id]); toast('저장하지 못했습니다. 브라우저의 저장 공간이나 시크릿 창 여부를 확인하십시오.'); return; }
-    const c = counts(); if (nextUndone(id)) toast('저장했습니다. ' + c.saved + '/' + c.all + '건');
+    nextUndone(id);
   }
   function judge(ids, v) {
     const before = JSON.stringify(state.judg);
@@ -1188,7 +1188,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     renderBulk();
   }
   $('selAll').addEventListener('change', e => { state.sel = new Set(e.target.checked ? visible() : []); syncSel(); });
-  function renderBulk() {
+  function renderBulk() { // 선택 줄이 생기거나 사라져도 누르던 자리가 밀리지 않게 한다
+    const y = $('list').getBoundingClientRect().top; drawBulk();
+    if (state.step === 2) scrollBy(0, $('list').getBoundingClientRect().top - y);
+  }
+  function drawBulk() {
     const n = state.sel.size, b = $('bulk');
     b.hidden = !(n && state.step === 2); if (b.hidden) { b.innerHTML = ''; return; }
     if (!b.innerHTML) b.innerHTML = '<b id="bulkN"></b>' + ['이월', '불용', '연내지출'].map(v => '<button type="button" class="btn sm" data-b="' + v + '">' + v + '</button>').join('') +
