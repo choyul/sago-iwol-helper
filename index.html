@@ -97,7 +97,8 @@
   .grp{margin-top:12px;overflow:hidden}
   .ghead{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;background:#EDF1EE;cursor:pointer;text-align:left}
   .ghead .t{flex:1;min-width:0;font-size:15.5px;font-weight:700} .ghead .t small{font-weight:400;font-size:13px;color:var(--dim);margin-left:6px}
-  .ghead .left{font-size:13px;white-space:nowrap} .ghead .left.todo{color:var(--warn);font-weight:600} .ghead .left.fin{color:var(--green)}
+  .ghead .gmi{font-size:13px;color:var(--dim);white-space:nowrap} .ghead .gmi b{margin-left:4px;font-size:15.5px;color:var(--ink)}
+  .ghead .left{min-width:72px;text-align:right;font-size:13px;white-space:nowrap} .ghead .left.todo{color:var(--warn);font-weight:600} .ghead .left.fin{color:var(--green)}
   .mok{border-top:1px solid var(--line);padding:12px 16px}
   .mhead{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
   .mhead h4{font-size:14.5px}
@@ -201,7 +202,7 @@
     .item{grid-template-columns:18px minmax(0,1fr)} .item>input{grid-row:1}
     .item .am,.item .un,.item .seg,.form{grid-column:2;text-align:left} .item .un{grid-row:3} .item .seg{grid-row:4} .form{grid-row:5}
     .item .seg{width:100%} .item .seg button{flex:1;min-height:42px;padding:0 4px}
-    .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap}
+    .form,.opcard{grid-template-columns:minmax(0,1fr)} .form [data-save]{margin-top:0;min-height:44px} .arow{grid-template-columns:repeat(2,minmax(0,1fr))} .gcols{grid-template-columns:minmax(0,1fr)} .t5{grid-template-columns:repeat(3,minmax(0,1fr))} .jt th:last-child{width:72px} .jt th,.jt td{padding:8px 4px} .ghead{flex-wrap:wrap} .ghead .gmi{order:3;flex-basis:100%;padding-left:22px}
     .bulk input{flex:1 1 100%} .foot .st small{display:none} .foot .btn{padding:0 12px}
     #ehTable table,#ehTable tbody,.stuck tbody,.stuck{display:block} #ehTable thead{display:none}
     #ehTable tr{display:grid;grid-template-columns:32px minmax(0,1fr);border-bottom:1px solid var(--line);padding:6px 0}
@@ -1082,7 +1083,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       if (!moks.length) continue;
       const open = !state.folded[g.k];
       html += '<div class="card grp" data-g="' + esc(g.k) + '"><button type="button" class="ghead" aria-expanded="' + open + '"><span aria-hidden="true">' + (open ? '▾' : '▸') + '</span><span class="t">' + esc(g.name) +
-        '<small>' + esc(g.sub || '') + '</small></span>' + leftHtml(g) + '</button>' + (open ? moks.map(([i, ids]) => mokHtml(i, ids)).join('') : '') + '</div>';
+        '<small>' + esc(g.sub || '') + '</small></span><span class="gmi">미지출 원인행위 <b class="num">' + fmt(g.list.reduce((s, i) => s + state.cands[i].mi, 0)) + '원</b></span>' + leftHtml(g) + '</button>' + (open ? moks.map(([i, ids]) => mokHtml(i, ids)).join('') : '') + '</div>';
     }
     $('list').innerHTML = html || '<div class="card empty">' + (state.cands.length ? (state.filter === 'none' && !state.q ? '모든 건을 판단했습니다. 「확인·내려받기로」를 누르십시오.' : '조건에 맞는 건이 없습니다.') : '미지출 원인행위가 없어 사고이월 후보가 없습니다.') + '</div>';
     const gs = groups(); $('btnResume').hidden = !allIds().some(id => !isSaved(id)); $('foldAll').textContent = gs.length && gs.every(g => state.folded[g.k]) ? '모두 펴기' : '모두 접기';
