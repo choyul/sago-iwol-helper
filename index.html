@@ -536,10 +536,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
           sebu: norm(r[c.sebu]), mokName: norm(r[c.mokName]),
           jeokyo: norm(r[c.jeokyo]), wonIl: norm(r[c.wonIl]),
           wonKum: num(r[c.wonKum]), georae: c.georae >= 0 ? norm(r[c.georae]) : '',
-          contract: c.contract >= 0 ? norm(r[c.contract]) : '', gyeol: 0
+          contract: c.contract >= 0 ? norm(r[c.contract]) : '', gyeol: 0, seen: new Set()
         };
+        d.wonKum = 0;
         won.set(key, d);
       }
+      // 같은 원인번호라도 행위일·금액이 다르면 과목경정 등 별도 행위이므로 합산한다(결의가 여러 번이라 되풀이된 행은 한 번만)
+      const act = norm(r[c.wonIl]) + '|' + num(r[c.wonKum]);
+      if (!d.seen.has(act)) { d.seen.add(act); d.wonKum += num(r[c.wonKum]); }
       if (String(r[c.gyeolSt] || '').indexOf('결의확정') >= 0) d.gyeol += num(r[c.gyeolKum]);
     }
     // 계약대장번호(없으면 적요) 단위 네팅 → 감액 원인행위 흡수
