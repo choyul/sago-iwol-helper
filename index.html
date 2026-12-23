@@ -275,6 +275,20 @@
 #scopeBox{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.scope{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.scope button{padding:6px 12px;border:1px solid var(--line2,#c9cfc9);border-radius:16px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.scope button[aria-pressed=true]{background:var(--ink,#1d2a24);border-color:var(--ink,#1d2a24);color:#fff;font-weight:700}#scopeBox .sm{font-size:13px}
 
 .exc,.ops li.warn .exc{color:#8a8f8b;font-size:.93em}
+
+.refp{margin:2px 0 10px;color:var(--dim);font-size:13.5px}.ref h3 .tag{margin-left:6px;font-weight:500}
+.opsum{margin:0 0 8px;font-size:14px}
+.opg{border:1px solid var(--line);border-radius:10px;margin-top:8px;background:#fff}
+.opg>summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:11px 14px;cursor:pointer;list-style:none;font-size:15px}
+.opg>summary::-webkit-details-marker,.opr>summary::-webkit-details-marker{display:none}
+.opg>summary::before{content:'▸';color:var(--dim);font-size:12px}.opg[open]>summary::before{content:'▾'}
+.opg .cnt{min-width:22px;padding:1px 7px;border-radius:10px;background:var(--panel);font-size:12.5px;font-weight:700;text-align:center}
+.opg .todo1{flex:1 1 100%;padding-left:20px;color:var(--dim);font-size:13.5px;font-weight:400}
+.opr{border-top:1px solid var(--line)}
+.opr>summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:8px 14px 8px 34px;cursor:pointer;list-style:none;font-size:13.5px}
+.opr>summary:hover{background:var(--panel)}
+.opn{font-weight:600;min-width:0}.opf{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--dim)}.opf b{color:var(--ink)}.opf i{font-style:normal;color:var(--dim)}
+.opb{padding:2px 14px 12px 34px;font-size:13.5px;line-height:1.65;color:#3b4540}
 </style>
 </head>
 <body>
@@ -368,8 +382,8 @@
     <div class="phead"><h2>확인하고 요구서를 내려받으세요</h2></div>
     <div class="two">
       <div>
-        <div class="card box"><h3 id="probT">보완할 내용</h3><div id="probs"></div></div>
-        <div class="card box"><div class="hrow"><h3>검토의견</h3><button type="button" class="btn sm" id="btnCopyOp">의견 복사(보고용 개조식)</button></div><div id="opCards"></div></div>
+        <div class="card box"><h3 id="probT">보완할 내용</h3><p class="refp">내가 고칠 것입니다. 요구서를 내기 전에 처리합니다.</p><div id="probs"></div></div>
+        <div class="card box ref"><div class="hrow"><h3>회계 담당자 참고 <span class="tag">검토의견</span></h3><button type="button" class="btn sm" id="btnCopyOp">복사해서 전달</button></div><p class="refp">작성자가 처리할 일이 아닙니다. 부서 회계 담당자가 참고할 내용이니 복사해서 전달하십시오.</p><div id="opCards"></div></div>
       </div>
       <div class="card box side">
         <div id="scopeBox"></div>
@@ -2087,9 +2101,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (!state.made) $('checkList').innerHTML = '';
     const by = { stop: [], warn: [], info: [] };
     state.cands.forEach((x, i) => x.ops.forEach(o => by[o.level].push({ x, i, o })));
-    $('opCards').innerHTML = ['stop', 'warn', 'info'].filter(l => by[l].length).map(l => '<div class="ophead ' + l + '">' + LV[l] + ' ' + by[l].length + '건</div>' +
-      by[l].map(({ x, i, o }) => '<div class="opcard"><button type="button" class="link" data-mok="' + i + '">' + esc(x.sebu) + ' · ' + esc(x.mokName) + '</button><div>' + esc(o.text) + exHtml(o) + '</div></div>').join('')).join('') ||
-      '<div class="note">기계적 점검 기준으로 걸리는 쟁점이 없습니다.</div>';
+    // 회계 담당자 참고용: 같은 주제끼리 묶고, 줄마다 핵심 금액만 먼저 보여 준다
+    const TOPIC = {
+      '명시이월 감액': '명시이월 조서의 이월액을 「감액 후」 금액으로 고칩니다.',
+      '명시이월과 겹침': '명시이월과 사고이월을 더해 남은 예산을 넘지 않는지 봅니다.',
+      '전년도 사고이월 포함': '전년도에 사고이월한 돈이 남아 있는지, 다시 이월할 수 있는지 예산부서에 확인합니다.',
+      '전년도 명시이월 포함': '전년도 명시이월분은 사고이월이 한 번 됩니다. 2027년에 세부사업이 이어지는지 확인합니다.',
+      '결의 중 금액': '지급이 끝나면 두 자료를 다시 받아 금액을 맞춥니다.',
+      '결의 중 금액 반영': '참고만 하면 됩니다. 이미 계산에 넣었습니다.',
+      '자료 금액 차이': '두 자료를 같은 때에 다시 받아 올립니다.'
+    };
+    const fg = (n, v, u2) => '<span>' + n + ' <b class="num">' + fmt(v) + '</b>' + (u2 || '원') + '</span>';
+    const figs = (name, x) => name === '명시이월 감액' ? fg('확정', x.ms / 1000, '천원') + '<i>→</i>' + fg('감액 후', (x.msAdj0 == null ? x.msAdj : x.msAdj0) / 1000, '천원')
+      : name === '명시이월과 겹침' ? fg('명시이월', x.msAdj / 1000, '천원') + fg('사고이월 가능액', x.cap)
+      : name === '전년도 사고이월 포함' ? fg('전년도 사고이월', x.iwolSago) + fg('미지출', x.mi)
+      : name === '전년도 명시이월 포함' ? fg('전년도 명시이월', x.iwolMs || 0) + fg('미지출', x.mi)
+      : fg('미지출', x.mi);
+    const groupsT = new Map(); let nMok = new Set();
+    state.cands.forEach((x, i) => x.ops.forEach(o => { const n = opName(o.text); if (!groupsT.has(n)) groupsT.set(n, []); groupsT.get(n).push({ x, i, o }); nMok.add(i); }));
+    const order = Object.keys(TOPIC), gl = [...groupsT.entries()].sort((a, b) => (order.indexOf(a[0]) < 0 ? 99 : order.indexOf(a[0])) - (order.indexOf(b[0]) < 0 ? 99 : order.indexOf(b[0])));
+    $('opCards').innerHTML = gl.length ? '<p class="opsum">확인할 주제 <b>' + gl.length + '가지</b> · 통계목 <b>' + nMok.size + '개</b>. 주제를 누르면 펼쳐집니다.</p>' +
+      gl.map(([n, list], gi) => '<details class="opg"' + (gi === 0 ? ' open' : '') + '><summary><b>' + esc(n) + '</b><span class="cnt">' + list.length + '</span>' + (TOPIC[n] ? '<span class="todo1">' + esc(TOPIC[n]) + '</span>' : '') + '</summary>' +
+        list.map(({ x, i, o }) => '<details class="opr"><summary><span class="opn">' + esc(x.sebu) + ' · ' + esc(x.mokName) + '</span><span class="opf">' + figs(n, x) + '</span></summary><div class="opb">' + esc(o.text) + exHtml(o) + ' <button type="button" class="link" data-mok="' + i + '">2단계에서 보기</button></div></details>').join('') + '</details>').join('')
+      : '<div class="note">기계적 점검 기준으로 걸리는 쟁점이 없습니다.</div>';
   }
   function jump(i, id, k, soft) {
     state.filter = 'all'; state.q = ''; $('q').value = ''; const g = groups().find(g => g.list.includes(i)); state.folded = Object.fromEntries(groups().map(o => [o.k, o.k !== g.k])); if (id && !soft) state.edit.add(id); go(2);
