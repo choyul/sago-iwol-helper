@@ -271,6 +271,8 @@
   .msr .mo{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:13.5px} .msr .ck{display:flex;align-items:center;gap:6px;cursor:pointer} .msr .ck input{width:16px;height:16px}
 
 .msx{margin:6px 0 0;padding:0;list-style:none;font-size:13px;text-align:left}.msx li{padding:4px 0;border-top:1px solid var(--line)}
+
+#scopeBox{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.scope{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.scope button{padding:6px 12px;border:1px solid var(--line2,#c9cfc9);border-radius:16px;background:#fff;font:inherit;font-size:14px;cursor:pointer}.scope button[aria-pressed=true]{background:var(--ink,#1d2a24);border-color:var(--ink,#1d2a24);color:#fff;font-weight:700}#scopeBox .sm{font-size:13px}
 </style>
 </head>
 <body>
@@ -368,6 +370,7 @@
         <div class="card box"><div class="hrow"><h3>검토의견</h3><button type="button" class="btn sm" id="btnCopyOp">의견 복사(보고용 개조식)</button></div><div id="opCards"></div></div>
       </div>
       <div class="card box side">
+        <div id="scopeBox"></div>
         <div id="total"></div>
         <button type="button" id="btnReq" class="btn primary">사고이월 요구서 내려받기</button>
         <div id="msTotal" class="mst"></div>
@@ -887,7 +890,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   const STORE = 'sago-iwol-v1';
 
   const state = { exec: null, contracts: null, msWb: null, myeongsi: null, dept: '', cands: null,
-    step: 1, view: 'sebu', filter: 'all', q: '', folded: {}, sel: new Set(), keys: {}, judg: {},
+    step: 1, scope: 'mine', view: 'sebu', filter: 'all', q: '', folded: {}, sel: new Set(), pick: new Set(), keys: {}, judg: {},
     joseo: null, mj: null, pending: null, how: '', pane: 'R', jf: 'all', edit: new Set(),
     slot: { exec: {}, pum: {}, ms: {}, jo: {}, mj: {} } };
 
@@ -1081,7 +1084,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   document.addEventListener('change', e => { if (!e.target.matches || !e.target.matches('[data-msd]')) return;
     const cur = saveOk ? load() : store; cur.msd = e.target.value; store = cur; write(cur); const st = state.step, pn = state.pane; run(); if (st === 3) { state.pane = pn; renderCheck(); } });
   function run() {
-    state.cands = null; state.sel.clear(); state.keys = {}; lastMsNote = ''; state.folded = {}; state.edit.clear();
+    state.cands = null; state.sel.clear(); state.pick.clear(); state.keys = {}; lastMsNote = ''; state.folded = {}; state.edit.clear();
     const depts = state.exec ? state.exec.depts : [];
     $('deptWrap').hidden = depts.length < 2;
     $('deptSel').innerHTML = '<option value="">부서를 고르세요</option>' + depts.map(d => '<option' + (d === state.dept ? ' selected' : '') + '>' + esc(d) + '</option>').join('');
@@ -1171,6 +1174,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     state.step = n; $('toast').hidden = true;
     for (let k = 1; k <= 5; k++) $('p' + k).hidden = k !== n;
     if (push !== false && location.hash !== '#step' + n) history.pushState(null, '', '#step' + n);
+    if (state.sel.size) state.pick = new Set(state.sel); // 2단계에서 체크한 건은 4단계 「체크한 것만」에 쓴다
     state.sel.clear();
     renderAll(); scrollTo(0, 0);
   }
@@ -1494,6 +1498,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   }
 
   // ---------- 선택된 이월 건 수집 (계산·점검 기준은 기존과 같음) ----------
+  // 요구서에 넣을 범위: 내가 저장한 것(mine) / 체크한 것(sel) / 전체(all)
+  const scopeNow = () => state.scope === 'sel' && !state.pick.size ? 'mine' : state.scope;
+  const inScope = id => { const s = scopeNow(); return s === 'all' || (s === 'sel' ? state.pick.has(id) : isSaved(id)); };
+  const scoped = list => list.filter(e => inScope(e.key));
+  const msScoped = list => { const s = scopeNow(); return list.filter(e => s === 'all' || (s === 'sel' ? e.ids.some(id => state.pick.has(id)) : e.touch)); };
   function collectEntries() {
     const entries = [], problems = [];
     state.cands.forEach((x, i) => {
@@ -2051,7 +2060,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // ---------- 4 확인·내려받기 ----------
   const LV = { stop: '중지 — 그대로는 요구 불가', warn: '확인 필요', info: '참고' };
   function renderStep3() {
-    const { entries, problems } = collectEntries(), c = counts();
+    const { entries: allE, problems } = collectEntries(), c = counts(), entries = scoped(allE), sc = scopeNow(), out = allE.length - entries.length;
+    $('scopeBox').innerHTML = '<div class="dim">요구서에 넣을 범위</div><div class="scope" role="group" aria-label="요구서에 넣을 범위">' + [['mine', '내가 저장한 것만'], ...(state.pick.size ? [['sel', '체크한 ' + state.pick.size + '건만']] : []), ['all', '전체']].map(([k, t]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + (sc === k) + '">' + t + '</button>').join('') + '</div>' +
+      '<div class="dim sm">' + (sc === 'mine' ? '2단계에서 저장한 건과 내가 손댄 명시이월만 넣습니다.' : sc === 'sel' ? '2단계에서 체크한 건과 그 통계목의 명시이월만 넣습니다.' : '「이월」로 고른 건과 이 부서의 명시이월을 모두 넣습니다.') + '</div>';
     $('probT').textContent = '보완할 내용' + (problems.length || c.none ? ' ' + (problems.length + (c.none ? 1 : 0)) + '건' : '');
     const li = (w, t, attr, b) => '<li><div><b>' + esc(w) + '</b><br>' + esc(t) + '</div><button type="button" class="btn sm" ' + attr + '>' + b + '</button></li>';
     const rows = (c.none ? li('아직 판단하지 않은 건 ' + c.none + '건', '미정인 건은 요구서에 들어가지 않습니다.', 'data-none', '판단하기') : '') +
@@ -2062,10 +2073,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (mjOwn()) { const pl = mjPlan(), ex = mjExtra(pl), K = pl.reduce((t, e) => t + e.K1, 0) + ex.reduce((t, e) => t + e.K, 0), nc = pl.filter(e => e.K1 !== e.r.K).length;
       $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div><div class="big num">' + fmt(K) + '천원</div><div class="dim">올린 명시이월 요구서 ' + pl.length + '줄 · ' + (nc ? '금액을 바꾼 줄 ' + nc + '줄' : '금액 바뀐 줄 없음') + (pl.some(e => e.S1 != null) ? ' · 사유를 바꾼 줄 ' + pl.filter(e => e.S1 != null).length + '줄' : '') + (ex.length ? ' · <b>새로 넣는 줄 ' + ex.length + '줄</b>' : '') + '</div>' + (ex.length ? '<ul class="msx">' + ex.map(e => '<li>' + esc(e.A || e.sebu) + ' · ' + esc(e.mok) + ' <b>' + fmt(e.K) + '</b>천원' + (e.cut ? ' <span class="dim">(확정 ' + fmt(e.m) + '천원)</span>' : '') + '</li>').join('') + '</ul>' : '');
       $('btnMsReq').disabled = !(pl.length + ex.length); }
-    else     { const me = msEntries(), K = me.reduce((t, e) => t + e.K, 0), nc = me.filter(e => e.cut).length;
-      $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div>' + (me.length ? '<div class="big num">' + fmt(K) + '천원</div><div class="dim">' + me.length + '줄' + (nc ? ' · 확정액에서 감액 ' + nc + '줄' : ' · 확정액 그대로') + '</div>' : '<div class="dim">' + (state.msWb ? '이 부서의 명시이월 사업이 없습니다.' : '1단계에서 명시이월 확정조서를 올리면 감액을 반영한 명시이월 요구서를 만듭니다.') + '</div>');
+    else     { const me = msScoped(msEntries()), K = me.reduce((t, e) => t + e.K, 0), nc = me.filter(e => e.cut).length;
+      $('msTotal').innerHTML = '<div class="dim">' + esc(state.dept) + ' 명시이월 요구액</div>' + (me.length ? '<div class="big num">' + fmt(K) + '천원</div><div class="dim">' + me.length + '줄' + (nc ? ' · 확정액에서 감액 ' + nc + '줄' : ' · 확정액 그대로') + '</div>' : '<div class="dim">' + (state.msWb ? (msEntries().length ? '이 범위에 드는 명시이월이 없습니다. 2단계에서 사고이월로 골라 줄였거나 사유를 적은 명시이월만 들어갑니다.' : '이 부서의 명시이월 사업이 없습니다.') : '1단계에서 명시이월 확정조서를 올리면 감액을 반영한 명시이월 요구서를 만듭니다.') + '</div>');
       $('btnMsReq').disabled = !me.length; }
-    $('total').innerHTML = '<div class="dim">' + esc(state.dept) + ' 사고이월 요구액</div><div class="big num">' + fmt(c.amt) + '원</div><div class="dim">이월 ' + entries.length + '건 · 명시이월 ' + c['명시이월'] + '건 · 불용 ' + c['불용'] + '건 · 연내지출 ' + c['연내지출'] + '건</div>' + (fundText(fs) ? '<div class="dim">재원: ' + fundText(fs) + '</div>' : '') +
+    $('total').innerHTML = '<div class="dim">' + esc(state.dept) + ' 사고이월 요구액</div><div class="big num">' + fmt(entries.reduce((s, x) => s + (x.H - x.I), 0)) + '원</div><div class="dim">이월 ' + entries.length + '건' + (out ? ' <b>(범위 밖 ' + out + '건은 빠짐)</b>' : '') + ' · 명시이월 ' + c['명시이월'] + '건 · 불용 ' + c['불용'] + '건 · 연내지출 ' + c['연내지출'] + '건</div>' + (fundText(fs) ? '<div class="dim">재원: ' + fundText(fs) + '</div>' : '') +
       (problems.length ? '<div class="note warn" style="margin-top:10px">보완할 내용이 남아 있습니다. 내려받을 수는 있지만 제출 전에 고쳐야 합니다.</div>' : '');
     $('btnReq').disabled = !entries.length;
     if (!state.made) $('checkList').innerHTML = '';
@@ -2103,8 +2114,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   }
   const ymd = () => { const t = new Date(); return t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0'); };
+  $('scopeBox').addEventListener('click', e => { const b = e.target.closest('[data-scope]'); if (!b) return; state.scope = b.dataset.scope; $('checkList').innerHTML = ''; renderStep3(); });
   $('btnReq').addEventListener('click', async () => {
-    const { entries } = collectEntries(); if (!entries.length) return;
+    const entries = scoped(collectEntries().entries); if (!entries.length) return;
     $('btnReq').disabled = true;
     try {
       dl(await CO.buildRequest(TEMPLATE_B64, state.dept, entries), '사고이월요구서_' + state.dept + '_' + ymd() + '.xlsx');
@@ -2125,7 +2137,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         const R = {};
         if (F && F.one) R[F.fs[0].col] = K;
         else if (F) { const ks = ratioKeys(F), tot = ks.reduce((t, k) => t + F.cap[k], 0); let rest = K; ks.forEach(k => { R[k] = Math.floor(K * F.cap[k] / tot); rest -= R[k]; }); if (ks.length) R[ks.includes('Y') ? 'Y' : ks[0]] += rest; }
-        out.push({ sheet: g.hoeg === '일반회계' ? '일반회계' : '특별회계', A: r.saup, pol: x ? x.pol || '' : '', unit: x ? x.unit || '' : '', sebu: r.sebu, pyeon: x ? CO.pyeonName((x.mokCode || '').split('-')[0]) || '' : '', mok: r.mok, G, H: G - K, I: 0, K, R, cut: K < r.m, m: r.m, S: RS, k: g.k.replace(/^기금/, '특별'), touch: !!(x && (x.msCut > 0 || RS)) });
+        out.push({ sheet: g.hoeg === '일반회계' ? '일반회계' : '특별회계', A: r.saup, pol: x ? x.pol || '' : '', unit: x ? x.unit || '' : '', sebu: r.sebu, pyeon: x ? CO.pyeonName((x.mokCode || '').split('-')[0]) || '' : '', mok: r.mok, G, H: G - K, I: 0, K, R, cut: K < r.m, m: r.m, S: RS, k: g.k.replace(/^기금/, '특별'), touch: !!(x && (x.msCut > 0 || RS || itemsOf(x).some((it, j) => jd(xi + '_' + j).j === '명시이월'))), ids: x ? itemsOf(x).map((it, j) => xi + '_' + j) : [] });
       });
     });
     return out;
@@ -2180,7 +2192,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   // 올린 요구서에 없는 명시이월 줄 가운데 2단계에서 손댄 것(사고이월로 골라 줄였거나 사유를 적은 것)은 새 줄로 넣는다
   function mjExtra(pl) {
     const have = new Set(pl.map(e => e.k)), all = state.mj.rows.concat(state.mj.sample || []);
-    return msEntries().filter(e => e.touch && !have.has(e.k)).map(e => Object.assign({ sn: (all.find(r => r.hoeg === (e.sheet === '일반회계' ? '일반' : '특별')) || {}).sheet }, e));
+    return msScoped(msEntries()).filter(e => !have.has(e.k)).map(e => Object.assign({ sn: (all.find(r => r.hoeg === (e.sheet === '일반회계' ? '일반' : '특별')) || {}).sheet }, e));
   }
   async function buildMjPatched(plan, extra) {
     const zip = await JSZip.loadAsync(state.mjBuf), unx = t => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
@@ -2271,7 +2283,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       } catch (err) { $('checkList').innerHTML = '<div class="note bad" style="margin-top:12px">명시이월 요구서 생성 실패: ' + esc(err.message) + '</div>'; }
       $('btnMsReq').disabled = false; return;
     }
-    const me = msEntries(); if (!me.length) return;
+    const me = msScoped(msEntries()); if (!me.length) return;
     $('btnMsReq').disabled = true;
     try {
       dl(await buildMsRequest(me), '명시이월요구서_' + state.dept + '_' + ymd() + '.xlsx');
