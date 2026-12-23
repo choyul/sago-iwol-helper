@@ -257,6 +257,8 @@
   .docs{list-style:none;margin:0;padding:0} .docs li{padding:12px 0;border-top:1px solid var(--line)} .docs li:first-child{border-top:0} .docs b{display:block} .docs span{color:var(--dim);font-size:13.5px}
   .fund details.fh summary{display:flex;gap:10px;align-items:baseline;width:max-content;list-style:none;cursor:pointer;margin-bottom:4px} .fund details.fh summary::-webkit-details-marker{display:none} .fund details.fh summary b{font-size:13.5px;color:var(--ink)} .fund details.fh u{color:var(--green);text-underline-offset:3px} .fund details.fh[open]{margin-bottom:6px}
   @media (max-width:760px){ .t2,.t3{grid-template-columns:minmax(0,1fr)} .t3 .tile{flex-direction:row} .t3 .tile.ok,.t3 .tile.bad{padding-right:40px} }
+  .fg{grid-template-columns:repeat(5,minmax(0,1fr)) repeat(3,auto)} .fund .rt{padding:1px 8px;border-radius:10px;background:var(--soft);color:var(--green);font-size:12.5px}
+  @media (max-width:760px){ .fg{grid-template-columns:repeat(2,minmax(0,1fr))} .fund details.fh summary{flex-wrap:wrap;width:auto} }
 </style>
 </head>
 <body>
@@ -1024,12 +1026,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return m.size ? m : null;
   }
   const fundsOf = x => ((state.exec && state.exec.funds && state.exec.funds.get(fkey(x.dept, x.hoeg, x.sebu, x.mokName))) || []).filter(f => f.A || f.B || f.C);
-  // 재원이 하나뿐인 통계목은 이월액 전부가 그 재원이다
-  function autoFund(id) {
-    const { x, it } = at(id), fs = fundsOf(x), v = jd(id);
-    if (fs.length !== 1 || !fs[0].col || !(fundEmpty(v) || v.fa)) return null;
-    const o = { U: '', V: '', W: '', X: '', Y: '', fa: 1 }; o[fs[0].col] = fmt(it.unpaid); return o;
+  // 이월액을 재원별 잔액(예산현액 − 지출액) 비율로 나눈다. 재원이 하나면 전부 그 재원이다
+  const ratioKeys = F => FUND.map(f => f[0]).filter(k => F.cap[k] > 0);
+  function ratioFund(id) {
+    const { x, it } = at(id), F = fundCap(x); if (!F) return null;
+    const o = { U: '', V: '', W: '', X: '', Y: '', fa: 1 }, amt = Math.round(it.unpaid);
+    if (F.one) { o[F.fs[0].col] = fmt(amt); return o; }
+    const ks = ratioKeys(F), tot = ks.reduce((t, k) => t + F.cap[k], 0); if (!ks.length || amt <= 0) return null;
+    const n = {}; let rest = amt;
+    ks.forEach(k => { n[k] = Math.floor(amt * (F.cap[k] / tot)); rest -= n[k]; });
+    n[ks.includes('Y') ? 'Y' : ks.reduce((a, k) => F.cap[k] > F.cap[a] ? k : a, ks[0])] += rest; // 원 단위 끝수
+    ks.forEach(k => { o[k] = n[k] > 0 ? fmt(n[k]) : ''; });
+    return o;
   }
+  const ratioText = F => { const ks = ratioKeys(F), tot = ks.reduce((t, k) => t + F.cap[k], 0); return ks.map(k => FUND.find(f => f[0] === k)[1] + ' ' + (Math.round(F.cap[k] / tot * 1000) / 10) + '%').join(' · '); };
+  // 직접 고친 건(fa 없음)은 건드리지 않는다
+  function autoFund(id) { const v = jd(id); return fundEmpty(v) || v.fa ? ratioFund(id) : null; }
   function run() {
     state.cands = null; state.sel.clear(); state.keys = {}; lastMsNote = ''; state.folded = {}; state.edit.clear();
     const depts = state.exec ? state.exec.depts : [];
@@ -1241,7 +1253,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function fundGuide(F) {
     if (!F) return 'e호조 이월요구(16048)에서 통계목을 더블클릭하면 나오는 재원별 <b>「이월요구액」</b>을 보고 적습니다. 「잔액」은 이미 요구한 금액을 뺀 값이라 그대로 옮기면 안 됩니다. 아직 요구액을 넣기 전이면 재원별 잔액을 넘지 않게 나눕니다.<br>지특보조금은 지특, 광역보조금은 도비, 자체재원은 군비 칸입니다. 군비는 나머지 금액으로 자동 계산됩니다. 사업별 예산집행현황을 조회구분 「재원별」로 받아 올리면 재원별 잔액을 여기에 보여 드립니다.';
     if (F.one) return '이 통계목의 재원은 ' + esc(F.fs[0].name) + ' 하나입니다. 이월액 전부를 그 칸에 자동으로 넣습니다.';
-    return '칸 아래 잔액은 이 <b>통계목 전체</b>의 예산현액에서 지출액을 뺀 금액입니다. 이 건의 재원을 확인해 잔액을 넘지 않게 나누십시오. 군비는 나머지 금액으로 자동 계산됩니다.' +
+    return '이월액을 <b>재원별 잔액 비율</b>대로 자동으로 나눠 넣습니다. 칸 아래 잔액은 이 <b>통계목 전체</b>의 예산현액에서 지출액을 뺀 금액입니다. 이 건의 실제 재원이 다르면 직접 고치십시오. 직접 고친 건은 자료를 다시 올려도 바꾸지 않습니다. 「잔액 비율로」를 누르면 다시 자동 계산합니다.' +
       (F.over.length ? '<br><b>' + F.over.map(f => esc(f.name)).join(', ') + '</b>은 원인행위액이 예산현액보다 큽니다. 미지출액을 그대로 적으면 잔액을 넘을 수 있습니다.' : '') +
       (F.odd.length ? '<br><b>' + F.odd.map(f => esc(f.name) + '(잔액 ' + won2(f.A - f.C) + '원)').join(', ') + '</b>은 요구서에 맞는 칸이 없습니다. 어느 칸에 적을지 예산부서에 확인하십시오. 이 통계목은 칸별 잔액 초과를 점검하지 않습니다.' : '');
   }
@@ -1261,9 +1273,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       };
       h += '<div class="form">' + fld('F', '부기명(요구서 사업명)', valF(v, it), '공사명·부기명') + '<div class="exp"><span>사고이월 예상액(원)</span><b class="num">' + fmt(it.wonKum - it.gyeol) + '</b><small>원인행위 − 기지출</small></div>' +
         fld('S', '이월사유', v.S || '', '예: 보상협의 지연(협의 지연 사유), 용역기간 미도래(27.2월 준공 예정)') +
-        '<div class="fund">' + (F && F.one ? '<div class="fh"><b>재원별 이월액(원)</b> ' + fundGuide(F) + '</div>' : '<details class="fh"><summary><b>재원별 이월액(원)</b><u>어떻게 적나요?</u></summary>' + fundGuide(F) + '</details>') + '<div class="fg' + (F ? ' cap' : '') + '">' +
+        '<div class="fund">' + (F && F.one ? '<div class="fh"><b>재원별 이월액(원)</b> ' + fundGuide(F) + '</div>' : '<details class="fh"><summary><b>재원별 이월액(원)</b>' + (F && ratioKeys(F).length > 1 ? '<span class="rt">잔액 비율 ' + ratioText(F) + '</span>' : '') + '<u>어떻게 적나요?</u></summary>' + fundGuide(F) + '</details>') + '<div class="fg' + (F ? ' cap' : '') + '">' +
         FUND.map(([k, n]) => '<label><span>' + n + '</span><input type="text" inputmode="numeric" class="r" data-k="' + k + '" value="' + esc(v[k] || '') + '">' + (F ? '<small>' + (F.cap[k] === undefined ? '재원 없음' : '잔액 ' + won2(F.cap[k])) + '</small>' : '') + '</label>').join('') +
-        '<button type="button" class="btn" data-all>전액 군비</button><button type="button" class="btn primary" data-save>저장</button></div><div class="hint fhint' + (pb.U && (v.t || !fundEmpty(v)) ? ' err' : '') + '">' + esc(pb.U && (v.t || !fundEmpty(v)) ? pb.U : '') + '</div></div></div>';
+        (F && !F.one && ratioKeys(F).length > 1 ? '<button type="button" class="btn" data-ratio>잔액 비율로</button>' : '') + '<button type="button" class="btn" data-all>전액 군비</button><button type="button" class="btn primary" data-save>저장</button></div><div class="hint fhint' + (pb.U && (v.t || !fundEmpty(v)) ? ' err' : '') + '">' + esc(pb.U && (v.t || !fundEmpty(v)) ? pb.U : '') + '</div></div></div>';
     } else if (j) {
       const pb = fieldProblems(id);
       h += '<div class="sum"><span class="green">✓ 저장됨' + (v.at ? ' ' + v.at : '') + '</span>' + (j === '이월' ? '<span class="tx">' + esc(valF(v, it)) + ' — ' + esc(v.S || '(사유 없음)') + (fundEmpty(v) ? '' : '<br>' + fundText(fundOf(v))) + '</span>' + (pb.length ? '<span class="warnt">' + esc(pb[0][1]) + '</span>' : '') + '<button type="button" class="link" data-edit>수정</button>' : '') + '</div>';
@@ -1302,6 +1314,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     if (gh) { const k = gh.parentElement.dataset.g; state.folded[k] = !state.folded[k]; renderList();
       const n = [...document.querySelectorAll('.grp')].find(d => d.dataset.g === k); if (n) n.querySelector('.ghead').focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-save]')) { commit(e.target.closest('.item').dataset.id); return; }
+    if (e.target.closest('[data-ratio]')) { const id = e.target.closest('.item').dataset.id, o = ratioFund(id); if (!o) return; state.edit.add(id); jset(id, Object.assign(o, { ok: 0 })); state.made = false; save(); showFund(id); return; }
     if (e.target.closest('[data-all]')) { const id = e.target.closest('.item').dataset.id; state.edit.add(id); jset(id, Object.assign(allGun(id), { ok: 0 })); state.made = false; save(); showFund(id); return; }
     if (e.target.closest('[data-edit]')) { const id = e.target.closest('.item').dataset.id; state.edit.add(id); refresh([id]); elOf(id).querySelector('[data-k="S"]').focus({ preventScroll: true }); return; }
     const b = e.target.closest('.seg [data-v]'); if (!b) return;
