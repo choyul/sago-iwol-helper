@@ -317,10 +317,11 @@
   .goals .goal:only-child{grid-column:1/-1}
   @media (max-width:1240px){ .tiles.t2{grid-template-columns:minmax(0,1fr);gap:8px} .t2 .tile{align-items:center;padding:10px 12px} .t2 .tile.ok,.t2 .tile.bad{padding-right:44px} .t2 .tile .tx{top:50%;transform:translateY(-50%)} }
   @media (max-width:760px){ .verdict .vbt{grid-column:1/-1;justify-content:flex-start} }
-  .fresh{margin:10px 0 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warnbg,#FFF6E6);font-size:13.5px;line-height:1.5} .fresh b{color:var(--warn)}
-  .tips1{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--warnbg);border-left:4px solid var(--warn)} .tips1h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap} .tips1h b{color:var(--warn);font-size:14.5px} .tips1h a{padding:7px 14px;border-radius:8px;background:var(--green);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18)} .tips1h a:hover{filter:brightness(1.12)} .tips1h a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-  .tips1 ul{margin-top:4px;padding-left:18px;list-style:disc;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;font-size:13.5px;line-height:1.5}
+  .fresh{margin:12px 0;padding:10px 14px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warnbg,#FFF6E6);font-size:13.5px;line-height:1.5} .fresh b{color:var(--warn)}
+  .tips1{margin:0 0 14px;padding:12px 16px 14px;border-radius:10px;background:var(--warnbg);border-left:4px solid var(--warn)} .tips1h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap} .tips1h b{color:var(--warn);font-size:14.5px} .tips1h a{padding:7px 14px;border-radius:8px;background:var(--green);color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18)} .tips1h a:hover{filter:brightness(1.12)} .tips1h a:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+  .tips1 ul{margin:8px 0 0;padding-left:18px;list-style:disc;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px;align-items:start;font-size:13.5px;line-height:1.5}
   @media (max-width:900px){ .tips1 ul{grid-template-columns:minmax(0,1fr)} }
+  .tips1 li{margin:0}
 </style>
 </head>
 <body>
