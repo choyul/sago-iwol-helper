@@ -318,6 +318,9 @@
   @media (max-width:1240px){ .tiles.t2{grid-template-columns:minmax(0,1fr);gap:8px} .t2 .tile{align-items:center;padding:10px 12px} .t2 .tile.ok,.t2 .tile.bad{padding-right:44px} .t2 .tile .tx{top:50%;transform:translateY(-50%)} }
   @media (max-width:760px){ .verdict .vbt{grid-column:1/-1;justify-content:flex-start} }
   .fresh{margin:10px 0 0;padding:9px 12px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warnbg,#FFF6E6);font-size:13.5px;line-height:1.5} .fresh b{color:var(--warn)}
+  .tips1{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--warnbg);border-left:4px solid var(--warn)} .tips1h{display:flex;justify-content:space-between;align-items:baseline;gap:10px} .tips1h b{color:var(--warn);font-size:14.5px} .tips1h a{font-size:13px;color:var(--warn);white-space:nowrap}
+  .tips1 ul{margin-top:4px;padding-left:18px;list-style:disc;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;font-size:13.5px;line-height:1.5}
+  @media (max-width:900px){ .tips1 ul{grid-template-columns:minmax(0,1fr)} }
 </style>
 </head>
 <body>
@@ -332,6 +335,7 @@
 <main class="wrap">
   <section id="p1" class="p1">
     <div class="phead"><h2 id="p1h">e호조 엑셀을 올리세요</h2><p id="p1p" hidden>e호조 엑셀 2개와 작성한 사고이월·명시이월 요구서를 올리면 줄마다 대조합니다. <button type="button" class="btn sm who" data-who>누가 보면 좋을까요?</button></p></div>
+    <div class="tips1"><div class="tips1h"><b>업무 팁 · 꼭 참고할 것</b><a href="guide.html#basic">그림으로 보기</a></div><ul><li>명시이월 확정조서에 있던 금액은 <b>사고이월로 다시 요구하지 않습니다.</b> 확정 뒤에 계약(원인행위)이 잡혀도 명시이월 그대로 넘어갑니다.</li><li>명시이월로 확정된 금액 가운데 그사이 계약(원인행위)해 <b>지출까지 한 금액만</b> 명시이월에서 줄입니다. 계약(원인행위)은 했지만 <b>아직 지출하지 않은 금액은 그대로 둡니다.</b></li><li>명시이월로 정하지 않았고 계약(원인행위)도 하지 못한 돈은 <b>불용</b>입니다.</li><li><b>어디서 확인하나:</b> 올해 예산의 출처는 2026년 초에 통보된 2025년 이월 확정 공문(확정조서)입니다. 이 도우미에는 12월 8일 예산팀에서 받은 <b>2026년 명시이월 확정조서</b>를 넣습니다.</li></ul></div>
     <div class="up2">
       <div>
         <div class="drop" id="drop">
